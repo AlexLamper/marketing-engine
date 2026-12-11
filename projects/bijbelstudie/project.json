@@ -62,22 +62,7 @@
   "notify": {
     "from": "BijbelStudie Studio <studio@bijbelstudie.io>"
   },
-  "experimentPriors": {
-    "format": {
-      "reel-3d": [
-        4,
-        1
-      ],
-      "reel-story": [
-        4,
-        1
-      ],
-      "reel-vraag": [
-        4,
-        1
-      ]
-    }
-  },
+  "experimentPriors": {},
   "voicesAllowed": [
     "female",
     "male",
@@ -92,14 +77,13 @@
     "cinematic"
   ],
   "_voicesNote": "Alex 24 Oct 2026: one or two calm voices per video (the two default voices, steady style), calm music only - no upbeat/happy tracks. Daniel (test set, Daniel Wichers) added on Alex's request for Saulus.",
-  "formatsAllowed": [
-    "reel-story",
-    "reel-3d",
-    "reel-vraag"
+  "formatsAllowed": [],
+  "postFormatsAllowed": [
+    "carousel"
   ],
-  "postFormatsAllowed": [],
   "stylesAllowed": [
-    "dark"
+    "dark",
+    "light"
   ],
   "style3dAllowed": [
     "stickman",
@@ -107,8 +91,14 @@
   ],
   "narratorOnly": true,
   "recipe": {
-    "reelsPerDay": 2,
-    "feedPosts": 0
+    "reelsPerDay": 0,
+    "feedPosts": 1,
+    "feedPostsPerDay": 1
   },
-  "_formatsNote": "Alex 24 Oct 2026: only the dark map story reel (reel-story) and story films (reel-3d) in stickman or getekend, one narrator (the two default voices). Every day one verse of the day (verse-still, instagram + facebook only); every reel goes to all platforms, one is posted a day."
+  "_formatsNote": "Alex 11 Dec 2026: no more reels for now. Every day one carousel/slideshow (hook, 5 content slides, engagement slide, end card) at 19:30 on every platform - photos on Instagram/Facebook, the same slides as a slideshow video with calm music on TikTok/YouTube - plus the verse of the day at 07:00 (Instagram + Facebook). Alex approves everything himself. Earlier (24 Oct): only reel-story and reel-3d.",
+  "postingTimes": {
+    "feed": [
+      "19:30"
+    ]
+  }
 }

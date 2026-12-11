@@ -6,6 +6,7 @@ import '../env.mjs';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { project } from '../project.mjs';
+import { postPlatforms } from '../slots.mjs';
 import { db, close, STATUS, heartbeat } from '../db.mjs';
 
 const P = project();
@@ -71,7 +72,9 @@ if (budget) {
   console.log(`[${P.id}] voice budget: ${budget.left} characters left until ${String(budget.resetsAt).slice(0, 10)} (${daysLeft} days), ${share} a day x ${saved} saved = ${pot} -> ${reelsToday} reel(s) today`);
 }
 const allocation = { date: T.date, day: T.day, week: T.week, ...weekAllocation(B.board, { days: 1, ...(reelsToday != null ? { mainPerDay: reelsToday, extraPerDay: 0 } : {}),
-  feedPosts: R.feedPosts === 0 ? 0 : FEED_DAYS.includes(T.day) ? 1 : 0, seed: seed + 7919 }) };
+  // recipe.feedPostsPerDay (BijbelStudie, 11 Dec 2026: one carousel every day) wins over the feed days
+  feedPosts: R.feedPostsPerDay != null ? R.feedPostsPerDay : R.feedPosts === 0 ? 0 : FEED_DAYS.includes(T.day) ? 1 : 0,
+  feedPlatforms: postPlatforms('carousel', P.platforms).join(', '), seed: seed + 7919 }) };
 if (voiceBudget) allocation.voiceBudget = voiceBudget;
 writeFileSync(join(OUTD, 'allocation.json'), JSON.stringify(allocation, null, 2));
 if (!skip) await d.collection('experiments').updateOne({ _id: `allocation-${T.date}` }, { $set: { ...allocation, at: new Date() } }, { upsert: true });

@@ -334,6 +334,40 @@ function mixWithSfx({ clips, starts, music, duration, work, sfx }) {
   return file;
 }
 
+/** Seconds a carousel slide stays on screen in the slideshow video: time to read it, within 3-7 s. */
+export function slideSeconds(s, isLast) {
+  if (isLast) return 4;                                     // end card
+  if (!s) return 4;
+  const text = [s.title, s.sub, s.text, s.note, s.verseData?.text].filter(Boolean).join(' ');
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.min(7, Math.max(3, 1.6 + words * 0.32));
+}
+
+/** Carousel slides (1080x1350) -> 1080x1920 MP4 on the slide's own ground, short crossfades, calm music. */
+function slideshowVideo(spec, slides, dir, work) {
+  const XF = 0.4, bg = spec.style === 'light' ? (project().theme?.surface || '#ffffff') : (project().theme?.panel || '#152229');
+  const secs = slides.map((_, i) => slideSeconds(spec.slides[i], i === slides.length - 1));
+  const duration = secs.reduce((a, b) => a + b, 0) - XF * (slides.length - 1);
+  const args = ['-loglevel', 'error', '-y'];
+  slides.forEach((f, i) => args.push('-loop', '1', '-t', secs[i].toFixed(2), '-framerate', String(FPS), '-i', f));
+  const f = slides.map((_, i) => `[${i}:v]scale=1080:1350,pad=1080:1920:0:285:color=${bg.replace('#', '0x')},setsar=1,format=yuv420p[s${i}]`);
+  let last = 's0', off = 0;
+  for (let i = 1; i < slides.length; i++) {
+    off += secs[i - 1] - XF;
+    f.push(`[${last}][s${i}]xfade=transition=fade:duration=${XF}:offset=${off.toFixed(2)}[x${i}]`); last = `x${i}`;
+  }
+  const silent = join(work, 'slideshow.mp4');
+  execFileSync('ffmpeg', [...args, '-filter_complex', f.join(';'), '-map', `[${last}]`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', String(FPS), silent]);
+  const mood = spec.music && spec.music !== 'none' ? spec.music : 'calm';
+  const music = musicFor(mood, spec.id);
+  const sound = mixAudio({ music, duration, work });
+  const file = join(dir, `${spec.id}.mp4`);
+  const audio = sound ? ['-i', sound] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'];
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', silent, ...audio, '-map', '0:v', '-map', '1:a', '-t', duration.toFixed(3), '-af', 'apad',
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', file]);
+  return { file, duration, note: music ? null : `Nog geen muziek voor "${mood}" - slideshow zonder muziek` };
+}
+
 export async function renderSpec(raw, { outDir = join(OUT, project().id), browser: shared, say } = {}) {   // say: a cached synthesize (render-pending)
   const spec = await prepare(raw);
   const dir = join(outDir, spec.id); mkdirSync(dir, { recursive: true });
@@ -360,6 +394,13 @@ export async function renderSpec(raw, { outDir = join(OUT, project().id), browse
         await page.screenshot({ path: f, type: 'jpeg', quality: 92 }); slides.push(f);
       }
       result.files = { media: slides[0], slides };
+      // TikTok and YouTube Shorts take no image posts through their APIs, so the same slides also become a
+      // 9:16 slideshow video with calm music (no voice, so no ElevenLabs credits) - Alex, 11 Dec 2026.
+      if (spec.platforms.some(p => p === 'tiktok' || p === 'youtube')) {
+        const video = slideshowVideo(spec, slides, dir, work);
+        result.files.video = video.file; result.duration = video.duration;
+        if (video.note) result.notes.push(video.note);
+      }
     } else if (!isVideo(spec.kind)) {
       const f = join(dir, `${spec.id}.jpg`);
       await page.screenshot({ path: f, type: 'jpeg', quality: 92 });

@@ -1,0 +1,24 @@
+{
+  "id": "w50-carousel-slideshow",
+  "kind": "carousel",
+  "week": "2026-W50",
+  "slot": "2026-12-12T19:30:00+01:00",
+  "platforms": ["instagram","facebook","tiktok","youtube"],
+  "caption": "Welke kende jij nog niet? Lees elk hoofdstuk met uitleg in BijbelStudie - gratis.",
+  "hashtags": ["#bijbel","#bijbelstudie","#bijbellezen"],
+  "experiment": {"feedType":"carousel","hook":"pijnpunt","topic":"thema"},
+  "basedOn": "Veelvoorkomende misverstanden over bekende bijbelverhalen; uitleg bij elk hoofdstuk in BijbelStudie.",
+  "subject": "Misverstanden over Jona",
+  "style": "dark",
+  "music": "calm",
+  "slides": [
+    {"type":"cover","title":"5 misverstanden over Jona","sub":"Nummer 3 verrast bijna iedereen."},
+    {"type":"point","title":"Het was geen walvis","text":"Er staat een grote vis. Welke soort, vertelt de tekst niet."},
+    {"type":"point","title":"Jona vluchtte niet uit angst","text":"Hij wilde niet dat God Ninevé zou sparen."},
+    {"type":"point","title":"Ninevé luisterde meteen","text":"De hele stad bekeerde zich na één korte preek."},
+    {"type":"verse","verse":"Jona 2:9","note":"Jona bidt dit in de vis, nog voor hij gered is."},
+    {"type":"point","title":"Het boek eindigt met een vraag","text":"God vraagt Jona of Hij geen medelijden mag hebben."},
+    {"type":"text","title":"En jij?","text":"Welke van deze kende jij nog niet? Bewaar dit voor als je Jona leest."}
+  ],
+  "endCard": {"headline":"Begrijp wat je leest."}
+}

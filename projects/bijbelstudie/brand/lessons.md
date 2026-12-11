@@ -10,7 +10,8 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 ## Wat we maken
 
-- Alleen twee soorten reels: het kaartverhaal (`reel-story`, donker) en de 2D-film (`reel-3d`) in `stickman` of `getekend`. Geen andere formats, looks of stijlen. (Alex, 24 okt: "you should not use the other ones anymore")
+- Vanaf 11 december 2026: geen reels meer, maar elke dag één carrousel/slideshow (hook, 5 inhoudsslides, een slide die de lezer iets vraagt, eindkaart) plus het vers van de dag. Alex keurt alles zelf goed. De regels over reels hieronder gelden weer als reels terugkomen. (Alex, 11 dec: koos "Slideshows / carrousels" en "Vers van de dag", "1 per dag overal", "Alles zelf keuren")
+- (Tot 11 dec) Alleen twee soorten reels: het kaartverhaal (`reel-story`, donker) en de 2D-film (`reel-3d`) in `stickman` of `getekend`. Geen andere formats, looks of stijlen. (Alex, 24 okt: "you should not use the other ones anymore")
 - Elke reel vertelt een bijbelverhaal met een echte verhaallijn: een begin dat pakt, een wending, een einde dat blijft hangen. Geen uitleg-video's of lijstjes. (Alex, 24 okt: "the storytelling videos are going to do the best")
 - Elke dag één vers van de dag (`verse-still`). (Alex, 24 okt)
 - Nooit twee keer hetzelfde: geen herhaalde onderwerpen, verzen of openingszinnen. (Alex: geen repetitieve video's)
@@ -74,6 +75,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Het vers van de dag gaat alleen naar Instagram en Facebook, als post. (Alex, 24 okt: "this should ONLY be posted on Instagram and maybe on Facebook")
 - Elke goedgekeurde reel gaat naar alle vier: TikTok, YouTube, Instagram en Facebook. (Alex, 24 okt: "those will be posted on ALL platforms")
+- Elke goedgekeurde carrousel gaat om 19:30 naar alle vier: als foto's op Instagram en Facebook, als slideshowvideo met rustige muziek (zonder stem) op TikTok en YouTube Shorts. (Alex, 11 dec: "1 per dag overal")
 - Goedkeuren zonder datum: wat Alex goedkeurt, komt op de stapel en gaat op de vaste tijden online. (Alex, 24 okt: "no dates")
 - Eén reel per dag van de stapel, om 19:30, naast het vers om 07:00: het stembudget betaalt niet meer, en elke dag iets is beter dan twee per dag en dan dagen niets. (Alex, 25 okt: koos eerst 2 per dag, daarna "1 reel a day at 19:30")
 - Niet meer maken dan het stembudget betaalt: Alex blijft op ElevenLabs Starter (40.000 tekens per maand) en betaalt niet meer. Liever minder reels op volle lengte dan veel korte: een dag plant alleen de reels die zijn deel van het budget helemaal betaalt (ongeveer 700 tekens per reel, gespaard over de dagen sinds de vorige reel), hooguit 2; is er geen reel betaald, dan alleen het vers. (Alex, 25 okt: vroeg eerst om dubbel zoveel, daarna "if it's not in the budget then don't. I am not going to upgrade/pay more.")

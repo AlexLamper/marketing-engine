@@ -326,7 +326,8 @@ export const ReelQuizrun = z.object({
   }),
 }).refine(s => s.questions.every(q => q.correct < q.answers.length), { message: 'correct must point to one of the answers', path: ['questions'] });
 
-// Instagram/Facebook carousel, 1080x1350 slides. A CTA slide (end card) is added at the end.
+// Carousel, 1080x1350 slides. A CTA slide (end card) is added at the end. Instagram/Facebook get the photos;
+// TikTok/YouTube get the same slides as a 9:16 slideshow video with music (render.mjs slideshowVideo).
 const slide = z.discriminatedUnion('type', [
   z.object({ type: z.literal('cover'), title: z.string().min(2).max(90), sub: z.string().max(110).optional(), photo: photo.optional() }),
   z.object({ type: z.literal('text'), title: z.string().max(70).optional(), text: z.string().min(4).max(300) }),
@@ -338,9 +339,9 @@ export const Carousel = z.object({
   ...base, kind: z.literal('carousel'),
   style: z.enum(STYLES).optional(),
   slides: z.array(slide).min(3).max(9),
+  music: z.enum(MOODS).optional(),                       // mood of the slideshow video (TikTok/YouTube); left out = calm
   endCard,
-}).refine(s => s.slides[0].type === 'cover', { message: 'the first slide must be type "cover" (the hook)', path: ['slides', 0] })
-  .refine(s => s.platforms.every(p => p === 'instagram' || p === 'facebook'), { message: 'carousels go to instagram and facebook only', path: ['platforms'] });
+}).refine(s => s.slides[0].type === 'cover', { message: 'the first slide must be type "cover" (the hook)', path: ['slides', 0] });
 
 export const Spec = z.union([VerseStill, ReelVerse, ReelDemo, ReelExplainer, ReelKinetic, ReelQuiz, ReelList, ReelStory, ReelScene, ReelVraag, ReelQuizrun, PostSpotlight, PostStatement, Carousel]);
 const SCHEMAS = { 'verse-still': VerseStill, 'reel-verse': ReelVerse, 'reel-demo': ReelDemo, 'reel-explainer': ReelExplainer, 'reel-kinetic': ReelKinetic,

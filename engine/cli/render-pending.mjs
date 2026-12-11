@@ -92,6 +92,7 @@ for (let it = codeIsStale() ? null : await claim(); it; it = Date.now() < stopAt
     const key = `${project().id}/items/${it._id}/${v}`;
     const media = { url: await upload(r.files.media, `${key}-${r.files.media.split('/').pop()}`), duration: r.duration };
     if (r.files.slides) { media.slides = [media.url]; for (const f of r.files.slides.slice(1)) media.slides.push(await upload(f, `${key}-${f.split('/').pop()}`)); }
+    if (r.files.video) media.videoUrl = await upload(r.files.video, `${key}-${r.files.video.split('/').pop()}`);   // carousel slideshow for TikTok/YouTube
     if (r.files.cover) media.coverUrl = await upload(r.files.cover, `${key}-cover.jpg`);
     // Quiz runs of a project with quizrun.autoPublish (Alex, 16 Nov 2026: "I don't want to ever check the
     // videos myself") go straight onto the pile: made from the platform's own questions, nothing to review.

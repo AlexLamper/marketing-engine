@@ -7,7 +7,8 @@
 // Alex, 25 Oct: briefly two reels a day; back to one at 19:30 the same evening, because the voice budget
 // (ElevenLabs Starter) pays for fewer reels than that and steady posting beats a burst and then nothing.
 //   verse-still                                   07:00          instagram, facebook
-//   post-spotlight / post-statement / carousel    12:00          instagram, facebook (none are planned now)
+//   post-spotlight / post-statement / carousel    12:00          instagram, facebook; carousels everywhere (slideshow video on TikTok/YouTube)
+// A project can move a group's time with project.json postingTimes (BijbelStudie, 11 Dec 2026: carousel at 19:30).
 //   reels                                         19:30          every platform of the project
 
 export const POSTING_TIMES = {
@@ -16,9 +17,10 @@ export const POSTING_TIMES = {
   reel: ['19:30'],
 };
 
-/** The platforms an item goes to when it is posted: reels everywhere, the rest only where images live. */
+/** The platforms an item goes to when it is posted: reels everywhere, carousels too (TikTok/YouTube get the
+ * slideshow video, Alex 11 Dec 2026), the rest only where images live. */
 export function postPlatforms(kind, projectPlatforms) {
-  if (kind.startsWith('reel-')) return [...projectPlatforms];
+  if (kind.startsWith('reel-') || kind === 'carousel') return [...projectPlatforms];
   return projectPlatforms.filter(p => p === 'instagram' || p === 'facebook');
 }
 
@@ -91,7 +93,8 @@ export function localDay(at, tz) {
 }
 
 /** A project's own posting times on top of the shared ones: { quizrun: ['12:30', '19:30'] }. */
-export const projectTimes = p => (p.quizrun?.times?.length ? { quizrun: p.quizrun.times } : {});
+// project.json `postingTimes` ({ feed: ['19:30'] }) overrides a shared group's times for that project.
+export const projectTimes = p => ({ ...(p.postingTimes || {}), ...(p.quizrun?.times?.length ? { quizrun: p.quizrun.times } : {}) });
 
 /** Posting times that are open now: today's times from `at` until WINDOW_MIN minutes later. [{ group, time, at, iso, week }] */
 export function openTimes({ now = new Date(), tz = 'Europe/Amsterdam', extra = {} } = {}) {

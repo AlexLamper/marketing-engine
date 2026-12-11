@@ -14,104 +14,43 @@ Paths here (`brand/`, `content/`) are inside this project folder, `projects/bijb
 ## Recipe (per day)
 
 The planner plans one day per run (the day in `content/context/target-week.json`). What Alex chose on
-24 Oct 2026 (also in `project.json`: `formatsAllowed`, `stylesAllowed`, `style3dAllowed`, `recipe`,
-`narratorOnly`; the validator holds you to it):
+11 Dec 2026 (also in `project.json`: `formatsAllowed` empty, `postFormatsAllowed`, `recipe`, `postingTimes`;
+the validator holds you to it):
 
-| What | Per day | Slot (label) | Platforms |
+| What | Per day | Posted | Platforms |
 |---|---|---|---|
 | `verse-still` daily verse | 1 (every day) | 07:00 | instagram, facebook (never tiktok/youtube) |
-| Reels (`reel-story`, `reel-3d` or `reel-vraag`) | at most 2 (`recipe.reelsPerDay`), as many as the voice budget pays in full (`allocation.json` `voiceBudget.reelsPaidFor`; Alex, 25 Oct: no extra voice credits) | label only | instagram, facebook, tiktok, youtube (always all four) |
+| `carousel` slideshow | 1 (every day, `recipe.feedPostsPerDay`) | 19:30 | instagram, facebook (photos) + tiktok, youtube (the same slides as a slideshow video with calm music, made by the engine) |
 
-No feed posts, no other formats. Alex approves onto a pile; one reel a day goes out at 19:30 on every
-platform (Alex, 25 Oct) and the verse at 07:00 (`engine/slots.mjs`), so the `slot` is only a label. Which of the two
-formats fills the reel slots comes from `allocation.json` (`mainReels.format`). Ids: `<idPrefix>-verse`,
-`<idPrefix>-story` / `<idPrefix>-film` (`-b`, `-c`, `-d` for more of the same), e.g. `2026-w46-tue-film-b`.
+No reels for now (Alex, 11 Dec: no voice-over videos, so no ElevenLabs credits are used). Alex approves
+everything himself onto a pile; the posting times take the next approved item of their type
+(`engine/slots.mjs`), so the `slot` is only a label. Ids: `<idPrefix>-verse`, `<idPrefix>-carousel`.
 
-## Formats (only these; Alex, 24 Oct: "you should not use the other ones anymore")
+## Formats (only these)
 
-Every reel tells a Bible story (Alex: "the storytelling videos are going to do the best"), with ONE calm
-narrator: `voice` `male`, `female` or `daniel` (the default voices Alex picked, and Daniel from the test set
-he asked for), `voiceStyle` `rustig`, no character lines. Alex's feedback on earlier videos is in
-`brand/lessons.md` - every rule there applies to every reel. Two that the validator checks:
-- The last spoken line ends with "met uitleg, in de BijbelStudie app." - e.g. "Lees het in één Koningen
-  zeventien, met uitleg, in de BijbelStudie app."
-- Numbered books are said as Alex says them, in words: "één Koningen", "twee Samuël", "één Korinthe".
-Names whose stress the voice gets wrong go in `brand/pronunciation.json` (only the voice hears the respelling). Music only `calm`, `reflective` or `cinematic`. Never show Jesus, God or angels as a
-figure (narrate about them), no violence on screen (tell it, show the aftermath).
-
-- **reel-story** (`style` `dark` only) - the map story, Alex's favourite: "the style with the map is
-  amazing". A narrated story told on a dark relief map of the Bible lands; the map stays on screen the
-  whole video (dimmed behind text and verse scenes). Alex found the first ones "too minimalistic", then
-  Saulus "a bit too much stuff on the screen - keep it simple, display what is actually useful". So every
-  map scene shows something new that explains the story, and nothing that does not:
-  - `title` (top-level, max 34): the story's name on a chip at the top ("Jona en de grote vis").
-  - per scene `ref`: the passage of that line ("Jona 1:3", "Handelingen 27:14-20"), shown under the title.
-  - `places` (keys from `engine/render/data/places.json`, in route order; one place = a pin). With 2+
-    places set `travel` (`lopen`, `schip`, `kameel`): a walker/ship/camel rides the route and a chip counts
-    the kilometres (as the crow flies) - only when someone really travels that way.
-  - `marks`: 1-2 drawn icons beside a place (the validator allows 2), each appearing when its word is spoken
-    (`cue`, else the icon's name): `schip`, `storm`, `vis`, `golven`, `ark`, `stad`, `tempel`, `tent`, `berg`,
-    `put`, `vuur`, `kroon`, `zwaard`, `schapen`, `licht` (a light from heaven shining down - Saulus; never a
-    star for that), `ster` (only a real star), `graan`, `toren`, `rol`, `kruis`. The icon must fit exactly
-    what the line says; when none fits, leave it out. `at` = one of the scene's
-    places (default the last), `side` (n, ne, e, se, s, sw, w, nw) only when it matters (sea things are put
-    on the sea, the rest on land, automatically). Use them for what happens there: a storm and a big fish
-    off Joppe, a tent at Bethel, a city at Ninevé, a well at Haran.
-  - At least 3 `map` scenes (the validator checks); `verse` and `text` scenes between them are fine; also
-    `timeline`, `tree`, `word` when they help. Never `photo` (Alex: a picture that suddenly appears breaks it).
-  - 5-7 scenes, one spoken line each, 30-50 s. The map, the routes and the icons carry the story: every
-    scene should show something new happening on the map.
-- **reel-vraag** - an honest question about God or faith, answered with one strong image (Alex, 9 Nov: "copy
-  these style videos" - the whywouldgod-style explainers he saved: they work). Drawn by `templates/vraag.js`:
-  cream ground, flat line drawings that draw themselves, one sentence at a time with one word in colour.
-  - `question`: the question as a real person asks it, word for word ("Als God liefde is, waarom ..."); `key`
-    = the word in colour. It is the hook and the title. `draw` = the picture under it (1-3 props).
-  - The answer is ONE image or comparison that makes it click (a father and his child, a judge who pays the
-    fine himself, a lamp in the dark), told in 3-6 `scenes`: `say` (spoken), `show` (shorter screen line when
-    `say` is long), `key` (one word in colour), `draw` (1-4 props: `p` from VRAAG_PROPS in engine/spec.mjs,
-    `at` links/midden/rechts/boven, `pose` for persoon/kind, `label` like "DE VADER", `big`). Leave `draw` out
-    to keep the previous picture while the thought goes on.
-  - Exactly one `verse` scene (SV; `say` is then exactly that verse's text, `verseKeys` = 1-3 of its words in
-    red capitals), near the end of the explanation.
-  - `ask`: a question back to the viewer ("Wanneer heb jij voor het laatst ..."), never a lecture.
-  - Never draw God, Jesus or angels as a figure; a cross, light, a door or a heart can stand for them.
-  - `look`: `tekening` (flat line drawings on cream) or `3d` (low-poly world, warm evening or `sfeer: nacht`; same
-    fields, the props become 3D). Both are tested (`allocation.json` targets `vraagLook`); with no target, alternate.
-    A `3d` scene works best with 1-3 props per drawing; `boven` props float above the spot.
-  - About 60 s: write 780-880 spoken characters in all (628 gave only 43 s, 9 Nov); never over 900 (the validator checks). Not their scripts or
-    questions word for word: our own questions, in Dutch, with the Statenvertaling.
-- **reel-3d** (`style3d` `stickman` or `getekend` only) - a Bible story as an animated 2D film (drawn by
-  `templates/film2d.js`): `cast`, sets (`slaapkamer`, `woonkamer`, `zee`, `woestijn`, `stad`, `heuvels`,
-  `kaart` = the map with a route), shot by shot. Each shot is ONE narrator line (`say`) or a silent `hold`
-  of 1-4 s. Per shot: `set`, `time`, `weather` (zee), `camera`, `on`, `actors` (`at` a spot, optional `to`
-  = walks there, `do`, `mood`, `face`, `holds`, `base`), optionally `text` (place/time label) or `verse`
-  (verse card; `say` is then exactly that verse's SV text). 6-12 shots, 30-55 s.
-  Alex (24 Oct): details must be right - depth, realism, who does what. So: the world and the action
-  carry the film, people small in it (cameras `establish` first, `aerial`, `wide`, `track`, `sky`, `top`,
-  `low`; at most one `medium`, no `close`); a silent `hold` of 2 s gives a story room to breathe; at most 4
-  people in a film; in a wide shot keep everyone within about 900 units of each other.
-  What people can do (2D looks): `do` `carry`/`give`/`help` with `holds` (`kruik`, `steen`, `lam`, `mand`,
-  `brood`, `vis`, `buidel`, `olie`), `help` (leans over someone, best kneeling at their head),
-  `embrace` (two people close, both with `face`), `bow` (with `base: "kneel"`, room in front), `weep`,
-  `raise` (both hands up), `pray`, `point`, `talk`, `sleep`; `mood` `verdrietig` while lying gives half-closed
-  eyes; `base: "ride"` = sits on a donkey (with `to` the donkey walks along: "zette hem op zijn eigen
-  dier"); `base: "wade"` = stands waist-deep in water, with `do: "dip"` he goes under and comes up again
-  (`heuvels` spot `in-beek`: Naaman in the Jordan, a baptism) - never bow on the bank for "in the water". Lying (`berm`, `bed-liggen`, `ruim`): `wide`, `top` or `two-shot`.
-  Useful spots: `heuvels` `pad-ver` -> `pad-boven` -> `pad` -> `pad-dichtbij` (a walk down the path),
-  `berm` (lying by the path) + `berm-naast` (kneeling at his head), `beek` (river), `kudde`; `woestijn`
-  `bron` + `bron-2` (a spring among the palms), `verte` (far away, arriving), `kampvuur`, `tent` (also an
-  inn). Walking (`to`): only between spots on the same ground - not up to `trap` or `muur`, not between the
-  deck and the hold (`ruim`, `ruim-staan`). Pattern for a rescue (Samaritaan): the wounded man at `berm`
-  (mood `verdrietig`); the helper `pad-boven` -> `berm-naast`, then `do: "help"`, `holds: "olie"`, `face`
-  the man; later the man rides.
-  Facts only from the chapter; end with the end card (or the app on that chapter: `web:bijbel/<boek>/<n>`).
-  Screens must match what is said: for a Bible chapter the live page `web:bijbel/<boek>/<hoofdstuk>` or
-  `web:bijbelboeken/<boek>`; the app screenshots only show what `assets/screenshots/screens.json` says.
+- **carousel** - a slideshow that teaches one thing about the Bible and makes people want to read it with
+  explanation. Alex's tested structure (Sept 2026), 8 pages in all:
+  1. `cover` - the hook (max 90, ideally under 60 characters) + optional `sub`. It must stop the scroll on its own.
+  2. five content slides - `point` (numbered: title + 1-2 short sentences) for lists, or `text` / `verse`
+     where that fits better. At most one `verse` slide (exact SV text from the engine) and at most one
+     `screen` slide (only screens that `assets/screenshots/screens.json` or `web:` pages really show).
+  3. one engagement slide - `text` with a question back to the reader ("Welke van deze kende jij nog
+     niet?", "Wat zou jij toevoegen?") or "Bewaar dit voor je volgende keer lezen".
+  4. the end card is added by the engine (logo, benefit, "Download gratis", store badges, "Ook op
+     bijbelstudie.io"); set `endCard.headline` to the benefit of this carousel (max ~30 chars).
+  So `slides` has 7 items: cover, 5 content, engagement.
+  Hook types to rotate (`experiment.hook`, the allocation divides them): `pijnpunt` ("7 misverstanden
+  over ..."), `waardebelofte` ("5 tips om ... te lezen", for beginners), `inzicht` ("5 dingen die je
+  opvallen in Ruth"), `verrassing` ("5 verhalen in de Bijbel die ... verklaren"); the other hook types are
+  fine too. Every claim comes from the chapter, `brand/product.md` or broadly accepted background.
+  `style`: `dark` or `light` (the allocation's `style` target); `music` (slideshow video) one of
+  `calm`, `reflective`, `cinematic` - or leave it out (calm).
+  Text per slide is read, not heard: short. Point title max ~45 characters, text max ~140. The slideshow
+  video gives a slide 3-7 seconds depending on its words, so long slides fly by on TikTok.
 - **verse-still** - the daily verse (see Daily verse rules), every day, Instagram and Facebook only.
 
-Not made any more (Alex, 24 Oct): reel-explainer, reel-kinetic, reel-quiz, reel-list, reel-verse,
-reel-demo, carousel, post-spotlight, post-statement, reel-story in light/photo, and reel-3d in the 3D looks
-(lowpoly, rond, toon, blok, klei, silhouet, papier) and the poster looks (schets, stift, krijt).
+Not made any more (Alex, 11 Dec 2026): every reel format (reel-story, reel-3d, reel-vraag, and the
+older ones), post-spotlight, post-statement. The reel rules below stay for when reels come back.
 
 ## Traits (what each item tests)
 
@@ -134,7 +73,7 @@ reel-demo, carousel, post-spotlight, post-statement, reel-story in light/photo, 
 - **Formats, looks, voices, music, subtitles, hooks, topics:** divided by `allocation.json` (Thompson
   sampling on fair scores, see `engine/experiments.mjs`). You follow it; you do not pick winners yourself.
 - **Post times:** none to plan. The `slot` you write is only a label: Alex approves onto a pile and every
-  posting time takes the next approved item of its type (verse 07:00, one reel 19:30 on every platform;
+  posting time takes the next approved item of its type (verse 07:00, one carousel 19:30 on every platform;
   `engine/slots.mjs`), so a time test in the spec has no effect - do not plan one.
 - **Referral:** once a week, one item promotes "geef een vriend een week Pro cadeau" in its caption: plan it when no item of the target's ISO week has it yet (see `performance.json`).
 
@@ -147,9 +86,9 @@ reel-demo, carousel, post-spotlight, post-statement, reel-story in light/photo, 
 
 ## Alex's favourites
 
-The map story (`reel-story` dark) and the story films in `stickman` and `getekend`. `project.json`
-`experimentPriors` gives them a head start; between the two, the numbers decide over time. Put your best
-work into every one: real motion in every scene, a strong first second, no static frames, a story with a turn.
+For reels (paused since 11 Dec 2026): the map story (`reel-story` dark) and the story films in `stickman`
+and `getekend`. For carousels: a hook that names a number and a promise, slides that each teach one
+concrete thing, and a CTA like big apps.
 
 ## No repeats
 

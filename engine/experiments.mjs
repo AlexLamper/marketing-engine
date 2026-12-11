@@ -171,7 +171,7 @@ export const formatTolerance = slots => slots >= 7 ? 1 : 0;
  * One day: { days: 1, feedPosts: 1 on a feed day else 0, seed }. With `seed` the remainders are drawn at random
  * (see allocate), so a 1-slot group explores across days; without it the result is deterministic.
  */
-export function weekAllocation(board, { mainPerDay = 1, extraPerDay = 2, feedPosts = 4, days = 7, seed = null } = {}) {
+export function weekAllocation(board, { mainPerDay = 1, extraPerDay = 2, feedPosts = 4, days = 7, seed = null, feedPlatforms = 'instagram, facebook' } = {}) {
   const main = mainPerDay * days, extra = extraPerDay * days, reels = main + extra;
   const fmt = board.format; const voiced = reels;
   const rand = seed == null ? null : rng(seed);
@@ -181,7 +181,7 @@ export function weekAllocation(board, { mainPerDay = 1, extraPerDay = 2, feedPos
     recipe: { mainPerDay, extraPerDay, feedPosts, days },
     mainReels: { slots: main, platforms: 'instagram, facebook, tiktok, youtube', format: fmt.length ? capAllocation(share(fmt, main, .15, { minN: 4 }), [...fmt].sort((a, b) => b.pBest - a.pBest), Math.ceil(main * .55)) : {} },
     extraReels: { slots: extra, platforms: 'tiktok, youtube', format: share(fmt, extra, .5) },
-    feedPosts: { slots: feedPosts, platforms: 'instagram, facebook', format: share(board.postFormat, feedPosts, .35) },
+    feedPosts: { slots: feedPosts, platforms: feedPlatforms, format: share(board.postFormat, feedPosts, .35) },
     // targets over all reels (soft: within 1 of these is fine; the validator only warns)
     targets: {
       style: share(board.style, reels, .4), style3d: board.style3d ? share(board.style3d, Math.round(reels * .4), .6) : {}, vraagLook: board.vraagLook ? share(board.vraagLook, Math.max(1, Math.round(reels * .4)), .6) : {}, music: share(board.music, reels, .4),

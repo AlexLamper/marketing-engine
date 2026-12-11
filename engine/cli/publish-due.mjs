@@ -63,9 +63,14 @@ for (const it of due) {
   const ready = todo.filter(pl => PUBLISHERS[pl].ok());
 
   // YouTube/TikTok upload the bytes, so fetch the rendered file once
-  if (ready.some(pl => pl === 'youtube' || pl === 'tiktok') && it.media?.url) {
+  const videoUrl = it.kind === 'carousel' ? it.media?.videoUrl : it.media?.url;   // a carousel: its slideshow video
+  for (const pl of ready.filter(pl => (pl === 'youtube' || pl === 'tiktok') && !videoUrl)) {
+    it.results[pl] = { skipped: 'geen video (carrousel zonder slideshow)', at: new Date() };
+    ready.splice(ready.indexOf(pl), 1);
+  }
+  if (ready.some(pl => pl === 'youtube' || pl === 'tiktok') && videoUrl) {
     const f = join(tmp, `${it._id}.mp4`);
-    writeFileSync(f, Buffer.from(await (await fetch(it.media.url)).arrayBuffer()));
+    writeFileSync(f, Buffer.from(await (await fetch(videoUrl)).arrayBuffer()));
     it.media.file = f;
   }
   // remember a platform's in-flight state (e.g. the Instagram container) before the irreversible step
