@@ -223,7 +223,7 @@ T['carousel'] = spec => {
       el('div', '', box).style.cssText = 'width:124px;height:8px;border-radius:4px;background:var(--accent);margin-bottom:48px';
       el('div', 'serif', box, esc(s.title)).style.cssText = `font-weight:600;font-size:${fit(s.title, [[30, 104], [55, 88], [999, 74]], 860)}px;line-height:1.06;letter-spacing:-1.2px;color:${Lc.ink}`;
       if (s.sub) el('div', '', box, esc(s.sub)).style.cssText = `margin-top:36px;font-size:40px;line-height:1.38;color:${Lc.body}`;
-      const sw = el('div', 'abs', pg, 'Swipe &rarr;'); css(sw, { right: '96px', bottom: '110px', fontWeight: 700, fontSize: '32px', color: Lc.accentText });
+      const sw = el('div', 'abs swipe-hint', pg, 'Swipe &rarr;'); css(sw, { right: '96px', bottom: '110px', fontWeight: 700, fontSize: '32px', color: Lc.accentText });
       pages.push(pg); return;
     }
     const pg = frame(i, L);

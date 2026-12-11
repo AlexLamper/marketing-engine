@@ -397,7 +397,12 @@ export async function renderSpec(raw, { outDir = join(OUT, project().id), browse
       // TikTok and YouTube Shorts take no image posts through their APIs, so the same slides also become a
       // 9:16 slideshow video with calm music (no voice, so no ElevenLabs credits) - Alex, 11 Dec 2026.
       if (spec.platforms.some(p => p === 'tiktok' || p === 'youtube')) {
-        const video = slideshowVideo(spec, slides, dir, work);
+        // the video plays by itself, so its cover has no "Swipe" hint (Alex, 11 Dec 2026)
+        await page.evaluate(i => window.slide(i), 0);
+        await page.evaluate(() => document.querySelectorAll('.swipe-hint').forEach(n => { n.style.display = 'none'; }));
+        const cover = join(work, 'video-cover.jpg');
+        await page.screenshot({ path: cover, type: 'jpeg', quality: 92 });
+        const video = slideshowVideo(spec, [cover, ...slides.slice(1)], dir, work);
         result.files.video = video.file; result.duration = video.duration;
         if (video.note) result.notes.push(video.note);
       }
