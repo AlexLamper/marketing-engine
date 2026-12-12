@@ -96,10 +96,11 @@ for (let it = codeIsStale() ? null : await claim(); it; it = Date.now() < stopAt
     if (r.files.cover) media.coverUrl = await upload(r.files.cover, `${key}-cover.jpg`);
     // Quiz runs of a project with quizrun.autoPublish (Alex, 16 Nov 2026: "I don't want to ever check the
     // videos myself") go straight onto the pile: made from the platform's own questions, nothing to review.
-    const auto = it.kind === 'reel-quizrun' && project().quizrun?.autoPublish === true;
+    const auto = (it.kind === 'reel-quizrun' && project().quizrun?.autoPublish === true)
+      || (it.autoApprove === true && it.kind === 'verse-still' && !!project().dagtekst);   // dagtekst: the platform's own verse, nothing written by a model (cli/dagtekst.mjs)
     const done = auto ? { status: STATUS.APPROVED, approvedAt: new Date(), 'spec.platforms': postPlatforms(it.kind, project().platforms) } : { status: STATUS.REVIEW };
     await items.updateOne({ _id: it._id }, { $set: { ...done, media, renderNotes: r.notes, renderedAt: new Date(), renderAttempts: 0 }, $unset: { error: '' },
-      $push: { history: { $each: [{ at: new Date(), event: 'rendered' }, ...(auto ? [{ at: new Date(), event: 'auto-approve', note: 'quiz run: automatisch op de stapel' }] : [])] } } });
+      $push: { history: { $each: [{ at: new Date(), event: 'rendered' }, ...(auto ? [{ at: new Date(), event: 'auto-approve', note: it.kind === 'verse-still' ? 'dagtekst: automatisch op de stapel' : 'quiz run: automatisch op de stapel' }] : [])] } } });
     ok++;
   } catch (e) {
     console.error(`${it._id}: ${e.message}`);

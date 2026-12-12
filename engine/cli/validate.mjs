@@ -110,7 +110,7 @@ if (allocation && planned.length) {
   const R = allocation.recipe;
   for (const d of target.days.map(d => d.date)) {
     const v = planned.filter(x => x.kind === 'verse-still' && day(x) === d).length;
-    if (v !== 1) fails.push(`${d}: ${v} verse-still - every day has exactly one verse of the day`);
+    if (P.dagtekst ? v !== 0 : v !== 1) fails.push(P.dagtekst ? `${d}: ${v} verse-still planned - the daily verse (dagtekst) is made by the engine from the website, plan none` : `${d}: ${v} verse-still - every day has exactly one verse of the day`);
     const m = main.filter(x => day(x) === d).length, e = extra.filter(x => day(x) === d).length;
     if (m !== R.mainPerDay) fails.push(`${d}: ${m} main reels (instagram/facebook/tiktok/youtube), the recipe wants ${R.mainPerDay}`);
     if (e !== R.extraPerDay) fails.push(`${d}: ${e} extra reels (tiktok + youtube only), the recipe wants ${R.extraPerDay}`);

@@ -18,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-engine
+      - run: node engine/cli/each.mjs engine/cli/dagtekst.mjs 2>&1 | tee -a run.log   # the day's verse from the website, made and approved by itself
       - run: node engine/cli/each.mjs engine/cli/publish-due.mjs 2>&1 | tee -a run.log
       - run: node engine/cli/each.mjs engine/cli/kick.mjs 2>&1 | tee -a run.log
       - if: failure()

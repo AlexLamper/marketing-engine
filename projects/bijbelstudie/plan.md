@@ -19,7 +19,7 @@ the validator holds you to it):
 
 | What | Per day | Posted | Platforms |
 |---|---|---|---|
-| `verse-still` daily verse | 1 (every day) | 07:00 | instagram, facebook (never tiktok/youtube) |
+| `verse-still` daily verse (dagtekst) | 1 (every day) - NOT planned by you: `engine/cli/dagtekst.mjs` makes it from the website's own daily verse and posts it without review | 07:00 | instagram, facebook (never tiktok/youtube) |
 | `carousel` slideshow | 1 (every day, `recipe.feedPostsPerDay`) | 19:30 | instagram, facebook (photos) + tiktok, youtube (the same slides as a slideshow video with calm music, made by the engine) |
 
 No reels for now (Alex, 11 Dec: no voice-over videos, so no ElevenLabs credits are used). Alex approves
@@ -47,7 +47,7 @@ everything himself onto a pile; the posting times take the next approved item of
   `calm`, `reflective`, `cinematic` - or leave it out (calm).
   Text per slide is read, not heard: short. Point title max ~45 characters, text max ~140. The slideshow
   video gives a slide 3-7 seconds depending on its words, so long slides fly by on TikTok.
-- **verse-still** - the daily verse (see Daily verse rules), every day, Instagram and Facebook only.
+- **verse-still** - the daily verse, every day, Instagram and Facebook only. Since 12 Dec 2026 you plan NONE: the engine posts the day's dagtekst exactly as bijbelstudie.io and the app show it (validator: 0 verse-still).
 
 Not made any more (Alex, 11 Dec 2026): every reel format (reel-story, reel-3d, reel-vraag, and the
 older ones), post-spotlight, post-statement. The reel rules below stay for when reels come back.

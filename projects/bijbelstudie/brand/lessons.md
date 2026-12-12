@@ -10,6 +10,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 ## Wat we maken
 
+- Elke dag de dagtekst, precies zoals de website en de app hem tonen, als simpele afbeelding in de stijl van de eerdere vers-van-de-dag posts, automatisch op Instagram en Facebook zonder dat Alex iets doet (`engine/cli/dagtekst.mjs`; geen model schrijft er iets van). (Alex, 12 dec: "elke dag 1 dagtekst posten ... automatisch, zonder dat ik iets hoef te doen")
 - Vanaf 11 december 2026: geen reels meer, maar elke dag één carrousel/slideshow (hook, 5 inhoudsslides, een slide die de lezer iets vraagt, eindkaart) plus het vers van de dag. Alex keurt alles zelf goed. De regels over reels hieronder gelden weer als reels terugkomen. (Alex, 11 dec: koos "Slideshows / carrousels" en "Vers van de dag", "1 per dag overal", "Alles zelf keuren")
 - (Tot 11 dec) Alleen twee soorten reels: het kaartverhaal (`reel-story`, donker) en de 2D-film (`reel-3d`) in `stickman` of `getekend`. Geen andere formats, looks of stijlen. (Alex, 24 okt: "you should not use the other ones anymore")
 - Elke reel vertelt een bijbelverhaal met een echte verhaallijn: een begin dat pakt, een wending, een einde dat blijft hangen. Geen uitleg-video's of lijstjes. (Alex, 24 okt: "the storytelling videos are going to do the best")
