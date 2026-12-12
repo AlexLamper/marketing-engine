@@ -52,6 +52,7 @@ jobs:
           git config user.name "Marketing engine"; git config user.email "engine@users.noreply.github.com"
           c=projects/$PROJECT/content
           git add $c/imported $c/used-verses.json $c/queue/_errors.json projects/$PROJECT/brand/lessons.md 2>/dev/null || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"   # the planner action leaves no git credentials behind (Plan day failed here since 22 Nov 2026)
           git diff --cached --quiet || (git commit -m "revise $PROJECT: $(date -u +%F)" && git pull --rebase --autostash -q && git push)
       # after git: a comment is only marked learned once its lesson is safely in git
       - name: Lessons learned (Alex's new review comments are rules in brand/lessons.md now)

@@ -63,6 +63,7 @@ jobs:
           git config user.name "Marketing engine"; git config user.email "engine@users.noreply.github.com"
           c=projects/$PROJECT/content
           git add projects/$PROJECT/brand/lessons.md projects/$PROJECT/plan.md $c/imported $c/queue/_errors.json 2>/dev/null || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"   # the planner action leaves no git credentials behind (Plan day failed here since 22 Nov 2026)
           git diff --cached --quiet || (git commit -m "learn $PROJECT: $(TZ=Europe/Amsterdam date +%F)" && git pull --rebase --autostash -q && git push)
       - name: Lessons learned (and the engine fix, when needed)
         if: steps.fb.outputs.run == '1'

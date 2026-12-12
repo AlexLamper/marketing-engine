@@ -62,6 +62,7 @@ jobs:
           ids=$( [ -f RERENDER.txt ] && grep -Eo '[0-9]{4}-w[0-9]{2}-[a-z0-9-]+' RERENDER.txt | sort -u | paste -sd+ - || true )
           for f in ENGINE-FIX.md RERENDER.txt; do if git ls-files --error-unmatch $f >/dev/null 2>&1; then git rm -q $f; git commit -qm "drop $f"; else rm -f $f; fi; done
           if [ -z "$(git log origin/main..HEAD --oneline)" ]; then echo "no engine change committed" | tee -a run.log; fi
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"   # the planner action leaves no git credentials behind (Plan day failed here since 22 Nov 2026)
           if [ -n "$(git log origin/main..HEAD --oneline)" ]; then git pull --rebase -q origin main && git push origin HEAD:main; fi
           SHA=$(git rev-parse --short HEAD); URL="https://github.com/$GITHUB_REPOSITORY/commits/main"
           if [ -n "$ids" ]; then node engine/cli/requeue.mjs "ids=$ids" 2>&1 | tee -a run.log; gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/render.yml/dispatches" -f ref=main -f "inputs[project]=$PROJECT"; fi

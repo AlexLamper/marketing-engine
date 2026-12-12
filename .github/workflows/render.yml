@@ -28,6 +28,7 @@ jobs:
         run: |
           git config user.name "Marketing engine"; git config user.email "engine@users.noreply.github.com"
           git add -A projects/*/content/queue projects/*/content/imported
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"   # the planner action leaves no git credentials behind (Plan day failed here since 22 Nov 2026)
           git diff --cached --quiet || (git commit -m "import: $(date -u +%F)" && git pull --rebase --autostash -q && git push)
       - name: Put items back in the queue
         if: ${{ inputs.requeue }}
