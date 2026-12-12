@@ -18,6 +18,14 @@ const today = localDate(new Date(), tz);                       // { y, m, d }
 const date = `${today.y}-${String(today.m).padStart(2, '0')}-${String(today.d).padStart(2, '0')}`;
 const id = `${date}-dagtekst`;
 const d = await db();
+// A dagtekst that never got posted on its own day is dropped: left on the pile it would go out a day late and
+// every later verse would follow one day behind the website.
+const dayStart = zonedTime(today, '00:00', tz);
+const stale = await d.collection('items').updateMany({ _id: { $regex: /-dagtekst$/ }, slot: { $lt: dayStart }, status: { $in: [STATUS.QUEUED, STATUS.RENDERING, STATUS.REVIEW, STATUS.APPROVED] }, postAt: null },
+  { $set: { status: STATUS.REJECTED, updatedAt: new Date() }, $push: { history: { at: new Date(), event: 'reject', note: 'dagtekst of a past day, not posted' } } });
+if (stale.modifiedCount) console.log(`[${P.id}] dropped ${stale.modifiedCount} old dagtekst item(s)`);
+// Today's posting time (+ its 3 h window) is over: make nothing, tomorrow's verse is made after midnight.
+if (Date.now() >= zonedTime(today, (P.dagtekst.time || '07:00'), tz).getTime() + 3 * 3600e3 && !(await d.collection('items').findOne({ _id: id }))) { console.log(`[${P.id}] too late for ${id}, waiting for tomorrow`); await close(); process.exit(0); }
 if (await d.collection('items').findOne({ _id: id })) { console.log(`[${P.id}] ${id} exists`); await close(); process.exit(0); }
 
 const r = await fetch(P.dagtekst.url || `https://www.${P.web}/api/bible/daytext`, { headers: { 'User-Agent': 'marketing-engine' } });
