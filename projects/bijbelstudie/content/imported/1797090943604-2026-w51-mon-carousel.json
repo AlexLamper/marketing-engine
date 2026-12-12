@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-mon-carousel",
+  "kind": "carousel",
+  "week": "2026-W51",
+  "slot": "2026-12-14T19:30:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "caption": "Amen is meer dan het einde van een gebed. Het betekent: dit staat vast.\n\nLees elk hoofdstuk met uitleg en context ernaast in BijbelStudie.\n\nTip: geef een vriend een week Pro cadeau, via je eigen link in de app.\n\nDownload BijbelStudie gratis.",
+  "hashtags": ["#amen", "#bijbel", "#bijbelstudie", "#bijbellezen", "#gebed"],
+  "experiment": {
+    "feedType": "carousel",
+    "hook": "vraag",
+    "topic": "woord",
+    "note": "Woord + vraag volgens allocation. Licht na zondag donker, muziek cinematic na reflective. Referral (eerste item W51). Nehemia 8 zonder versnummer: SV 8:7 = 8:6 elders."
+  },
+  "basedOn": "SV: Nehemia 8:7 (het volk antwoordt amen, amen), Johannes (25x 'Voorwaar, voorwaar' = Grieks amen, amen), 1 Corinthiërs 14:16, 2 Corinthiërs 1:20, Openbaring 3:14. Hebreeuws amen: stam vast/betrouwbaar, ook 'geloven'. Referral: een week Pro cadeau.",
+  "subject": "Het woord amen",
+  "style": "light",
+  "music": "cinematic",
+  "slides": [
+    { "type": "cover", "title": "Je hoort het na elk gebed. Maar wat betekent \"amen\"?", "sub": "En waarom zei Jezus het vóór Zijn woorden, niet erna?" },
+    { "type": "point", "title": "Amen betekent: dit staat vast", "text": "Het Hebreeuwse woord komt van vast en betrouwbaar. Ook het woord voor geloven komt uit die stam." },
+    { "type": "point", "title": "Amen is een antwoord", "text": "Ezra loofde God, en het hele volk antwoordde: amen, amen. Met de handen omhoog (Nehemia 8)." },
+    { "type": "point", "title": "Jezus draaide het om", "text": "Zijn \"voorwaar\" is in het Grieks: amen. Hij zegt het vóór Zijn woorden: Hij staat er zelf voor in. In Johannes 25 keer dubbel." },
+    { "type": "point", "title": "Eerst begrijpen, dan amen", "text": "In 1 Korinthe 14:16 vraagt Paulus hoe iemand amen kan zeggen op een dankgebed dat hij niet verstaat." },
+    { "type": "verse", "verse": "2 Corinthiërs 1:20", "note": "In Christus zijn Gods beloften zeker. Openbaring 3:14 noemt Hem zelfs: de Amen." },
+    { "type": "text", "title": "Welke wist jij nog niet?", "text": "Zet het nummer in de reacties. Bewaar dit en lees de teksten zelf na." }
+  ],
+  "endCard": { "headline": "Begrijp waar je amen op zegt." }
+}
