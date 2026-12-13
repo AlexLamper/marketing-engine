@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-tue-carousel",
+  "kind": "carousel",
+  "week": "2026-W51",
+  "slot": "2026-12-15T19:30:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "caption": "Bijna iedereen kent Filippenzen 4:13. Maar Paulus schreef het als gevangene, in een bedankbrief, over tevreden zijn.\n\nWelk vers wil jij zo eens lezen?\n\nLees Filippenzen 4 met de context en uitleg erbij in BijbelStudie. Download BijbelStudie gratis.",
+  "hashtags": ["#filippenzen", "#bijbel", "#bijbelstudie", "#bijbellezen", "#bijbelvers"],
+  "experiment": {
+    "feedType": "carousel",
+    "hook": "waardebelofte",
+    "topic": "app",
+    "note": "Waardebelofte + app volgens allocation: de 3 stappen volgen een studie in de app (context, lezen, verdieping). Donker na licht, muziek calm na reflective en cinematic."
+  },
+  "basedOn": "SV Fil 4:10-18 (gift uit Filippi via Epafroditus), 4:11-12 (geleerd vergenoegd te zijn; honger en verzadigd, gebrek en overvloed), 1:13 (mijn banden). Grieks autarkes (4:11), Stoicijns ideaal. App: Kies een hoofdstuk, stap Bijbelse context (08-les-context).",
+  "subject": "Filippenzen 4:13 in zijn verband",
+  "style": "dark",
+  "music": "calm",
+  "slides": [
+    { "type": "cover", "title": "Begrijp een bekend vers in 3 stappen", "sub": "We oefenen op Filippenzen 4:13. Daarna kun je dit bij elk vers." },
+    { "type": "verse", "verse": "Filippenzen 4:13", "note": "Vaak gelezen als: met Hem lukt me alles. Maar waar schreef Paulus dit over?" },
+    { "type": "point", "title": "Vraag: wie schrijft aan wie, en waar?", "text": "Paulus zit gevangen (1:13). De gemeente in Filippi stuurde hem een gift (4:18). Vers 13 staat midden in zijn bedankje." },
+    { "type": "point", "title": "Lees de verzen ervoor", "text": "Vers 11 en 12: Paulus leerde tevreden te zijn, met honger en met een volle maag, in gebrek en in overvloed. Daar gaat 'alle dingen' over." },
+    { "type": "point", "title": "Zoek één woord op in de grondtekst", "text": "Tevreden (vers 11) is in het Grieks autarkes: genoeg hebben. Voor de Stoïcijnen: genoeg aan jezelf. Voor Paulus: genoeg door Christus." },
+    { "type": "screen", "screenshot": "08-les-context", "title": "Je hoeft het niet alleen uit te zoeken", "text": "Kies een hoofdstuk in BijbelStudie: eerst de context, dan de tekst, dan de uitleg erbij." },
+    { "type": "text", "title": "Nu jij", "text": "Neem een vers dat je vaak hoort en probeer deze 3 stappen. Welk vers kies jij? Zet het in de reacties." }
+  ],
+  "endCard": { "headline": "Lees elk vers in zijn verband." }
+}
