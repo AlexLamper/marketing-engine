@@ -20,8 +20,9 @@ the validator holds you to it):
 | What | Per day | Posted | Platforms |
 |---|---|---|---|
 | `verse-still` daily verse (dagtekst) | 1 (every day) - NOT planned by you: `engine/cli/dagtekst.mjs` makes it from the website's own daily verse and posts it without review | 07:00 | instagram, facebook (never tiktok/youtube) |
-| `carousel` slideshow | 1 (every day, `recipe.feedPostsPerDay`) | 19:30 | instagram, facebook (photos) + tiktok, youtube (the same slides as a slideshow video with calm music, made by the engine) |
+| `carousel` slideshow | 0 (Alex, 14 Dec 2026: no daily carousel any more) | - | - |
 
+Since 14 Dec 2026 plan no new items: on Mondays only the week report (and comment replies).
 No reels for now (Alex, 11 Dec: no voice-over videos, so no ElevenLabs credits are used). Alex approves
 everything himself onto a pile; the posting times take the next approved item of their type
 (`engine/slots.mjs`), so the `slot` is only a label. Ids: `<idPrefix>-verse`, `<idPrefix>-carousel`.

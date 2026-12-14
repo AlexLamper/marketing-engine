@@ -1,7 +1,7 @@
 // Keeps a quiz-run channel stocked, per project with "quizrun" in project.json (BijbelQuiz nl, Bible
 // Quizzes en, ...). Runs every few hours (quizrun.yml); each run makes what is missing to keep about two
 // days of videos ahead (quizrun.perDay x 2) and leaves them queued for render-pending, which puts them on
-// the pile by itself (quizrun.autoPublish). Nothing for Alex to review: every question and answer comes
+// the pile only when quizrun.autoPublish is true; else it waits for Alex's review (his choice since 14 Dec 2026). Every question and answer comes
 // from the platform (engine/quizrun/make.mjs), every other word from engine/quizrun/locales.mjs.
 //
 // It waits, without making anything, while

@@ -103,7 +103,7 @@
       "12:30",
       "19:30"
     ],
-    "autoPublish": true,
+    "autoPublish": false,
     "minQuizzes": 20,
     "music": "upbeat",
     "timer": 6

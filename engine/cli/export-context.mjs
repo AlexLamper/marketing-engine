@@ -126,5 +126,13 @@ if (skip) {
   console.log(`[${P.id}] enough waiting (${backlog} to make or review, ${pile} approved on the pile) - no new day planned today`);
   if (process.env.GITHUB_OUTPUT) (await import('node:fs')).appendFileSync(process.env.GITHUB_OUTPUT, 'skip=true\n');
 }
+// Nothing to plan (recipe 0 reels and 0 feed posts; BijbelStudie, Alex 14 Dec 2026): Claude only runs for the
+// Monday report or comments that wait for a reply, so no tokens go to an empty day.
+const monday = new Intl.DateTimeFormat('en-US', { timeZone: P.timezone, weekday: 'short' }).format(new Date()) === 'Mon';
+const empty = P.recipe?.reelsPerDay === 0 && P.recipe?.feedPostsPerDay === 0;
+if (!skip && empty && !monday && !comments.length && !process.env.PLAN_FORCE) {
+  console.log(`[${P.id}] nothing to plan (recipe: no reels, no feed posts) and no report or replies today`);
+  if (process.env.GITHUB_OUTPUT) (await import('node:fs')).appendFileSync(process.env.GITHUB_OUTPUT, 'skip=true\n');
+}
 await heartbeat('plan', { day: T.date, items: rows.length, changes: changes.length });
 await close();

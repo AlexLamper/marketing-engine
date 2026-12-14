@@ -92,10 +92,10 @@
   "narratorOnly": true,
   "recipe": {
     "reelsPerDay": 0,
-    "feedPosts": 1,
-    "feedPostsPerDay": 1
+    "feedPosts": 0,
+    "feedPostsPerDay": 0
   },
-  "_formatsNote": "Alex 11 Dec 2026: no more reels for now. Every day one carousel/slideshow (hook, 5 content slides, engagement slide, end card) at 19:30 on every platform - photos on Instagram/Facebook, the same slides as a slideshow video with calm music on TikTok/YouTube - plus the verse of the day at 07:00 (Instagram + Facebook). Alex approves everything himself. Earlier (24 Oct): only reel-story and reel-3d.",
+  "_formatsNote": "Alex 14 Dec 2026: no more daily carousel either - nothing is planned by itself now, only the verse of the day. Before: Alex 11 Dec 2026: no more reels for now. Every day one carousel/slideshow (hook, 5 content slides, engagement slide, end card) at 19:30 on every platform - photos on Instagram/Facebook, the same slides as a slideshow video with calm music on TikTok/YouTube - plus the verse of the day at 07:00 (Instagram + Facebook). Alex approves everything himself. Earlier (24 Oct): only reel-story and reel-3d.",
   "postingTimes": {
     "feed": [
       "19:30"
