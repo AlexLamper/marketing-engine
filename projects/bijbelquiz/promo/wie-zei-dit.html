@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 3 - Wie zei dit? */
+VIDEOS['wie-zei-dit'] = { bg: 'gold', dur: 15.4, build() {
+  const b = brand(false);
+  const h = head(300, 'Wie zei dit?');
+  const R = [
+    { quote: '"Ben ik mijns<br>broeders hoeder?"', a: ['Jakob', 'Kain', 'Habel', 'Ezau'], ok: 1, ref: 'Genesis 4:9' },
+    { quote: '"Uw volk is mijn volk,<br>en uw God mijn God."', a: ['Naomi', 'Orpa', 'Esther', 'Ruth'], ok: 3, ref: 'Ruth 1:16' },
+  ];
+  const start = .9, len = 5.5;
+  const blocks = R.map((q, i) => {
+    const t0 = start + i * len, wrap = box(470);
+    el('card', `<div class="q" style="margin:0;font-size:66px;min-height:170px">${q.quote}</div><div class="ref" style="margin-top:22px;height:60px"><span class="chip y">${q.ref}</span></div>`, wrap, 'margin-bottom:44px');
+    const as = q.a.map((x, j) => answer(wrap, x, 'ABCD'[j]));
+    const r = ring(document.getElementById('stage'), 150, false, 'left:465px;top:1500px');
+    sfx(t0, 'pop'); ticks(t0 + .8, 3); sfx(t0 + 3.9, 'correct');
+    return { wrap, as, r, t0, q, ref: wrap.querySelector('.ref') };
+  });
+  const tEnd = start + 2 * len;
+  const curtain = el('lapis', '', undefined, 'position:absolute;left:0;right:0;height:2100px;border-radius:70px 70px 0 0');
+  const e = endCard('Ken jij de stemmen<br>uit de Bijbel?', true, 500);
+  const b2 = document.getElementById('stage'); b2.appendChild(e.wrap);
+  sfx(tEnd, 'soft'); sfx(tEnd + .8, 'pop');
+  return t => {
+    show(b, t, .1); show(h, t, .1);
+    blocks.forEach((k, i) => {
+      show(k.wrap, t, k.t0, i ? 1e9 : k.t0 + len - .3);
+      const done = t >= k.t0 + 3.9;
+      k.as.forEach((a, j) => a.state(done ? (j === k.q.ok ? 'ok' : 'dim') : ''));
+      k.ref.style.opacity = P(t, k.t0 + 3.9, .3);
+      k.r(t, k.t0 + .8, 3);
+    });
+    const c = P(t, tEnd, .7, io);
+    curtain.style.top = lerp(1920, -90, c) + 'px';
+    cascade(e, t, tEnd + .65);
+  };
+}};
+play('wie-zei-dit');
+</script>

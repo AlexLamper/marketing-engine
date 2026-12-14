@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 8 - Quizavond zonder voorbereiding */
+VIDEOS['quizavond-geregeld'] = { bg: 'lapis', dur: 15.6, build() {
+  const clock = el('h on-dark', '19:52', undefined, at(520, 'font-size:250px'));
+  const c1 = sub(830, 'Om 20:00 begint de quizavond.', true);
+  const c2 = head(960, 'En jij hebt<br>nog niets.', true);
+  const step = (n, txt) => el('h on-dark', `<span style="display:inline-block;width:86px;height:86px;border-radius:22px;background:#E9B12E;color:#3D2C05;font-size:50px;line-height:86px;vertical-align:8px;margin-right:24px">${n}</span>${txt}`, undefined, at(260, 'font-size:68px'));
+  const s1 = step(1, 'Kies een quiz'), s2 = step(2, 'Deel de code'), s3 = step(3, 'Spelen maar');
+  const ph = iphone(590, document.getElementById('stage'));
+  const samen = ph.shot('samen'), lobby = ph.shot('lobby'), spel = ph.shot('spel'), stand = ph.shot('stand'), uit = ph.shot('uitslag');
+  const done = el('card', `<div class="h" style="font-size:110px">19:54</div><div class="sub">Quizavond geregeld.</div>`, undefined, at(700));
+  const e = endCard('Je quizavond staat<br>in een paar tikken.', true, 520);
+  const flipper = el('h on-dark', '', undefined, at(590, 'font-size:190px'));
+  sfx(.15, 'tick2'); sfx(1.15, 'tick2'); sfx(2.15, 'tick2'); sfx(3.2, 'soft'); sfx(5.3, 'tap'); sfx(7.2, 'pop'); sfx(9.2, 'correct'); sfx(10.9, 'fanfare'); sfx(12.4, 'soft'); sfx(13.6, 'pop');
+  return t => {
+    show(clock, t, .1, 3, { dur: .3 }); show(c1, t, .6, 3); show(c2, t, 1.5, 3);
+    ph.place(540, lerp(2000, 440, P(t, 3, .7, io)) + lerp(0, 1700, P(t, 11.7, .6, io)));
+    ph.time.textContent = t < 7 ? '19:52' : t < 9 ? '19:53' : '19:54';
+    show(s1, t, 3.4, 5.2); show(s2, t, 5.4, 7); show(s3, t, 7.3, 11.6);
+    screens(t, [[0, samen], [5.4, lobby], [7.3, spel], [9.2, stand], [10.8, uit]]);
+    ph.tap(t, 5.25, 645, 1130);
+    show(done, t, 12.1, 13.2);
+    // end: the clock card flips away and the logo flips in
+    const f = P(t, 13.2, .3, io);
+    if (t >= 13.2) done.style.transform = `perspective(1600px) rotateX(${f * 90}deg)`;
+    cascade(e, t, 13.55, [e.mark], .12);
+    const m = P(t, 13.5, .45);
+    e.mark.style.opacity = m > 0 ? 1 : 0; e.mark.style.transform = `perspective(900px) rotateX(${(1 - m) * -90}deg)`;
+  };
+}};
+play('quizavond-geregeld');
+</script>

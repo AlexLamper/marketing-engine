@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 6 - Zet ze op volgorde */
+VIDEOS['zet-op-volgorde'] = { bg: 'sky', dur: 13.6, build() {
+  const b = brand(false);
+  const h = head(300, 'Wie leefde<br>het eerst?');
+  const s = sub(545, 'Zet ze in de goede volgorde.');
+  const names = ['David', 'Daniël', 'Noach', 'Mozes'], rank = [2, 3, 0, 1];
+  const what = ['versloeg Goliath', 'in de leeuwenkuil', 'bouwde de ark', 'bij de brandende braamstruik'];
+  const cards = names.map((n, i) => el('card', `<div style="display:flex;align-items:center;gap:30px;text-align:left"><i class="num" style="flex:none;width:92px;height:92px;border-radius:24px;background:#EAEEF7;color:#35548C;font:600 50px/92px Fredoka;font-style:normal;text-align:center">${'ABCD'[i]}</i><div><div style="font:600 62px/1.1 Fredoka">${n}</div><div style="font:700 34px/1.3 Nunito;color:#6B6860">${what[i]}</div></div></div>`, undefined, 'position:absolute;left:110px;right:110px;padding:32px 36px'));
+  const r = ring(document.getElementById('stage'), 170, false, 'left:455px;top:1520px');
+  const ask = sub(1540, 'Had jij ze goed?');
+  const e = endCard('Elk bijbelboek,<br>in korte quizzen.', false, 500);
+  sfx(.2, 'soft'); names.forEach((_, i) => sfx(.8 + i * .22, 'pop')); ticks(2.6, 4); sfx(6.7, 'slide'); [0, 1, 2, 3].forEach(i => sfx(7.6 + i * .28, 'step' + i)); sfx(10.4, 'slide'); sfx(11, 'correct');
+  return t => {
+    show(b, t, .1, 10.3); show(h, t, .1, 10.3); show(s, t, .4, 10.3);
+    const m = P(t, 6.7, .9, io), g = P(t, 10.3, .65, io);
+    cards.forEach((c, i) => {
+      const from = 650 + i * 205, to = 650 + rank[i] * 205;
+      const y = lerp(from, to, m);
+      c.style.top = y + 'px';
+      show(c, t, .8 + i * .22);
+      // the four cards stack up and turn into the logo
+      c.style.transform += ` translateY(${(640 - y) * g}px) scale(${1 - .72 * g})`;
+      c.style.opacity *= 1 - P(t, 10.8, .25);
+      const ok = t >= 7.6 + rank[i] * .28;
+      const num = c.querySelector('.num');
+      num.textContent = ok ? rank[i] + 1 : 'ABCD'[i];
+      num.style.background = ok ? '#3F6B4F' : '#EAEEF7'; num.style.color = ok ? '#fff' : '#35548C';
+      c.style.borderColor = ok ? '#3F6B4F' : '#DEDBD3';
+    });
+    r(t, 2.6, 4);
+    show(ask, t, 8.9, 10.3);
+    cascade(e, t, 10.9, [e.mark], .12);
+    const k = P(t, 10.85, .45);
+    e.mark.style.opacity = k; e.mark.style.transform = `scale(${lerp(.7, 1, k)})`;
+  };
+}};
+play('zet-op-volgorde');
+</script>

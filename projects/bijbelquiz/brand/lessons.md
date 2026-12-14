@@ -12,6 +12,11 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Quiz-run video's (`reel-quizrun`): tien echte vragen van het platform, van makkelijk naar expert, met timer en antwoordlijst. Alex kijkt ze nooit na: ze worden vanzelf gemaakt, goedgekeurd en geplaatst (`quizrun.autoPublish`); hij geeft af en toe feedback. (Alex, 16 nov: "I don't want to EVER check the video's myself")
 
+- Promovideo's zijn vooral interactief: quizvragen waarbij de kijker zelf meedoet (aftellen, dan het antwoord). Dat is meteen het product; app-schermen zijn niet nodig. Alleen de echte BijbelQuiz-stijl. (Alex, 14 dec: "Het moeten vooral interactieve video's worden met quizvragen")
+- Komt er toch een telefoon in beeld, dan is die super realistisch. (Alex, 14 dec)
+
+- Zelfgemaakte video's wil Alex direct in de Marketing studio zien (Te beoordelen), als bron in promo/, niet alleen in de chat. (Alex, 14 dec: "eigenlijk zou ik ze direct in de Marketing studio moeten zien")
+
 ## Verhaal en script
 
 ## Stem en geluid

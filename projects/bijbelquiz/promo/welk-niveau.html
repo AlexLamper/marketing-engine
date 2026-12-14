@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 2 - Tot welk niveau kom jij? (real platform questions) */
+VIDEOS['welk-niveau'] = { bg: 'paper', dur: 15.6, build() {
+  const b = brand(false);
+  const intro = head(760, 'Tot welk niveau<br>kom jij?');
+  const Q = [
+    { lv: 'Makkelijk', c: 'g', q: 'Welke keizer gaf het bevel dat de hele wereld ingeschreven moest worden?', a: ['Claudius', 'Nero', 'Augustus', 'Tiberius'], ok: 2 },
+    { lv: 'Gemiddeld', c: 'y', q: 'Hoeveel bleef er van het brood over nadat iedereen genoeg gegeten had?', a: ['Twaalf korven vol', 'Vijf korven vol', 'Twee korven vol', 'Zeven manden vol'], ok: 0 },
+    { lv: 'Moeilijk', c: 'c', q: 'Na hoeveel jaar beloofde de HEERE de ballingen terug te brengen?', a: ['Zeven jaar', 'Veertig jaar', 'Zeventig jaar', 'Twee jaar'], ok: 2 },
+  ];
+  const start = 1.3, len = 3.9;
+  const dots = el('', Q.map(() => '<i style="display:inline-block;width:150px;height:16px;border-radius:8px;background:#D9D6CE;margin:0 9px"></i>').join(''), undefined, at(270, 'text-align:center'));
+  const blocks = Q.map((q, i) => {
+    const wrap = box(350);
+    el('card', `<span class="chip ${q.c}">${q.lv}</span><div class="q" style="font-size:54px">${q.q}</div>`, wrap, 'min-height:400px;margin-bottom:36px');
+    const as = q.a.map((x, j) => answer(wrap, x, 'ABCD'[j]));
+    const t0 = start + i * len;
+    const r = ring(document.getElementById('stage'), 150, false, 'left:465px;top:1420px');
+    sfx(t0, 'pop'); ticks(t0 + .5, 2); sfx(t0 + 2.6, 'correct');
+    return { wrap, as, r, t0, q };
+  });
+  const e = endCard('Van makkelijk tot moeilijk:<br>hoe ver kom jij?', false, 500);
+  // the progress ring closes around the logo
+  const big = el('', `<svg viewBox="0 0 100 100" width="320" height="320"><circle cx="50" cy="50" r="47" fill="none" stroke="#E9B12E" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="295.3" transform="rotate(-90 50 50)"/></svg>`, undefined, 'position:absolute;left:380px;top:465px');
+  const arc = big.querySelector('circle');
+  const tEnd = start + 3 * len; sfx(tEnd + .1, 'soft'); sfx(tEnd + .9, 'pop');
+  return t => {
+    show(b, t, .1, tEnd - .1);
+    show(intro, t, .1, start - .25, { dur: .35 });
+    show(dots, t, start, tEnd - .1);
+    [...dots.children].forEach((d, i) => d.style.background = t >= start + i * len + 2.6 ? '#3F6B4F' : t >= start + i * len ? '#35548C' : '#D9D6CE');
+    blocks.forEach(k => {
+      show(k.wrap, t, k.t0, k.t0 + len - .3, { durOut: .25 });
+      const done = t >= k.t0 + 2.6;
+      k.as.forEach((a, j) => a.state(done ? (j === k.q.ok ? 'ok' : 'dim') : ''));
+      k.r(t, k.t0 + .5, 2);
+    });
+    cascade(e, t, tEnd + .25);
+    big.style.opacity = P(t, tEnd, .2);
+    arc.style.strokeDashoffset = 295.3 * (1 - P(t, tEnd + .1, 1, io));
+  };
+}};
+play('welk-niveau');
+</script>

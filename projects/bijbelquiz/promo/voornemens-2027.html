@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 9 - Voornemens 2027 */
+VIDEOS['voornemens-2027'] = { bg: 'paper', dur: 15.6, build() {
+  const stage = document.getElementById('stage');
+  const e = endCard('Bouw je reeks op,<br>dag na dag.', false, 520);
+  const sheet = el('', '', stage, 'position:absolute;inset:0;background:linear-gradient(180deg,#F8ECE6,#ECEAE4)');
+  const b = el('brand', `<span class="mk">${MARK}</span><span>Bijbel<b>Quiz</b></span>`, sheet, 'top:150px');
+  const h = el('h', 'Voornemens<br>2027', sheet, at(300));
+  const note = el('card', '', sheet, at(600, 'text-align:left;padding:30px 50px'));
+  const rows = ['Meer sporten', 'Minder scrollen', 'De Bijbel beter kennen'].map((txt, i) => {
+    const row = el('', `<i style="flex:none;width:70px;height:70px;border:6px solid #BDB9B0;border-radius:18px;color:#fff;padding:5px;font-style:normal"></i><span></span>`, note, `display:flex;align-items:center;gap:30px;height:150px;font:600 56px Fredoka;${i < 2 ? 'border-bottom:3px solid #EEECE7' : ''}`);
+    return { row, box: row.querySelector('i'), text: row.querySelector('span'), txt, t0: .6 + i * 1.2 };
+  });
+  rows.forEach(r => { for (let k = 0; k < r.txt.length; k += 2) sfx(r.t0 + k * .035, 'key', .7); });
+  const q = el('sub', 'Maar waar begin je?', sheet, at(1210));
+  const plan = el('h', 'Begin klein:<br>1 quiz per dag.', sheet, at(1180, 'font-size:70px;color:#35548C'));
+  const week = el('', '', sheet, 'position:absolute;left:90px;right:90px;top:1410px;display:flex;justify-content:space-between');
+  const days = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map((d, i) => {
+    const c = el('', `<div style="width:108px;height:108px;border-radius:30px;background:#fff;border:3px solid #DEDBD3;padding:22px;color:#fff"></div><div style="font:800 32px Nunito;color:#6B6860;text-align:center;margin-top:12px">${d}</div>`, week);
+    sfx(8.2 + i * .42, 'step' + Math.min(i, 3), .9);
+    return c.firstChild;
+  });
+  const flame = el('', `<svg viewBox="0 0 24 24" width="110" height="110"><path fill="#D9734F" d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4.2 2.5-5 0 2 1 3 2 3 0-3.500.5-6 .5-8z"/></svg><div style="font:600 46px Fredoka;color:#A04A2F">7 dagen op rij</div>`, sheet, at(1600, 'text-align:center'));
+  sfx(5.2, 'pop'); sfx(6.4, 'correct'); sfx(11.2, 'fanfare', .6); sfx(13, 'slide'); sfx(13.8, 'pop');
+  return t => {
+    show(b, t, .1); show(h, t, .1); show(note, t, .35);
+    rows.forEach((r, i) => {
+      r.text.textContent = r.txt.slice(0, Math.floor(clamp((t - r.t0) / .035, 0, r.txt.length)));
+      const pick = i === 2 && t >= 6.4;
+      r.box.innerHTML = pick ? CHECK : ''; r.box.style.background = pick ? '#3F6B4F' : 'transparent'; r.box.style.borderColor = pick ? '#3F6B4F' : '#BDB9B0';
+      r.row.style.color = i < 2 && t > 5.2 ? '#9A978F' : '#1B1A18';
+    });
+    show(q, t, 4.9, 6.5); show(plan, t, 6.8);
+    show(week, t, 7.6);
+    days.forEach((d, i) => { const on = t >= 8.2 + i * .42; d.innerHTML = on ? CHECK : ''; d.style.background = on ? '#3F6B4F' : '#fff'; d.style.borderColor = on ? '#2C4D38' : '#DEDBD3'; });
+    show(flame, t, 11.1);
+    // end: the page is pulled up and off
+    const up = P(t, 13, .8, io);
+    sheet.style.transform = `translateY(${-1960 * up}px) rotate(${-4 * up}deg)`;
+    cascade(e, t, 13.35, [], .11);
+  };
+}};
+play('voornemens-2027');
+</script>

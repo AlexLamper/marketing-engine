@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 1 - Raad het bijbelboek */
+VIDEOS['raad-het-boek'] = { bg: 'lapis', dur: 15, build() {
+  const b = brand(true);
+  const h = head(300, 'Raad het<br>bijbelboek', true);
+  const s = sub(540, '3 hints - bij welke weet jij het?', true);
+  const hints = ['Een grote storm op zee', 'Drie dagen in een vis', 'Een grote stad: Nineve'];
+  const cards = hints.map((txt, i) => el('card', `<span class="chip">Hint ${i + 1}</span><div class="q" style="font-size:54px;margin-top:20px">${txt}</div>`, undefined, at(660 + i * 250, 'padding:30px 40px')));
+  const r = ring(document.getElementById('stage'), 190, true, 'left:445px;top:1430px');
+  const ans = el('card', `<span class="chip y">Het antwoord</span><div class="h" style="font-size:170px;margin-top:20px">Jona</div>`, undefined, at(760, 'padding:60px 40px 50px'));
+  const ask = sub(1190, 'Bij welke hint wist jij het?<br>Zet 1, 2 of 3 in de reacties.', true);
+  const e = endCard('Quizzen over<br>elk bijbelboek.', true, 520);
+  const T = [1.4, 3.4, 5.4];
+  sfx(.2, 'soft'); T.forEach(t => sfx(t, 'pop')); ticks(7.2, 3); sfx(10.2, 'correct'); sfx(12.6, 'soft');
+  return t => {
+    show(b, t, .1, 12.1);
+    show(h, t, .15, 9.9); show(s, t, .55, 9.9);
+    cards.forEach((c, i) => show(c, t, T[i], 9.9));
+    r(t, 7.2, 3);
+    // answer card turns over into the logo
+    const flip = P(t, 12.1, .35, io), back = P(t, 12.45, .4);
+    show(ans, t, 10.15, 1e9, { s: 1 }); ans.style.transform += ` scaleX(${1 - flip})`;
+    if (flip >= 1) ans.style.visibility = 'hidden';
+    show(ask, t, 10.7, 12);
+    cascade(e, t, 12.7, [e.mark], .12);
+    e.mark.style.opacity = back > 0 ? 1 : 0; e.mark.style.transform = `scaleX(${back})`;
+  };
+}};
+play('raad-het-boek');
+</script>

@@ -1,0 +1,26 @@
+{
+ "id": "2026-w51-upload-ruzie-in-de-groepsapp",
+ "week": "2026-W51",
+ "slot": "2026-12-14T09:06:00+01:00",
+ "platforms": [
+  "instagram",
+  "facebook",
+  "youtube"
+ ],
+ "kind": "reel-upload",
+ "video": "ruzie-in-de-groepsapp.mp4",
+ "coverAt": 4.8,
+ "caption": "Twee antwoorden in de familie-app? Speel het uit. Samen spelen is gratis, tot 20 spelers.\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+ "hashtags": [
+  "#bijbel",
+  "#bijbelquiz",
+  "#samenspelen",
+  "#gezin"
+ ],
+ "basedOn": "Quizzen en Samen spelen op BijbelQuiz",
+ "subject": "samen spelen na discussie in de familie-app",
+ "experiment": {
+  "topic": "app",
+  "note": "eigen promovideo uit de chat, ronde 1"
+ }
+}

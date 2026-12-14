@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 5 - Kerst: waar of niet waar */
+VIDEOS['kerst-waar-of-niet'] = { bg: 'navy', dur: 16, build() {
+  const stage = document.getElementById('stage');
+  const snow = [...Array(70)].map((_, i) => {
+    const r = n => (Math.sin(i * 91.7 + n * 47.3) * 43758.5453 % 1 + 1) % 1;
+    const s = 4 + r(1) * 9;
+    const n = el('', '', stage, `position:absolute;width:${s}px;height:${s}px;border-radius:50%;background:#fff;opacity:${.12 + r(2) * .3}`);
+    return { n, x: r(3) * 1080, y: r(4) * 1920, v: 30 + r(5) * 60, p: r(6) * 6 };
+  });
+  const b = brand(true);
+  const h = head(300, 'Kerstquiz', true);
+  const s = sub(420, 'Waar of niet waar?', true);
+  const R = [
+    { q: 'Er kwamen precies drie wijzen op bezoek.', ok: 1, why: 'De Bijbel noemt geen aantal.<br>Wel drie geschenken.', ref: 'Mattheüs 2:11' },
+    { q: 'Jezus werd in een kribbe gelegd.', ok: 0, why: 'Er was geen plaats<br>in de herberg.', ref: 'Lukas 2:7' },
+    { q: 'De herders waren in het veld en waakten in de nacht.', ok: 0, why: 'Zij hielden de nachtwacht<br>over hun kudde.', ref: 'Lukas 2:8' },
+  ];
+  const start = .9, len = 3.9;
+  const blocks = R.map((q, i) => {
+    const t0 = start + i * len, wrap = box(560);
+    el('card', `<span class="chip">Stelling ${i + 1}</span><div class="q" style="font-size:64px;min-height:240px">${q.q}</div>`, wrap, 'margin-bottom:40px');
+    const row = el('', '', wrap, 'display:flex;gap:24px');
+    const as = ['Waar', 'Niet waar'].map(x => { const a = answer(row, x); a.style.flex = 1; a.style.padding = '22px 10px'; return a; });
+    const why = el('', `<div class="sub on-dark">${q.why}</div><div style="text-align:center;margin-top:22px"><span class="chip y">${q.ref}</span></div>`, wrap, 'margin-top:36px');
+    const r = ring(stage, 150, true, 'left:465px;top:1330px');
+    sfx(t0, 'bell', .7); ticks(t0 + .4, 2); sfx(t0 + 2.5, 'correct');
+    return { wrap, as, why, r, t0, q };
+  });
+  const tEnd = start + 3 * len;
+  const e = endCard('Speel de kerstvakantie<br>samen met je familie.', true, 520);
+  sfx(tEnd + .2, 'bell'); sfx(tEnd + 1, 'bell', .6);
+  return t => {
+    snow.forEach(f => { f.n.style.left = f.x + Math.sin(t * .8 + f.p) * 18 + 'px'; f.n.style.top = (f.y + f.v * t) % 1940 - 10 + 'px'; });
+    show(b, t, .1, tEnd - .2); show(h, t, .1, tEnd - .2); show(s, t, .35, tEnd - .2);
+    blocks.forEach(k => {
+      show(k.wrap, t, k.t0, k.t0 + len - .25, { durOut: .22 });
+      const done = t >= k.t0 + 2.5;
+      k.as.forEach((a, j) => a.state(done ? (j === k.q.ok ? 'ok' : 'dim') : ''));
+      show(k.why, t, k.t0 + 2.6, 1e9, { dy: 20, dur: .3 });
+      k.r(t, k.t0 + .4, 2);
+    });
+    // end: everything settles out of a soft circle of light
+    const g = P(t, tEnd, 1.1);
+    cascade(e, t, tEnd + .2, [], .18);
+    e.mark.style.filter = `drop-shadow(0 0 ${50 * g}px rgba(243,210,122,${.55 * g}))`;
+  };
+}};
+play('kerst-waar-of-niet');
+</script>

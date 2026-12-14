@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 7 - Ruzie in de familie-app */
+VIDEOS['ruzie-in-de-groepsapp'] = { bg: 'clay', dur: 16, build() {
+  const cap = (txt) => el('h', txt, undefined, at(250, 'font-size:70px'));
+  const c1 = cap('Ruzie in de<br>familie-app?'), c2 = cap('Speel het uit.'), c3 = cap('Iedereen op zijn<br>eigen telefoon.'), c4 = cap('Nu weet je het<br>zeker.');
+  const ph = iphone(590, document.getElementById('stage'));
+  const chat = el('chat', `<div class="top"><div class="av">F</div><div class="nm">Familie</div></div><div class="list"></div><div class="typing">Bericht</div>`, ph.content);
+  const msgs = [
+    ['Ruben', 'Hoeveel broden had die jongen bij zich?'], ['Mama', '7 toch?'], ['Papa', 'Nee joh, 12!'], ['Opa', '3. Ik weet het zeker.'],
+    ['me', '5. Speel het maar uit: K7P2QM'],
+  ];
+  const list = chat.querySelector('.list');
+  const times = [.5, 1.6, 2.5, 3.4, 4.7];
+  const items = msgs.map(([who, text]) => {
+    const g = el('', '', list, 'display:flex;flex-direction:column;gap:7px');
+    if (who !== 'me') el('who', who, g);
+    el('b' + (who === 'me' ? ' me' : ''), text, g);
+    return g;
+  });
+  const lobby = ph.shot('lobby'), spel = ph.shot('spel'), stand = ph.shot('stand'), uit = ph.shot('uitslag');
+  const e = endCard('Samen spelen is gratis,<br>tot 20 spelers.', false, 480);
+  times.forEach(t => sfx(t, t > 4 ? 'send' : 'msg')); sfx(5.7, 'soft'); sfx(7.7, 'tap'); sfx(9.6, 'correct'); sfx(11.4, 'fanfare'); sfx(13.4, 'soft');
+  return t => {
+    show(c1, t, .1, 4.5); show(c2, t, 4.8, 6.6, { dur: .3 }); show(c3, t, 6.9, 10.9); show(c4, t, 11.3, 13.2);
+    items.forEach((g, i) => { const a = P(t, times[i], .3); g.style.display = t >= times[i] ? 'flex' : 'none'; g.style.opacity = a; g.style.transform = `translateY(${(1 - a) * 18}px)`; });
+    screens(t, [[0, chat], [5.7, lobby], [7.9, spel], [9.6, stand], [11.2, uit]]);
+    ph.tap(t, 7.7, 645, 2548);
+    const up = P(t, 13.2, .6, io);
+    ph.place(540, lerp(480, -1500, up));
+    cascade(e, t, 13.6, [], .12);
+  };
+}};
+play('ruzie-in-de-groepsapp');
+</script>

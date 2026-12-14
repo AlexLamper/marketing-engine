@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 10 - Drie minuten wachten */
+VIDEOS['even-wachten'] = { bg: 'sky', dur: 14.6, build() {
+  const cap = (txt) => el('h', txt, undefined, at(250, 'font-size:70px'));
+  const c1 = cap('Bus over<br>3 minuten?'), c2 = cap('Genoeg tijd<br>voor een quiz.'), c3 = cap('Weet jij het?'), c4 = cap('Die bus mag<br>nog even wachten.');
+  const ph = iphone(590, document.getElementById('stage'));
+  const q1 = ph.shot('v-ark'), g1 = ph.shot('v-ark-goed'), q2 = ph.shot('v-q9'), g2 = ph.shot('v-q9-goed'), k = ph.shot('klaar-9');
+  const e = endCard('Een quiz duurt maar<br>een paar minuten.', false, 500);
+  sfx(.2, 'soft'); sfx(2.6, 'pop'); sfx(5.2, 'tap'); sfx(5.35, 'correct'); sfx(8.6, 'tap'); sfx(8.75, 'correct'); sfx(10.3, 'fanfare'); sfx(12, 'slide');
+  return t => {
+    show(c1, t, .1, 2.3); show(c2, t, 2.6, 3.6, { dur: .25 }); show(c3, t, 3.9, 10); show(c4, t, 10.4, 11.9);
+    screens(t, [[0, q1], [5.3, g1], [6.6, q2], [8.7, g2], [10.2, k]], .25);
+    const px = 645;
+    if (t < 3.5) ph.tap(t, 2.4, 645, 2375); else if (t < 6) ph.tap(t, 5.15, px, TAP.ark); else ph.tap(t, 8.55, px, TAP.q9);
+    const m = P(t, 11.9, .7, io);
+    // end: the phone leans away to the side
+    ph.place(lerp(540, 1500, m), lerp(480, 700, m), { rot: 14 * m });
+    cascade(e, t, 12.35, [], .12);
+  };
+}};
+play('even-wachten');
+</script>

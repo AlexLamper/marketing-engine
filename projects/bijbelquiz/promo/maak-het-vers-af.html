@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 4 - Maak het vers af */
+VIDEOS['maak-het-vers-af'] = { bg: 'sage', dur: 15.4, build() {
+  const b = brand(false);
+  const h = head(300, 'Maak het<br>vers af');
+  const R = [
+    { pre: '"De HEERE is mijn Herder, mij zal', end: 'niets ontbreken."', a: ['niemand roepen', 'niets ontbreken', 'niets verwonderen'], ok: 1, ref: 'Psalm 23:1' },
+    { pre: '"Uw woord is een lamp voor mijn voet, en', end: 'een licht voor mijn pad."', a: ['een licht voor mijn pad', 'een schild om mij heen', 'een rots onder mijn voet'], ok: 0, ref: 'Psalm 119:105' },
+  ];
+  const start = .9, len = 5.4;
+  const blocks = R.map((q, i) => {
+    const t0 = start + i * len, wrap = box(580);
+    const card = el('card', `<span class="chip g">${q.ref}</span><div class="q" style="font-size:62px;min-height:240px">${q.pre} <span class="gap"></span></div>`, wrap, 'margin-bottom:44px');
+    const as = q.a.map((x, j) => answer(wrap, x, 'ABC'[j]));
+    const r = ring(document.getElementById('stage'), 150, false, 'left:465px;top:1545px');
+    sfx(t0, 'pop'); ticks(t0 + .8, 3); sfx(t0 + 3.9, 'correct');
+    for (let k = 0; k < 8; k++) sfx(t0 + 3.95 + k * .07, 'key', .6);
+    return { wrap, as, r, t0, q, gap: card.querySelector('.gap') };
+  });
+  const tEnd = start + 2 * len;
+  const e = endCard('Leer de Bijbel<br>al spelend kennen.', false, 520);
+  const line = el('', '', undefined, 'position:absolute;top:912px;left:250px;height:12px;border-radius:6px;background:#3F6B4F');
+  sfx(tEnd + .1, 'soft'); sfx(tEnd + .5, 'pop');
+  return t => {
+    show(b, t, .1, tEnd - .2); show(h, t, .1, tEnd - .2);
+    blocks.forEach(k => {
+      show(k.wrap, t, k.t0, k.t0 + len - .3);
+      const done = t >= k.t0 + 3.9;
+      k.as.forEach((a, j) => a.state(done ? (j === k.q.ok ? 'ok' : 'dim') : ''));
+      if (done) {
+        const n = Math.round(k.q.end.length * P(t, k.t0 + 3.95, .7, x => x));
+        k.gap.innerHTML = `<b style="font-weight:600;color:#3F6B4F">${k.q.end.slice(0, n)}</b><span style="visibility:hidden">${k.q.end.slice(n)}</span>`;
+      } else k.gap.innerHTML = '<span style="display:inline-block;width:380px;border-bottom:7px solid #35548C;height:56px"></span>';
+      k.r(t, k.t0 + .8, 3);
+    });
+    cascade(e, t, tEnd + .2, [], .16);
+    const l = P(t, tEnd + .5, .7, io);
+    line.style.width = 580 * l + 'px'; line.style.opacity = l > 0 ? 1 : 0;
+  };
+}};
+play('maak-het-vers-af');
+</script>

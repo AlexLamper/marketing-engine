@@ -1,0 +1,25 @@
+{
+ "id": "2026-w51-upload-zet-op-volgorde",
+ "week": "2026-W51",
+ "slot": "2026-12-14T09:05:00+01:00",
+ "platforms": [
+  "instagram",
+  "facebook",
+  "youtube"
+ ],
+ "kind": "reel-upload",
+ "video": "zet-op-volgorde.mp4",
+ "coverAt": 2.4,
+ "caption": "Noach, Mozes, David, Daniël: wie leefde het eerst? Zet ze op volgorde.\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+ "hashtags": [
+  "#bijbel",
+  "#bijbelquiz",
+  "#oudetestament"
+ ],
+ "basedOn": "Quizzen en Samen spelen op BijbelQuiz",
+ "subject": "bijbelpersonen op volgorde",
+ "experiment": {
+  "topic": "persoon",
+  "note": "eigen promovideo uit de chat, ronde 1"
+ }
+}
