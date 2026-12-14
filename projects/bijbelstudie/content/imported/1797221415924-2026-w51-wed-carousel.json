@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-wed-carousel",
+  "kind": "carousel",
+  "week": "2026-W51",
+  "slot": "2026-12-16T19:30:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "caption": "Het boek Esther noemt God geen enkele keer. Toch komt alles precies op tijd: een wees op de troon, een lot dat elf maanden tijd geeft, een koning die niet kan slapen.\n\nWelk moment raakt jou het meest?\n\nLees Esther met uitleg en context naast elk hoofdstuk in BijbelStudie. Download BijbelStudie gratis.",
+  "hashtags": ["#esther", "#bijbel", "#bijbelstudie", "#bijbellezen", "#oudetestament"],
+  "experiment": {
+    "feedType": "carousel",
+    "hook": "vraag",
+    "topic": "boek",
+    "note": "Boek + vraag volgens allocation. Licht na donker (di), muziek reflective na calm en cinematic. OT-verhaal na twee NT-dagen. Referral al in W51 (ma)."
+  },
+  "basedOn": "SV Esther (10 hoofdstukken; God en HEERE komen er niet in voor): 2:7; 2:16-17 (koningin, 10e maand jaar 7) en 3:7 (het lot, 1e maand jaar 12); 3:12-13 (dag 11 maanden later); Spreuken 16:33; 4:14 (uit een andere plaats); 2:21-23 en 6:1-4; 6:11; 7:10; 9:26 (Purim).",
+  "subject": "Het boek Esther",
+  "style": "light",
+  "music": "reflective",
+  "slides": [
+    { "type": "cover", "title": "10 hoofdstukken zonder Gods naam. Waar is Hij in Esther?", "sub": "Let op de timing van deze 5 momenten." },
+    { "type": "point", "title": "Een wees wordt koningin", "text": "Esther heeft geen ouders meer. Haar neef Mordechai voedt haar op (2:7). Ze wordt koningin, ruim vier jaar vóór Hamans plan (2:16-17, 3:7)." },
+    { "type": "point", "title": "Het lot kiest een dag, elf maanden later", "text": "Haman wil alle Joden doden en laat het lot de dag bepalen (3:7, 3:13). Wie het lot echt bestuurt, staat in Spreuken 16:33." },
+    { "type": "point", "title": "Voor een tijd als deze", "text": "Zwijgt Esther, dan komt de redding 'uit een andere plaats', zegt Mordechai. En wie weet werd ze juist hiervoor koningin (4:14)." },
+    { "type": "verse", "verse": "Esther 6:1", "note": "De koning hoort hoe Mordechai hem ooit redde (2:21-23). Op dat moment staat Haman in het voorhof, om Mordechai's dood te vragen (6:4)." },
+    { "type": "point", "title": "Alles keert om", "text": "Haman moet Mordechai zelf eren (6:11) en hangt aan de galg die hij voor hem liet maken (7:10). Joden vieren het nog elk jaar: Purim (9:26)." },
+    { "type": "text", "title": "Zijn naam staat er niet. Hij is er wel.", "text": "Ken jij ook zo'n moment? Iets wat toeval leek, maar achteraf precies op tijd kwam. Bewaar dit voor als je Esther leest." }
+  ],
+  "endCard": { "headline": "Lees Esther met uitleg ernaast." }
+}
