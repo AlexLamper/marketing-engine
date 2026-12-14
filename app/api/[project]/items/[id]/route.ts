@@ -3,6 +3,7 @@ import { getDb } from '@/lib/mongo';
 import { getProject } from '@/lib/projects';
 import { postPlatforms } from '@/lib/postingSlots';
 import { sendToClaude } from '@/lib/revise';
+import { startWorkflow } from '@/lib/dispatch';
 
 const NEXT: Record<string, string> = { approve: 'approved', changes: 'changes', reject: 'rejected', reset: 'review' };
 const LONG_DASH = /[–—]/;
@@ -48,13 +49,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ projec
   if (action === 'rerender') {
     await db.collection('items').updateOne({ _id: id as any }, { $set: { status: 'queued', renderAttempts: 0, updatedAt: at }, $unset: { error: '' },
       $push: { history: { at, event: 'rerender' } } as any });
-    const { GITHUB_REPO, GITHUB_DISPATCH_TOKEN } = process.env;
-    if (GITHUB_REPO && GITHUB_DISPATCH_TOKEN) {
-      const r = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/dispatches`, { method: 'POST',
-        headers: { Authorization: `Bearer ${GITHUB_DISPATCH_TOKEN}`, Accept: 'application/vnd.github+json' }, body: JSON.stringify({ event_type: 'render', client_payload: { project } }) });
-      if (r.ok) return NextResponse.json({ ok: true, message: 'Wordt nu opnieuw gemaakt (een paar minuten).' });
-    }
-    return NextResponse.json({ ok: true, message: 'Wordt binnen 30 minuten opnieuw gemaakt.' });
+    if (await startWorkflow('render.yml', project)) return NextResponse.json({ ok: true, message: 'Wordt nu opnieuw gemaakt (een paar minuten).' });
+    return NextResponse.json({ ok: true, message: 'Wordt binnen een uur opnieuw gemaakt.' });
   }
 
   if (action === 'now') {
