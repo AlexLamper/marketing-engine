@@ -21,7 +21,6 @@ VIDEOS['maak-het-vers-af'] = { bg: 'sage', dur: 15.4, build() {
   });
   const tEnd = start + 2 * len;
   const e = endCard('Leer de Bijbel<br>al spelend kennen.', false, 520);
-  const line = el('', '', undefined, 'position:absolute;top:912px;left:250px;height:12px;border-radius:6px;background:#3F6B4F');
   sfx(tEnd + .1, 'soft'); sfx(tEnd + .5, 'pop');
   return t => {
     show(b, t, .1, tEnd - .2); show(h, t, .1, tEnd - .2);
@@ -36,8 +35,6 @@ VIDEOS['maak-het-vers-af'] = { bg: 'sage', dur: 15.4, build() {
       k.r(t, k.t0 + .8, 3);
     });
     cascade(e, t, tEnd + .2, [], .16);
-    const l = P(t, tEnd + .5, .7, io);
-    line.style.width = 580 * l + 'px'; line.style.opacity = l > 0 ? 1 : 0;
   };
 }};
 play('maak-het-vers-af');

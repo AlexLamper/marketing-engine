@@ -20,11 +20,17 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 ## Verhaal en script
 - Later wil Alex de ElevenLabs-stem ook in de promovideo's gebruiken: hij betaalt ervoor en het maakt ze professioneler. Nu nog zonder stem. (Alex, 14 dec: "dat komt nog")
 
+- Quizvragen in promovideo's: de tijd om te antwoorden is genoeg om de vraag én alle antwoorden te lezen. Een vraag met vier antwoorden krijgt 6 seconden, een korte waar/niet waar-stelling 3 seconden (de aftelring en de tikjes tellen precies zoveel seconden). (Alex, 14 dec: "Te snel, niet eens tijd om de vraag en alle antwoorden te lezen"; "maak het 3 seconden (de tijd die de persoon heeft om te antwoorden)"; 2026-w51-upload-welk-niveau, 2026-w51-upload-kerst-waar-of-niet)
+- Samen spelen zeggen we als "Speel bijbelquizzen samen met je familie", niet "speel de kerstvakantie". Zinnen op het eind lopen natuurlijk in het Nederlands. (Alex, 14 dec: "'speel de kerstvakantie' klinkt raar. eerder 'speel bijbelquizzen samen met je familie'"; 2026-w51-upload-kerst-waar-of-niet)
+
 ## Stem en geluid
 
 ## Beeld
 
 - Rustig en simpel, niet druk: effen papieren achtergrond (geen stippen), geen stuiterende of verende animaties (alleen rustig in- en uitfaden), antwoordknoppen zoals op de site (alleen de tekst, geen letterblokjes), geen handje dat tikt, één tussenmoment (volgen) in plaats van twee, geen extra labels naast de antwoordlijst. (Alex, 16 nov: "maak hem iets minder 'druk' en houdt het simpel"; sample-quizrun-nl)
+
+- Geen gele, goudkleurige of perzikkleurige achtergrond (`gold`, `clay`, oranje-gele verlopen) in promovideo's. Kies papier (`paper`), lucht (`sky`), salie (`sage`), lapis of navy. Gele accenten (chips, het goud in de aftelring) blijven. (Alex, 14 dec: "de gele achtergrondkleur vind ik niet mooi. Pas die aan"; "die gele kleur"; 2026-w51-upload-wie-zei-dit, 2026-w51-upload-voornemens-2027)
+- Op de eindkaart komt niets extra's onder of naast "BijbelQuiz": geen groene streep of andere lijn die erbij getekend wordt. Alleen logo, naam, voordeel, knop, badge en "Ook op bijbelquiz.com". (Alex, 14 dec: "De groene streep aan het einde onder 'bijbelquiz' ziet er heel raar uit"; 2026-w51-upload-maak-het-vers-af)
 
 ## Overgangen en tempo
 

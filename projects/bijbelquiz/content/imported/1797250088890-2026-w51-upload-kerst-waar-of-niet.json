@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-kerst-waar-of-niet",
+  "week": "2026-W51",
+  "slot": "2026-12-14T09:04:00+01:00",
+  "platforms": ["instagram", "facebook", "youtube"],
+  "caption": "Waar of niet waar? Test je kennis van het kerstverhaal, ook leuk om samen te doen.\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": ["#bijbel", "#bijbelquiz", "#kerst", "#kerstquiz"],
+  "experiment": { "topic": "thema", "note": "eigen promovideo uit de chat, ronde 1" },
+  "basedOn": "Quizzen en Samen spelen op BijbelQuiz",
+  "subject": "kerstquiz waar of niet waar",
+  "kind": "reel-upload",
+  "video": "kerst-waar-of-niet.mp4",
+  "coverAt": 2.9
+}

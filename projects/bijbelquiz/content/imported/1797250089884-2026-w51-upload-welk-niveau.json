@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-welk-niveau",
+  "week": "2026-W51",
+  "slot": "2026-12-14T09:01:00+01:00",
+  "platforms": ["instagram", "facebook", "youtube"],
+  "caption": "Makkelijk, gemiddeld, moeilijk. Tot welk niveau kom jij?\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": ["#bijbel", "#bijbelquiz", "#quiz"],
+  "experiment": { "topic": "thema", "note": "eigen promovideo uit de chat, ronde 1" },
+  "basedOn": "Quizzen en Samen spelen op BijbelQuiz",
+  "subject": "drie vragen van makkelijk naar moeilijk",
+  "kind": "reel-upload",
+  "video": "welk-niveau.mp4",
+  "coverAt": 2.8
+}
