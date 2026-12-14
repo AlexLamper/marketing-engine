@@ -53,6 +53,8 @@ Projects:
 - A video made by hand (in a chat) is added as source, never only as an mp4, so a studio comment can change it: `projects/<id>/promo/<name>.html` (R(t), D, MUSIC, SFX; shared `lib.js`, `base.css`, `media/`, `sound.py`) and a `reel-upload` spec with `video: "<name>.mp4"`. `engine/promo/render.mjs` renders it. Check with `PROJECT=<id> node engine/cli/promo-stills.mjs <name>`.
 - Saving a comment in the studio starts Revise at once (`lib/revise.ts`; `kick.mjs` is the safety net). Revise edits the source (`planner/REVISE.md`), the item is rendered again and comes back to Te beoordelen.
 
+- "Genereer 3 / 5 video's" on the studio overview (projects with `generate: true` in project.json; `app/api/[project]/generate`) starts `generate.yml`: Claude writes new promo sources (`planner/GENERATE.md`), no voice (Alex wants ElevenLabs in them later), they wait in Te beoordelen.
+
 ## Quiz runs (BijbelQuiz, Bible Quizzes)
 
 - One project per language/account set (`bijbelquiz` nl, `biblequizzes` en; another language = another project with its own `envPrefix`, accounts and `quizrun.lang`/`api`). `"planner": false`: Plan day skips them (no Claude, no voice, no tokens).

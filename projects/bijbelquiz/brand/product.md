@@ -5,6 +5,14 @@ The planner may only claim what is written here.
 Concept: overgenomen uit de README van AlexLamper/bijbelquiz op 23 oktober 2026. **Nog controleren
 tegen de app en de site voordat het project aan gaat** (vooral prijzen en wat gratis is).
 
+## Gecontroleerd in de code en op de site (14 dec 2026) - gaat voor op de rest van dit bestand
+- Gratis zonder account: 3 quizzen. Premium geeft alle quizzen.
+- Samen spelen is gratis, tot 20 spelers, met een code.
+- Uitleg bij de vragen is Premium: noem uitleg nooit als gratis.
+- Quizzen over elk bijbelboek; Makkelijk, Gemiddeld en Moeilijk; een reeks (dagen op rij). Vragen op basis van de Statenvertaling.
+- De Android-app staat nog niet live: alleen de App Store-badge, en "Ook op bijbelquiz.com".
+- Geen proefperiodes. Geen prijzen of aantallen noemen.
+
 ## Wat het is
 BijbelQuiz is een online platform waar je bijbelquizzen speelt: alleen, of samen met vrienden,
 familie, je jeugdgroep of je klas. Quizzen in verschillende categorieën en moeilijkheidsgraden,

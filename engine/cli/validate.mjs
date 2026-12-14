@@ -62,7 +62,7 @@ for (const f of files) {
     }
     // what Alex chose (24 Oct 2026, project.json): only these formats and looks for new items; reels go to every
     // platform, the verse of the day only to instagram + facebook; map stories are told on the map
-    if (!revising.has(s.id) && !samples) {
+    if (!revising.has(s.id) && !samples && s.kind !== 'reel-upload') {   // own videos: chosen by hand or with the Generate button, not by the day's recipe
       const allowedKinds = [...(P.formatsAllowed || []), ...(P.postFormatsAllowed || [])];
       if (P.formatsAllowed && s.kind !== 'verse-still' && !allowedKinds.includes(s.kind)) throw new Error(`${s.kind} is not made any more - use ${allowedKinds.join(' or ')} (or verse-still for the daily verse)`);
       if (s.kind === 'carousel' && P.stylesAllowed && s.style && !P.stylesAllowed.includes(s.style)) throw new Error(`style "${s.style}" - use ${P.stylesAllowed.join('/')}`);
@@ -77,13 +77,14 @@ for (const f of files) {
         if (maps < 3) throw new Error(`${maps} map scenes - a story reel is told on the map: at least 3 map scenes`);
       }
     }
+    if (s.kind === 'reel-upload' && !samples && s.platforms.some(x => !P.platforms.includes(x))) throw new Error(`platforms must be from ${P.platforms.join(', ')}`);
     // every verse shown anywhere in the item (lines, items, scenes, slides, quiz)
     const shown = [s.verse, s.verseData, ...['lines', 'items', 'scenes', 'slides', 'shots'].flatMap(k => (s[k] || []).map(x => x.verseData))].filter(Boolean);
     for (const v of shown) {
       if (HEADING.test(v.text)) throw new Error(`${v.ref} starts with a heading or acrostic letter ("${v.text.slice(0, 24)}...") - pick another verse`);
       if (v !== s.verse && v.text.length > 230) throw new Error(`${v.ref} is ${v.text.length} chars - too long to read in a reel or slide; pick a verse under 230 chars`);
     }
-    if (target && !revising.has(s.id)) {
+    if (target && !revising.has(s.id) && s.kind !== 'reel-upload') {
       if (s.week !== target.week) throw new Error(`week must be ${target.week} (content/context/target-week.json), not ${s.week}`);
       if (target.idPrefix && !s.id.startsWith(`${target.idPrefix}-`)) throw new Error(`id must start with ${target.idPrefix}- (idPrefix in content/context/target-week.json)`);
       const dates = target.days.map(d => d.date);
@@ -95,7 +96,7 @@ for (const f of files) {
     slots.set(key, s.id);
     if (moods && s.music && s.music !== 'none' && !moods.includes(s.music)) throw new Error(`music "${s.music}" is not in the music library - use one of: ${moods.join(', ') || '(none yet: leave music out)'} (content/context/voices.json)`);
     if (voices && s.voice && s.voice !== 'none' && !voices.includes(s.voice)) throw new Error(`voice "${s.voice}" is not available - use one of: ${voices.join(', ')} (content/context/voices.json)`);
-    if (target && !revising.has(s.id)) planned.push(s);
+    if (target && !revising.has(s.id) && s.kind !== 'reel-upload') planned.push(s);
     console.log(`ok   ${f}${s.verse ? `  [${s.verse.ref}: ${s.verse.text.slice(0, 60)}...]` : ''}`);
   } catch (e) { bad++; console.log(`FAIL ${f}: ${e.message.replace(/\s+/g, ' ').slice(0, 600)}`); }
 }

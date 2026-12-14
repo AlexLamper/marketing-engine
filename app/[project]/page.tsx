@@ -5,6 +5,7 @@ import { DEFAULT_TZ, pileOrder } from '@/lib/postingSlots';
 import { Empty, PageHeader } from '@/components/ui';
 import ItemCard from './week/[week]/ItemCard';
 import WeekActions from './week/[week]/WeekActions';
+import GenerateVideos from './GenerateVideos';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,6 +39,7 @@ export default async function Overview({ params }: { params: Promise<{ project: 
         sub={review ? <><strong className="text-ink">{review} {review === 1 ? 'item wacht' : 'items wachten'}</strong> op je akkoord. Wat je goedkeurt, gaat op de stapel en vanzelf online.</> : 'Niets om te keuren - alles loopt.'}>
         {changes > 0 && <WeekActions project={project} changes={changes} />}
       </PageHeader>
+      {p.generate && <GenerateVideos project={project} />}
 
       <Section title="Te beoordelen" count={toReview.length}
         sub={making ? `${making} ${making === 1 ? 'item wordt' : 'items worden'} nog gemaakt en ${making === 1 ? 'komt' : 'komen'} hier zodra ze klaar zijn.` : undefined}>

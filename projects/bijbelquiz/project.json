@@ -111,5 +111,6 @@
   "formatsAllowed": [
     "reel-quizrun"
   ],
-  "planner": false
+  "planner": false,
+  "generate": true
 }

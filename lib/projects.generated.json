@@ -22,6 +22,7 @@
         "tiktok": "bijbelstudie.io",
         "youtube": "@bijbelstudie-io"
       },
+      "generate": true,
       "theme": {
         "accent": "#0d9488",
         "accentDark": "#0f766e",
@@ -49,6 +50,7 @@
       ],
       "timezone": "Europe/Amsterdam",
       "links": {},
+      "generate": true,
       "theme": {
         "accent": "#35548C",
         "accentDark": "#263E69",
@@ -83,6 +85,7 @@
         "tiktok": "",
         "youtube": ""
       },
+      "generate": false,
       "theme": {
         "accent": "#35548C",
         "accentDark": "#263E69",

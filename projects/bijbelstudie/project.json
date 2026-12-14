@@ -90,6 +90,7 @@
     "getekend"
   ],
   "narratorOnly": true,
+  "generate": true,
   "recipe": {
     "reelsPerDay": 0,
     "feedPosts": 0,

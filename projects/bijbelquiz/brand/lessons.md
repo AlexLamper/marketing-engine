@@ -18,6 +18,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 - Zelfgemaakte video's wil Alex direct in de Marketing studio zien (Te beoordelen), als bron in promo/, niet alleen in de chat. (Alex, 14 dec: "eigenlijk zou ik ze direct in de Marketing studio moeten zien")
 
 ## Verhaal en script
+- Later wil Alex de ElevenLabs-stem ook in de promovideo's gebruiken: hij betaalt ervoor en het maakt ze professioneler. Nu nog zonder stem. (Alex, 14 dec: "dat komt nog")
 
 ## Stem en geluid
 

@@ -1,0 +1,65 @@
+# Started from the studio ("Genereer video's"): Claude makes new promo videos from source for one project
+# (planner/GENERATE.md); they are validated, imported and rendered, and wait in Te beoordelen. No voice.
+name: Generate
+on:
+  workflow_dispatch:
+    inputs:
+      project: { description: 'Project id', required: true }
+      count: { description: 'How many videos (1-5)', required: false, default: '3' }
+      note: { description: 'Wish for this batch (optional)', required: false, default: '' }
+permissions: { contents: write, issues: write, id-token: write, actions: write }
+concurrency: { group: 'planner-${{ inputs.project }}', cancel-in-progress: false }
+defaults: { run: { shell: bash } }   # bash -eo pipefail: a failing script fails the step despite | tee
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which project and what
+        env: { PROJECT: '${{ inputs.project }}', COUNT: '${{ inputs.count }}', NOTE: '${{ inputs.note }}' }
+        run: |
+          [[ "$PROJECT" =~ ^[a-z0-9-]+$ && -f "projects/$PROJECT/project.json" ]]
+          [[ "$COUNT" =~ ^[1-5]$ ]]
+          echo "PROJECT=$PROJECT" >> $GITHUB_ENV
+          mkdir -p projects/$PROJECT/content/context
+          node -e 'const f=require("fs");f.writeFileSync(`projects/${process.env.PROJECT}/content/context/generate.json`,JSON.stringify({count:+process.env.COUNT,note:process.env.NOTE,week:process.argv[1],date:process.argv[2]},null,2))' "$(TZ=Europe/Amsterdam date +%G-W%V)" "$(TZ=Europe/Amsterdam date +%F)"
+          echo "TODAY=$(TZ=Europe/Amsterdam date '+%A %d %B %Y, ISO week %G-W%V')" >> $GITHUB_ENV
+      - uses: ./.github/actions/setup-engine
+        with: { render: 'true' }
+      - name: Planner token (GitHub secret, or pasted in the studio)
+        id: token
+        env: { SECRETS: '${{ toJSON(secrets) }}' }
+        run: node engine/cli/studio-secret.mjs CLAUDE_CODE_OAUTH_TOKEN
+      - name: Claude makes the videos
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ steps.token.outputs.value }}
+          github_token: ${{ github.token }}   # it only writes files; no Claude GitHub App needed
+          prompt: |
+            Today is ${{ env.TODAY }}. Project: ${{ env.PROJECT }} (folder projects/${{ env.PROJECT }}/).
+            Read planner/GENERATE.md and follow it exactly.
+          claude_args: >-
+            --model claude-sonnet-5-5 --effort high --max-turns 200
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node engine/cli/validate.mjs),Bash(node engine/cli/validate.mjs:*),Bash(node engine/cli/promo-stills.mjs:*),Bash(ls:*)"
+      - name: Existing videos untouched (gate)
+        run: |
+          changed=$(git diff --name-only -- "projects/$PROJECT/promo" ":(exclude)projects/$PROJECT/promo/sound.py")
+          if [ -n "$changed" ]; then echo "Existing promo files were changed: $changed"; exit 1; fi
+      - name: Validate (gate)
+        run: node engine/cli/validate.mjs 2>&1 | tee -a run.log
+      - name: Import into the studio
+        env: { SECRETS: '${{ toJSON(secrets) }}' }
+        run: node engine/cli/import-queue.mjs 2>&1 | tee -a run.log
+      - name: Keep a record in git
+        run: |
+          git config user.name "Marketing engine"; git config user.email "engine@users.noreply.github.com"
+          c=projects/$PROJECT/content
+          git add $c/imported $c/queue/_errors.json projects/$PROJECT/promo
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git diff --cached --quiet || (git commit -m "generate $PROJECT: $(date -u +%F)" && git pull --rebase --autostash -q && git push)
+      - name: Render (the Render workflow, three jobs side by side)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/render.yml/dispatches" -f ref=main -f "inputs[project]=$PROJECT"
+      - if: failure()
+        uses: ./.github/actions/report-failure

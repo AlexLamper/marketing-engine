@@ -32,7 +32,7 @@ async function plannerBusy() {
   for (const st of ['in_progress', 'queued', 'pending', 'waiting']) {
     const r = await fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs?status=${st}&per_page=50`, { headers: { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' } }).catch(() => null);
     const runs = r?.ok ? (await r.json()).workflow_runs || [] : [];
-    const hit = runs.find(x => ['Plan day', 'Revise', 'Learn'].includes(x.name));
+    const hit = runs.find(x => ['Plan day', 'Revise', 'Learn', 'Generate'].includes(x.name));
     if (hit) return `${hit.name} (${st})`;
   }
   return '';

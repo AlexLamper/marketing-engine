@@ -8,7 +8,7 @@ export type ProjectLinks = { appStore?: string; playStore?: string; instagram?: 
 
 export type Project = {
   id: string; name: string; tagline: string; enabled: boolean; db: string; web: string; platforms: string[];
-  timezone: string; links: ProjectLinks;
+  timezone: string; links: ProjectLinks; generate: boolean;
   theme: { accent: string; accentDark: string; accentSoft: string; accentFaint: string; cta: string; panel: string };
   logo: { mark: string | null; full: string | null };
 };
