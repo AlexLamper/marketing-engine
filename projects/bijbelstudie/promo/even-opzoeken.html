@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script>
+<script>
+// R(t) draws second t; D = length; MUSIC = a style in sound.py; sx(second, effect, loudness) adds a sound effect.
+{bg('#0C1512');window.MUSIC='pulse';grad('linear-gradient(180deg,#16291F,#0C1512)');
+ const h=txt({t:'Even iets<br>opzoeken...',y:150,s:92,col:'#fff'});
+ const q='filippenzen 2 achtergrond';const bar=card(70,450,940,130,'border-radius:65px;font:500 46px/130px Inter;padding-left:60px','<span></span>');types(q,.4,18);
+ const tabs=['Forum: discussie uit 2009','PDF - 212 pagina\'s','Video van 58 minuten','Nog een forum','Pagina niet gevonden','Artikel 7 van 12','Cookies accepteren?'];
+ const cs=tabs.map((s,i)=>{const c=card(70+(i%2)*60+i*6,640+i*125,820,230,'padding:42px 50px;border-radius:40px',`<div style="font:700 48px Inter">${s}</div><div style="height:22px;width:86%;border-radius:11px;background:#E5E7EB;margin-top:34px"></div><div style="height:22px;width:62%;border-radius:11px;background:#E5E7EB;margin-top:20px"></div>`);return c});
+ const AT=cs.map((_,i)=>2.2+i*.55-i*i*.022);AT.forEach(a=>sx(a,'pop',.9));
+ const n=box(830,200,170,170,'border-radius:36px;border:8px solid #fff;color:#fff;font:800 72px/154px Inter;text-align:center;box-sizing:border-box;z-index:9','1');
+ sx(6.6,'whoosh',1.4);
+ const h2=txt({t:'Of gewoon bij<br>het hoofdstuk.',y:150,s:92,col:'#9CCFB5'}),ph=phone(510,'context');sx(7.4,'chime');
+ const end=tail(560,'Context erbij, terwijl je leest.','#fff','#DCEEE5');sx(11,'whoosh');sx(11.7,'pop');
+ R=t=>{bar.firstElementChild.textContent=typed(q,t,.4,18)+(t%1<.5?'|':'');show(h,t,-.3,6.4);const out=p(t,6.6,.5);
+  bar.style.opacity=t<7.1?1:0;bar.style.transform=`translateY(${-out*900}px)`;cs.forEach((c,i)=>{const k=back(t,AT[i],.4);c.style.opacity=t>AT[i]&&t<7.2?1:0;c.style.transform=`translate(${out*(i%2?1200:-1200)}px,0) rotate(${(i%2?2.500:-2.500)+out*(i%2?20:-20)}deg) scale(${mix(.5,1,k)})`});
+  const c=AT.filter(a=>t>a).length;n.textContent=1+Math.round(c*36/7);n.style.opacity=t<6.6?1:0;n.style.transform=`scale(${1+(c&&t-AT[c-1]<.15?.12:0)})`;
+  show(h2,t,7.1,10.8);const k=p(t,7,.7),go=p(t,10.8,.55);place(ph,mix(1950,470,k)+go*1600,1+.03*cl((t-8)/3),0,t>7&&t<11.5?1:0);end(t,11)};window.D=14.2}
+</script>

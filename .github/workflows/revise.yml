@@ -41,7 +41,7 @@ jobs:
             Read planner/REVISE.md and follow it exactly.
           claude_args: >-
             --model claude-sonnet-5-5 --effort high --max-turns 60
-            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node engine/cli/validate.mjs),Bash(node engine/cli/validate.mjs:*),Bash(ls:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node engine/cli/validate.mjs),Bash(node engine/cli/validate.mjs:*),Bash(node engine/cli/promo-stills.mjs:*),Bash(ls:*)"
       - name: Validate (gate)
         run: node engine/cli/validate.mjs 2>&1 | tee -a run.log
       - name: Import into the studio
@@ -52,6 +52,7 @@ jobs:
           git config user.name "Marketing engine"; git config user.email "engine@users.noreply.github.com"
           c=projects/$PROJECT/content
           git add $c/imported $c/used-verses.json $c/queue/_errors.json projects/$PROJECT/brand/lessons.md 2>/dev/null || true
+          if [ -d projects/$PROJECT/promo ]; then git add projects/$PROJECT/promo; fi
           git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"   # the planner action leaves no git credentials behind (Plan day failed here since 22 Nov 2026)
           git diff --cached --quiet || (git commit -m "revise $PROJECT: $(date -u +%F)" && git pull --rebase --autostash -q && git push)
       # after git: a comment is only marked learned once its lesson is safely in git

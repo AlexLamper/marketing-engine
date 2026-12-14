@@ -38,7 +38,7 @@ const claimable = () => { if (KINDS.length) return { $and: [WAITING(), { kind: {
 // pace) and made them without the fix; the run the fix started then found nothing. So before every claim a job
 // on GitHub checks main: when it has newer code for what a video looks or sounds like, this job stops claiming
 // and the waiting render run (or the next hourly kick) makes the rest with that code.
-const RENDER_CODE = /^(engine\/|assets\/|data\/|projects\/[^/]+\/(assets\/|project\.json|brand\/pronunciation\.json))/;
+const RENDER_CODE = /^(engine\/|assets\/|data\/|projects\/[^/]+\/(assets\/|promo\/|project\.json|brand\/pronunciation\.json))/;
 let staleAt = 0, stale = false;
 function codeIsStale() {
   if (!process.env.GITHUB_ACTIONS || stale || Date.now() - staleAt < 60e3) return stale;

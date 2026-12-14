@@ -1,0 +1,16 @@
+@font-face{font-family:Inter;font-weight:400;src:url(../../../assets/fonts/Inter-Regular.ttf)}
+@font-face{font-family:Inter;font-weight:500;src:url(../../../assets/fonts/Inter-Regular.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../../assets/fonts/Inter-SemiBold.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(../../../assets/fonts/Inter-Bold.ttf)}
+@font-face{font-family:Inter;font-weight:800;src:url(../../../assets/fonts/Inter-ExtraBold-Latin.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(../../../assets/fonts/Inter-Black.woff2)}
+@font-face{font-family:Lora;font-weight:400 700;src:url(../../../assets/fonts/Lora-Variable.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute}.c{left:80px;width:920px;text-align:center}
+.h{font-weight:800;letter-spacing:-.025em;line-height:1.08}.l{font-family:Lora}
+.ph{position:absolute;background:#111827;border-radius:86px;padding:18px;box-shadow:0 40px 90px rgba(0,0,0,.28)}
+.scr{border-radius:70px;overflow:hidden;background:#fff;position:relative}
+.sb{height:62px;background:#fff;position:relative;z-index:2}.sb:after{content:"";position:absolute;left:50%;top:13px;width:170px;height:38px;margin-left:-85px;border-radius:20px;background:#111827}
+.scr img{display:block;width:100%}
+.pill{display:inline-block;padding:20px 40px;border-radius:99px;font-size:38px;font-weight:600}

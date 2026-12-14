@@ -1,6 +1,6 @@
 // Runs inside the Publish workflow (every 30 min), per project. The studio has no GitHub token,
 // so what it asks for is a flag or a status in Mongo; this script starts the matching workflow:
-//   - "Aanpassingen naar Claude"  -> settings.revise.requested -> Revise workflow
+//   - items with a new comment (changes) -> Revise workflow (the studio starts it at once; this is the safety net)
 //   - "Opnieuw renderen" / new or failed items waiting for a render -> Render workflow
 //   - review comments not yet turned into lessons -> Learn workflow (Plan day and Revise learn too, first)
 // Uses the workflow's GITHUB_TOKEN (permission actions: write).
@@ -38,14 +38,22 @@ async function plannerBusy() {
   return '';
 }
 
-// 1. revise
+// 1. revise: the studio starts it itself when a comment is saved; this is the safety net (no token there, a
+// comment saved in Life OS, or the button's flag). Only for a comment newer than the last start, so an item
+// Claude could not change does not start a run every hour.
 let revising = false;
-const flag = await d.collection('settings').findOneAndUpdate({ _id: 'revise', requested: true }, { $set: { requested: false, startedAt: new Date() } });
-const changes = await d.collection('items').countDocuments({ status: STATUS.CHANGES });
-if ((flag && (flag.value ?? flag)) && changes) {
-  const err = await dispatch('revise.yml');
-  if (err) { await d.collection('settings').updateOne({ _id: 'revise' }, { $set: { requested: true } }); problems.push(`revise: ${err}`); }
-  else { revising = true; console.log(`[${P.id}] revise started for ${changes} items`); }
+const revise = await d.collection('settings').findOne({ _id: 'revise' });
+const open = await d.collection('items').find({ status: STATUS.CHANGES }).project({ reviewComments: 1, updatedAt: 1 }).toArray();
+const changes = open.length;
+const fresher = open.some(it => !revise?.startedAt || new Date(it.reviewComments?.at(-1)?.at || it.updatedAt) > revise.startedAt);
+if (changes && (revise?.requested || fresher)) {
+  const busy = await plannerBusy();
+  if (busy) console.log(`[${P.id}] ${changes} items to revise - waiting for ${busy}`);
+  else {
+    const err = await dispatch('revise.yml');
+    if (err) problems.push(`revise: ${err}`);
+    else { revising = true; await d.collection('settings').updateOne({ _id: 'revise' }, { $set: { requested: false, startedAt: new Date() } }, { upsert: true }); console.log(`[${P.id}] revise started for ${changes} items`); }
+  }
 }
 
 // 2. render (at most once per 40 minutes, so a running render is not stacked)

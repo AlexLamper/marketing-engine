@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script>
+<script>
+// R(t) draws second t; D = length; MUSIC = a style in sound.py; sx(second, effect, loudness) adds a sound effect.
+{bg('#0C1512');window.MUSIC='dawn';const g1=grad('linear-gradient(180deg,#0C1512,#14221E 60%,#0E3328)'),g2=grad('linear-gradient(180deg,#DCEEE5,#F3F7F5 70%)');
+ const d=txt({t:'maandag 4 januari',y:180,s:46,cls:'',col:'#DCEEE5'}),clock=txt({t:'07:30',y:250,s:230,col:'#fff'});
+ const nt=card(60,760,960,300,'border-radius:50px;background:rgba(255,255,255,.95);padding:46px 40px 0 210px',`<i style="position:absolute;left:44px;top:85px;width:130px;height:130px;background:url(media/mark.svg) center/contain no-repeat"></i><div style="font:700 44px Inter">BijbelStudie</div><div style="font:400 42px/1.3 Lora;margin-top:14px;white-space:nowrap">“Zij zijn allen morgen nieuw…”</div><div style="font:600 38px Inter;color:#0D7A66;margin-top:18px">Bekijk de dagtekst</div>`);
+ sx(1,'ding',1.1);
+ const one=txt({t:'Eén melding die<br>je wél wilt.',y:1130,s:80,col:'#fff'});
+ const dot=box(480,810,120,120,'border-radius:50%;background:rgba(13,122,102,.45);z-index:6');sx(4,'tap',1.2);sx(4.3,'whoosh');
+ const w=widget(520,'Zij zijn allen morgen nieuw, Uw trouw is groot.','KLAAGLIEDEREN 3:23');w.style.height='720px';w.style.paddingTop='110px';sx(4.9,'chime');
+ const h=txt({t:'Zo begint je dag.',y:1350,s:80,col:DG});
+ const end=tail(940,'Stel je eigen herinnering in.');sx(8.6,'whoosh');sx(9.3,'pop');
+ R=t=>{g2.style.opacity=p(t,4.1,1.4);show(d,t,-.3,3.9);show(clock,t,-.3,3.9);const k=back(t,1,.55),o=p(t,4.2,.35);nt.style.opacity=t>1?1-o:0;nt.style.transform=`translateY(${(1-p(t,1,.45))*-500}px) scale(${mix(.9,1,k)*(t>4&&t<4.2?.96:1)+o*.12})`;
+  dot.style.opacity=t>3.6&&t<4.3?1:0;dot.style.transform=`translate(${(1-p(t,3.5,.4))*300}px,${(1-p(t,3.5,.4))*400}px) scale(${t>4?.75:1.1})`;show(one,t,2,3.9);
+  const q=back(t,4.4,.7),up=p(t,8.5,.6);w.style.opacity=t>4.4?1:0;w.style.transformOrigin='50% 0';w.style.transform=`translateY(${-up*400}px) scale(${mix(.55,1,q)*(1-up*.12)})`;show(h,t,6,8.4);end(t,9)};window.D=12.4}
+</script>

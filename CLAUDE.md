@@ -48,6 +48,11 @@ Projects:
 - Studio Instellingen: setup checklist, account linking (OAuth: `app/api/oauth/*`, `lib/connections.ts`), Sleutels (`lib/secrets.ts`), ElevenLabs voices + voice test set (`lib/elevenlabs.ts`, Mongo `settings.voices`), last runs (engine heartbeats in Mongo `runs`).
 - By hand: `maintenance.yml` (set-subjects, week-status, set-status: reject or re-render items by id, feedback: every review comment and whether it is learned, `--mark-learned`), `music.yml` (generate the music library with ElevenLabs Music, guards the voice budget), `samples.yml` (render samples with real voice and music, prints public links).
 
+## Own videos (promo)
+
+- A video made by hand (in a chat) is added as source, never only as an mp4, so a studio comment can change it: `projects/<id>/promo/<name>.html` (R(t), D, MUSIC, SFX; shared `lib.js`, `base.css`, `media/`, `sound.py`) and a `reel-upload` spec with `video: "<name>.mp4"`. `engine/promo/render.mjs` renders it. Check with `PROJECT=<id> node engine/cli/promo-stills.mjs <name>`.
+- Saving a comment in the studio starts Revise at once (`lib/revise.ts`; `kick.mjs` is the safety net). Revise edits the source (`planner/REVISE.md`), the item is rendered again and comes back to Te beoordelen.
+
 ## Quiz runs (BijbelQuiz, Bible Quizzes)
 
 - One project per language/account set (`bijbelquiz` nl, `biblequizzes` en; another language = another project with its own `envPrefix`, accounts and `quizrun.lang`/`api`). `"planner": false`: Plan day skips them (no Claude, no voice, no tokens).

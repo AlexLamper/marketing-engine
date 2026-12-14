@@ -1,0 +1,127 @@
+import numpy as np, wave
+from scipy.signal import butter, sosfilt
+SR=44100; rng=np.random.default_rng(3)
+T=lambda d: np.arange(int(d*SR))/SR
+def bp(x,lo,hi): return sosfilt(butter(2,[lo,hi],'bandpass',fs=SR,output='sos'),x)
+def hp(x,f): return sosfilt(butter(2,f,'highpass',fs=SR,output='sos'),x)
+def lp(x,f): return sosfilt(butter(2,f,'lowpass',fs=SR,output='sos'),x)
+def nz(d): return rng.uniform(-1,1,int(d*SR))
+def sweep(f0,f1,d,k=1): f=f0*(f1/f0)**((T(d)/d)**k); return np.sin(2*np.pi*np.cumsum(f)/SR)
+def bell(f,d,dec,parts=((1,1),(2.76,.35),(5.4,.15))):
+    t=T(d); return sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t*dec*(1+r*.3)) for r,a in parts)*np.minimum(1,t/.004)
+def mixat(buf,x,t,g=1):
+    i=int(t*SR)
+    if i<len(buf):
+        n=min(len(x),len(buf)-i); buf[i:i+n]+=x[:n]*g
+def whoosh(d=.5,cut=900,g=.13):
+    x=lp(lp(nz(d),cut),cut); x=hp(x,180)*np.sin(np.pi*T(d)/d)**2.4
+    return x/max(1e-9,np.abs(x).max())*g
+def sfx(k):
+    if k=='whoosh': return whoosh()
+    if k=='swipe': return whoosh(.28,1500,.06)
+    if k=='slide': return whoosh(.6,700,.12)
+    if k=='pop': t=T(.14); return sweep(380,950,.14,.4)*np.exp(-t*32)*np.minimum(1,t/.003)*.55
+    if k=='click': t=T(.05); return (hp(nz(.05),2500)*np.exp(-t*180)+np.sin(2*np.pi*1900*t)*np.exp(-t*120))*.3
+    if k=='tap': t=T(.18); return (np.sin(2*np.pi*190*t)*np.exp(-t*40)+hp(nz(.18),3000)*np.exp(-t*220)*.5)*.6
+    if k=='tick': t=T(.05); return (np.sin(2*np.pi*2300*t)+.5*np.sin(2*np.pi*3700*t))*np.exp(-t*140)*.22
+    if k=='ding': return (bell(1318,.6,7,((1,1),(2,.25)))+np.pad(bell(1760,.5,8,((1,1),(2,.2))),(int(.1*SR),0)))*.22
+    if k=='chime':
+        x=np.zeros(int(1.8*SR))
+        for i,f in enumerate([784,988,1175,1568]): mixat(x,bell(f,1.4,3.2,((1,1),(2,.2),(3,.08))),i*.07,.16)
+        return x
+    if k=='sparkle':
+        x=np.zeros(int(1.3*SR))
+        for i in range(14): mixat(x,bell(2000+rng.uniform(0,2600),.4,12,((1,1),)),i*.055,.1*(1-i/20))
+        return x
+    if k=='correct':
+        x=np.zeros(int(.9*SR)); mixat(x,bell(880,.5,6),0,.3); mixat(x,bell(1319,.7,5),.13,.3); return x
+    if k=='impact': t=T(.6); return sweep(140,42,.6,.3)*np.exp(-t*7)*.8+lp(nz(.6),900)*np.exp(-t*22)*.45
+    if k=='thud': t=T(.3); return sweep(170,60,.3,.3)*np.exp(-t*16)*.65+lp(nz(.3),1400)*np.exp(-t*45)*.35
+    if k=='riser': t=T(.7); return (lp(hp(nz(.7),600),2200)*.08+sweep(250,1100,.7,1.6)*.18)*(t/.7)**2.5
+    if k=='flip':
+        x=np.zeros(int(.6*SR))
+        for a,d,g in [(0,.18,.5),(.14,.3,.8),(.4,.12,.35)]: mixat(x,bp(nz(d),900,3800)*np.hanning(int(d*SR))*(1+.6*np.sin(2*np.pi*38*T(d))),a,g*.35)
+        return x
+    if k=='alarm':
+        x=np.zeros(int(.8*SR))
+        for i in range(4): mixat(x,bell(1046 if i%2==0 else 1318,.2,14,((1,1),(2,.3))),i*.16,.22)
+        return x
+    if k=='powerdown': t=T(.6); return sweep(520,60,.6,.6)*np.exp(-t*4)*.35+whoosh(.6,600,.08)
+    raise ValueError(k)
+hz=lambda m: 440*2**((m-69)/12)
+def pad(ms,d):
+    t=T(d); x=sum(np.sin(2*np.pi*hz(m)*t*(1+dt))+.25*np.sin(4*np.pi*hz(m)*t*(1-dt)) for m in ms for dt in (-.0025,.0025))
+    return x*np.minimum(1,t/.5)*np.minimum(1,(d-t)/.6)/len(ms)/2
+def pluck(m,d=.7,dec=7,bright=.4):
+    t=T(d); f=hz(m); return (np.sin(2*np.pi*f*t)+bright*np.sin(4*np.pi*f*t)*np.exp(-t*12)+bright*.5*np.sin(6*np.pi*f*t)*np.exp(-t*20))*np.exp(-t*dec)*np.minimum(1,t/.004)
+def marimba(m,d=.6): t=T(d); f=hz(m); return (np.sin(2*np.pi*f*t)*np.exp(-t*8)+.3*np.sin(2*np.pi*f*3.9*t)*np.exp(-t*30))*np.minimum(1,t/.003)
+def guitar(m,d=1.4):
+    f=hz(m); P=int(SR/f); n=int(d*SR); buf=lp(rng.uniform(-1,1,P*4),3500)[-P:]; out=np.empty(n)
+    a=buf.copy(); i=0
+    while i<n:
+        k=min(P,n-i); out[i:i+k]=a[:k]; a=.996*.5*(a+np.roll(a,-1)); i+=k
+    return out*np.minimum(1,(d-T(d))/.2)
+def kick(): t=T(.25); return sweep(110,45,.25,.4)*np.exp(-t*18)
+def hat(): t=T(.06); return hp(nz(.06),7000)*np.exp(-t*90)
+def clap(): t=T(.12); return bp(nz(.12),900,3500)*np.exp(-t*35)
+STY={ # bpm, chords (midi), layers
+ 'pulse':(100,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]),
+ 'deep':(86,[[50,53,57],[46,50,53],[53,57,60],[48,52,55]]),
+ 'bright':(108,[[60,64,67],[65,69,72],[57,60,64],[67,71,74]]),
+ 'morning':(76,[[65,69,72,76],[67,71,74],[64,67,71],[69,72,76]]),
+ 'night':(60,[[52,56,59,63],[49,52,56],[45,52,56,61],[47,51,54]]),
+ 'homey':(84,[[55,59,62],[52,55,59],[48,52,55],[50,54,57]]),
+ 'shelf':(94,[[50,54,57],[55,59,62],[57,61,64],[50,54,57]]),
+ 'marimba':(112,[[60,64,67],[57,60,64],[62,65,69],[55,59,62]]),
+ 'dawn':(66,[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,61]]),
+ 'quiz':(104,[[53,57,60],[58,62,65],[55,58,62],[60,64,67]])}
+def music(name,D):
+    bpm,ch=STY[name]; b=60/bpm; x=np.zeros(int(D*SR)+SR*2); bar=4*b
+    for n in range(int(D/bar)+1):
+        c=ch[n%4]; t0=n*bar
+        mixat(x,pad(c,bar+.5),t0,{'night':.34,'morning':.26,'deep':.24}.get(name,.14))
+        if name=='pulse':
+            for i in range(8):
+                mixat(x,pluck(c[i%3]+12,.4,10),t0+i*b/2,.11)
+                if i%2==0: mixat(x,kick(),t0+i*b/2,.3); mixat(x,pluck(c[0]-12,.5,6,.2),t0+i*b/2,.2)
+                else: mixat(x,hat(),t0+i*b/2,.09)
+        if name=='deep':
+            for i in range(4):
+                mixat(x,pluck(c[0]-12,.8,4,.15),t0+i*b,.3); mixat(x,kick(),t0+i*b,.22 if i%2==0 else 0)
+                mixat(x,pluck(c[(i*2)%3]+12,.9,5,.2),t0+i*b+b*.75,.09)
+        if name=='bright':
+            for i,k in enumerate([0,2,1,2,0,2,1,2]): mixat(x,marimba(c[k]+12),t0+i*b/2,.13)
+            for i in range(4): mixat(x,pluck(c[0]-12,.4,8,.2),t0+i*b,.2); mixat(x,clap(),t0+i*b,.09 if i%2 else 0)
+        if name=='morning':
+            for i,k in enumerate([0,2,3,1,2,0]): mixat(x,pluck(c[k%len(c)]+12,1.2,3.2,.15),t0+i*b*.66,.12)
+        if name=='night':
+            for i,k in enumerate([2,0,1]): mixat(x,bell(hz(c[k]+12),2.2,1.8,((1,1),(2,.15))),t0+i*b*1.33,.07)
+        if name=='homey':
+            for i,k in enumerate([0,1,2,1,0,2,1,2]): mixat(x,guitar(c[k]+(0 if i else -12)),t0+i*b/2,.16)
+        if name=='shelf':
+            for i in range(4):
+                mixat(x,guitar(c[[0,2,0,1][i]]-12,.5),t0+i*b,.3); mixat(x,marimba(c[(i+1)%3]+12),t0+i*b+b/2,.12); mixat(x,hat(),t0+i*b+b/2,.05)
+        if name=='marimba':
+            for i,k in enumerate([0,1,2,1,2,0,1,2]): mixat(x,marimba(c[k]+(24 if i in (4,7) else 12)),t0+i*b/2,.14)
+            for i in range(4): mixat(x,pluck(c[0]-12,.35,9,.2),t0+i*b,.22); mixat(x,hat(),t0+i*b+b/2,.07)
+        if name=='dawn':
+            mixat(x,pad(c[:3],bar+.8),t0,.2)
+            mixat(x,bell(hz(c[0]-12),3.0,.9,((1,1),(2,.3))),t0,.09)
+            for i,k in enumerate([0,1,2,3,2,1,3,2]): mixat(x,bell(hz(c[k]+12),1.8,2.2,((1,1),(2,.22),(3,.06))),t0+i*b/2,.075 if i else .1)
+        if name=='quiz':
+            for i in range(8):
+                mixat(x,pluck(c[0]-12 if i%2==0 else c[1+i%2],.25,14,.3),t0+i*b/2,.2)
+            mixat(x,marimba(c[2]+12),t0+b*1.5,.1); mixat(x,marimba(c[1]+12),t0+b*3.5,.1)
+    x=x[:int(D*SR)]; t=T(D)[:len(x)]; x*=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.2); return lp(x,9000)
+def make(style,events,D,path):
+    m=music(style,D); e=np.zeros_like(m)
+    for t,k,g in events: mixat(e,sfx(k),t,g)
+    # small room on the effects
+    wet=e.copy()
+    for d,g in [(.031,.18),(.047,.14),(.073,.1),(.109,.07)]: n=int(d*SR); wet[n:]+=e[:-n]*g
+    y=m*.55+wet*.85; y/=max(1,np.abs(y).max()/.95)
+    with wave.open(path,'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y*32767).astype(np.int16).tobytes())
+
+if __name__=='__main__':   # python3 sound.py <spec.json> <out.wav>   spec: {"music":..,"sfx":[[t,name,gain]],"seconds":..}
+    import json,sys
+    j=json.load(open(sys.argv[1])); make(j['music'],j['sfx'],j['seconds'],sys.argv[2])

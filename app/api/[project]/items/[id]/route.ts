@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongo';
 import { getProject } from '@/lib/projects';
 import { postPlatforms } from '@/lib/postingSlots';
+import { sendToClaude } from '@/lib/revise';
 
 const NEXT: Record<string, string> = { approve: 'approved', changes: 'changes', reject: 'rejected', reset: 'review' };
 const LONG_DASH = /[–—]/;
@@ -84,5 +85,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ projec
   if (item.status === 'approved' && !item.results) update.$unset = { postAt: '' };
 
   await db.collection('items').updateOne({ _id: id as any }, update);
+  if (action === 'changes') {   // Alex, 14 Dec 2026: a comment is processed right away, no extra button
+    const now = await sendToClaude(db, project);
+    return NextResponse.json({ ok: true, status, message: now ? 'Claude past hem nu aan. Na een paar minuten staat hij weer bij Te beoordelen.' : 'Opgeslagen - Claude past hem binnen een uur aan.' });
+  }
   return NextResponse.json({ ok: true, status });
 }
