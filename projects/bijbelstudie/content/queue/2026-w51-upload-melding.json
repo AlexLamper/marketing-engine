@@ -1,0 +1,27 @@
+{
+  "id": "2026-w51-upload-melding",
+  "week": "2026-W51",
+  "slot": "2026-12-14T09:00:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "melding.mp4",
+  "coverAt": 6.0,
+  "caption": "Eén melding die je wél wilt: je dagtekst. Stel je eigen herinnering in.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#stilletijd",
+    "#dagtekst"
+  ],
+  "basedOn": "Dagtekst met dagelijkse herinnering",
+  "subject": "herinnering voor de dagtekst",
+  "experiment": {
+    "topic": "app",
+    "note": "door Alex gekozen video uit de chat"
+  }
+}

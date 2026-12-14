@@ -68,6 +68,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Verzen en accenten in het groenblauw van de app (`#0d9488`), nooit goud of geel. (Alex, 24 okt: "use the green-ish colour from the app")
 - Alleen de echte BijbelStudie-stijl, ook in kleine teksten en details: donkergroen (#0D7A66) als accent, geen cyaan- of blauwachtige tinten, mintverlopen of blauwgrijze achtergronden. (14 dec)
+- Een melding in een video toont een stukje van de dagtekst zelf, met "Bekijk de dagtekst"; nooit "Je dagtekst staat klaar". (14 dec)
 
 ## Einde en CTA
 
