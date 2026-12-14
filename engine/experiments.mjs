@@ -153,7 +153,7 @@ export function capAllocation(alloc, rows, cap) {
 export function catalogue({ voices = ['male', 'female'], moods = [], voiceStyles = null, formats = null, postFormats = null, styles = null, styles3d = null, narratorOnly = false } = {}) {
   const only = (list, allowed) => list.filter(v => !allowed || allowed.includes(v));   // project.json limits (formatsAllowed, ...)
   return {
-    format: only(REEL_KINDS.filter(k => RENDERABLE.includes(k)), formats), postFormat: only(POST_KINDS.filter(k => RENDERABLE.includes(k)), postFormats),
+    format: only(REEL_KINDS.filter(k => k !== 'reel-upload' && RENDERABLE.includes(k)), formats), postFormat: only(POST_KINDS.filter(k => RENDERABLE.includes(k)), postFormats),
     style: only(STYLES, styles), style3d: only(STYLES3D, styles3d), vraagLook: ['tekening', '3d'], voice: narratorOnly ? voices : [...voices, 'dialoog', 'geen'], voiceStyle: VOICE_STYLES.filter(v => !voiceStyles || voiceStyles.includes(v)),
     music: ['none', ...MOODS.filter(m => m !== 'none' && moods.includes(m))], captions: CAPTIONS,
     hook: HOOKS, topic: TOPICS,

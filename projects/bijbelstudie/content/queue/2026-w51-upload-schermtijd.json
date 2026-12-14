@@ -1,0 +1,27 @@
+{
+  "id": "2026-w51-upload-schermtijd",
+  "week": "2026-W51",
+  "slot": "2026-12-14T09:00:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "schermtijd.mp4",
+  "coverAt": 7.9,
+  "caption": "Waar ging je dag heen? Een les in BijbelStudie duurt ongeveer 15 minuten.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#stilletijd",
+    "#bijbellezen"
+  ],
+  "basedOn": "Lessen van ongeveer 15 minuten",
+  "subject": "schermtijd en 15 minuten",
+  "experiment": {
+    "topic": "app",
+    "note": "door Alex gekozen video uit de chat"
+  }
+}

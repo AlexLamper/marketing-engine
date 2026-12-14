@@ -1,0 +1,27 @@
+{
+  "id": "2026-w51-upload-even-opzoeken",
+  "week": "2026-W51",
+  "slot": "2026-12-14T09:00:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "even-opzoeken.mp4",
+  "coverAt": 5.5,
+  "caption": "37 tabbladen open voor één hoofdstuk? In BijbelStudie staat de context direct bij de tekst.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#stilletijd",
+    "#bijbellezen"
+  ],
+  "basedOn": "Context en uitleg bij het hoofdstuk",
+  "subject": "context bij het hoofdstuk",
+  "experiment": {
+    "topic": "app",
+    "note": "door Alex gekozen video uit de chat"
+  }
+}

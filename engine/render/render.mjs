@@ -368,9 +368,21 @@ function slideshowVideo(spec, slides, dir, work) {
   return { file, duration, note: music ? null : `Nog geen muziek voor "${mood}" - slideshow zonder muziek` };
 }
 
+// reel-upload: the video exists already; only copy it, read its length and take the cover frame.
+function uploadedVideo(spec, dir) {
+  const src = join(project().paths.content, 'uploads', spec.video);
+  if (!existsSync(src)) throw new Error(`Upload "${spec.video}" not found in content/uploads/`);
+  const media = join(dir, `${spec.id}.mp4`), cover = join(dir, `${spec.id}-cover.jpg`);
+  copyFileSync(src, media);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(spec.coverAt), '-i', media, '-frames:v', '1', '-q:v', '3', cover]);
+  const duration = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', media]).toString().trim());
+  return { id: spec.id, kind: spec.kind, files: { media, cover }, duration, notes: [] };
+}
+
 export async function renderSpec(raw, { outDir = join(OUT, project().id), browser: shared, say } = {}) {   // say: a cached synthesize (render-pending)
   const spec = await prepare(raw);
   const dir = join(outDir, spec.id); mkdirSync(dir, { recursive: true });
+  if (spec.kind === 'reel-upload') return uploadedVideo(spec, dir);
   const work = mkdtempSync(join(process.env.TMPDIR || tmpdir(), `r-${spec.id}-`));
   const browser = shared || await launch();
   try {

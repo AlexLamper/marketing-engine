@@ -16,6 +16,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 - Elke reel vertelt een bijbelverhaal met een echte verhaallijn: een begin dat pakt, een wending, een einde dat blijft hangen. Geen uitleg-video's of lijstjes. (Alex, 24 okt: "the storytelling videos are going to do the best")
 - Elke dag één vers van de dag (`verse-still`). (Alex, 24 okt)
 - Nooit twee keer hetzelfde: geen herhaalde onderwerpen, verzen of openingszinnen. (Alex: geen repetitieve video's)
+- Promovideo's: korte verhalen (herkenbaar probleem, dan de oplossing) op een effen of verloop-achtergrond zodat de inhoud naar voren springt; een realistische iPhone; downloadknop met weinig afgeronde hoeken; elke video eigen muziek, zachte effecten (geen harde "swipe") en een ander slot. (14 dec)
 
 ## Verhaal en script
 
@@ -66,6 +67,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 ## Tekst, verzen en kleuren
 
 - Verzen en accenten in het groenblauw van de app (`#0d9488`), nooit goud of geel. (Alex, 24 okt: "use the green-ish colour from the app")
+- Alleen de echte BijbelStudie-stijl, ook in kleine teksten en details: donkergroen (#0D7A66) als accent, geen cyaan- of blauwachtige tinten, mintverlopen of blauwgrijze achtergronden. (14 dec)
 
 ## Einde en CTA
 

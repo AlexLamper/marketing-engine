@@ -1,0 +1,27 @@
+{
+  "id": "2026-w51-upload-dagtekst-ochtend",
+  "week": "2026-W51",
+  "slot": "2026-12-14T09:00:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "dagtekst-ochtend.mp4",
+  "coverAt": 9.0,
+  "caption": "Waar begint je ochtend mee? Zet de dagtekst op je beginscherm en begin de dag met Gods Woord.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#stilletijd",
+    "#dagtekst"
+  ],
+  "basedOn": "Widget met de dagtekst op het beginscherm",
+  "subject": "dagtekst op je beginscherm",
+  "experiment": {
+    "topic": "app",
+    "note": "door Alex gekozen video uit de chat"
+  }
+}

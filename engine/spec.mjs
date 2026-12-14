@@ -343,8 +343,16 @@ export const Carousel = z.object({
   endCard,
 }).refine(s => s.slides[0].type === 'cover', { message: 'the first slide must be type "cover" (the hook)', path: ['slides', 0] });
 
-export const Spec = z.union([VerseStill, ReelVerse, ReelDemo, ReelExplainer, ReelKinetic, ReelQuiz, ReelList, ReelStory, ReelScene, ReelVraag, ReelQuizrun, PostSpotlight, PostStatement, Carousel]);
-const SCHEMAS = { 'verse-still': VerseStill, 'reel-verse': ReelVerse, 'reel-demo': ReelDemo, 'reel-explainer': ReelExplainer, 'reel-kinetic': ReelKinetic,
+// A finished video made outside the engine (Alex asked for it in a chat session): committed to
+// projects/<id>/content/uploads/, only stored, reviewed and published like any other reel.
+export const ReelUpload = z.object({
+  ...base, kind: z.literal('reel-upload'),
+  video: z.string().regex(/^[a-z0-9-]+\.mp4$/),
+  coverAt: z.number().min(0).max(90).default(1),          // second of the video used as the cover
+});
+
+export const Spec = z.union([ReelUpload, VerseStill, ReelVerse, ReelDemo, ReelExplainer, ReelKinetic, ReelQuiz, ReelList, ReelStory, ReelScene, ReelVraag, ReelQuizrun, PostSpotlight, PostStatement, Carousel]);
+const SCHEMAS = { 'reel-upload': ReelUpload, 'verse-still': VerseStill, 'reel-verse': ReelVerse, 'reel-demo': ReelDemo, 'reel-explainer': ReelExplainer, 'reel-kinetic': ReelKinetic,
   'reel-quiz': ReelQuiz, 'reel-list': ReelList, 'reel-story': ReelStory, 'reel-3d': ReelScene, 'reel-vraag': ReelVraag, 'reel-quizrun': ReelQuizrun, 'post-spotlight': PostSpotlight, 'post-statement': PostStatement, carousel: Carousel };
 export const KINDS = Object.keys(SCHEMAS);
 export const REEL_KINDS = KINDS.filter(k => k.startsWith('reel-'));
@@ -353,7 +361,7 @@ export const VOICE_REQUIRED = ['reel-explainer', 'reel-story', 'reel-vraag'];
 /** Kinds that have a template (engine/render/templates/*.js register T['kind']). */
 const TEMPLATES_DIR = join(dirname(fileURLToPath(import.meta.url)), 'render', 'templates');
 export const RENDERABLE = existsSync(TEMPLATES_DIR) ? [...new Set(readdirSync(TEMPLATES_DIR).filter(f => f.endsWith('.js'))
-  .flatMap(f => [...readFileSync(join(TEMPLATES_DIR, f), 'utf8').matchAll(/T\['([a-z0-9-]+)'\]\s*=[^=]/g)].map(m => m[1])))] : KINDS;
+  .flatMap(f => [...readFileSync(join(TEMPLATES_DIR, f), 'utf8').matchAll(/T\['([a-z0-9-]+)'\]\s*=[^=]/g)].map(m => m[1]))), 'reel-upload'] : KINDS;
 
 /** Validate + enrich: fills exact verse text so templates and reviewers see the real words. */
 export async function prepare(raw) {
