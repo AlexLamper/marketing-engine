@@ -1,0 +1,17 @@
+{
+  "id": "2026-w51-upload-duolingo-bijbel",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:10:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "caption": "Duolingo, maar dan voor de Bijbel?? Ja, het bestaat echt: een leerpad met korte lessen, stap voor stap.\n\nComment PAD en ik stuur je de app gratis op.\n\nOf download BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbelstudeer", "#duolingo", "#geloof", "#leren"],
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo met stem; slot met reactie-oproep (comment PAD) als test, door Alex gevraagd"
+  },
+  "basedOn": "Leerpad in BijbelStudie",
+  "subject": "Mijn pad als Duolingo voor de Bijbel",
+  "kind": "reel-upload",
+  "video": "duolingo-bijbel.mp4",
+  "coverAt": 2.5
+}
