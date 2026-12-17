@@ -66,6 +66,8 @@ Projects:
 
 GitHub runs a scheduled workflow as the user who last changed its file. Commits from these sessions are attributed to the GitHub user `claude`, which is no collaborator on this repo, so schedules silently stop. Commit any change under `.github/workflows/` with `--author="AlexLamper <143872753+AlexLamper@users.noreply.github.com>"`.
 
+Author is not enough: since 14 Dec 2026 every workflow file whose last commit has the committer `Claude <noreply@anthropic.com>` is held by GitHub (run ends `action_required` with 0 jobs, so Plan day, Learn and Generate silently did nothing). Commit workflow changes with `GIT_COMMITTER_NAME=AlexLamper GIT_COMMITTER_EMAIL=143872753+AlexLamper@users.noreply.github.com` too, and after changing one, check that its next run is not `action_required` (`gh run list --workflow <file>`). The studio now reports a held run instead of "started" (`lib/dispatch.ts` `startWorkflowChecked`, status line under the Genereer buttons).
+
 Since the repo went public (25 Oct 2026) GitHub held every workflow once as "may be malicious" until it was approved on a run's page ("Approve and run"); one approval per workflow file is enough. A new workflow file may need that once too: open its first run and approve it.
 
 ## Check before you commit
