@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script>
+<script>
+// R(t) draws second t; D = length; MUSIC = a style in sound.py; sx(second, effect, loudness) adds a sound effect.
+{bg('#F7F4EE');window.MUSIC='hoeveel-boeken';grad('linear-gradient(180deg,#F7F4EE,#EEF3EF)');
+ const h=txt({t:'De Bijbel heeft<br>66 boeken.',y:170,s:96,col:INK});
+ const tiles=[];for(let i=0;i<66;i++){const c=i%11,r=Math.floor(i/11);tiles.push(box(84+c*84,620+r*84,72,72,'border-radius:16px;background:#E5E7EB'))}
+ const q=txt({t:'Hoeveel heb jij<br>al gelezen?',y:1230,s:80,col:'#0D7A66'});
+ const cnt=txt({t:'',y:1250,s:70,col:INK});
+ const sub=txt({t:'Je Bijbel houdt het bij terwijl je leest.',y:1420,s:44,cls:'',col:'#374151',x:'font-weight:500'});
+ const A=.5,B=6.2,STEP=.065;
+ for(let i=0;i<66;i+=3)sx(A+i*.03,'tick',.45);
+ for(let i=0;i<66;i+=6)sx(B+i*STEP,'tick',.8);
+ sx(B+66*STEP+.1,'correct',.9);sx(11.2,'pop',.9);sx(11.9,'chime',.7);
+ const lerp=(a,b,k)=>Math.round(mix(a,b,k));
+ R=t=>{const g=1-p(t,10.8,.4);
+  show(h,t,.1,10.6);
+  tiles.forEach((e,i)=>{const a=A+i*.03,l=B+i*STEP,k=p(t,l,.25);
+   e.style.opacity=(t>a?cl((t-a)/.12):0)*g;
+   e.style.transform=`scale(${t<a?0:back(t,a,.4)*(1+.18*Math.sin(k*3.14))})`;
+   e.style.background=`rgb(${lerp(229,13,k)},${lerp(231,122,k)},${lerp(235,102,k)})`});
+  show(q,t,2.7,5.9);
+  const n=Math.max(0,Math.min(66,Math.floor((t-B)/STEP)+1));
+  cnt.innerHTML=`<span style="color:#0D7A66">${n}</span> van 66 boeken`;show(cnt,t,5.9,10.6);
+  show(sub,t,9.1,10.6);
+  [q,cnt,sub].forEach(e=>e.style.opacity=+e.style.opacity*g);
+  end(t,11.2)};
+ const end=tail(640,'Zie hoever je al bent.',INK,'#374151');window.D=14.8}
+</script>

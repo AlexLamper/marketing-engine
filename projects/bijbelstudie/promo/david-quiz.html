@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script>
+<script>
+// R(t) draws second t; D = length; MUSIC = a style in sound.py; sx(second, effect, loudness) adds a sound effect.
+{bg('#0C1512');window.MUSIC='david-quiz';grad('linear-gradient(185deg,#0C1512,#14221E 55%,#0E2A22)');
+ const lab=txt({t:'QUIZVRAAG',y:170,s:34,cls:'',col:'#4FAE8A',x:'letter-spacing:7px;font-weight:700'});
+ const q=txt({t:'Waarmee versloeg<br>David Goliath?',y:260,s:84,col:'#fff'});
+ const ans=[['A','Een zwaard'],['B','Slinger en steen'],['C','Een speer']].map((a,i)=>box(80,560+i*200,920,170,'border-radius:44px;background:#16302A;border:3px solid #24473D;font:700 58px/164px Inter;color:#fff;padding-left:150px',`<i style="position:absolute;left:40px;top:34px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.12);font:800 46px/90px Inter;text-align:center;font-style:normal;color:#DCEEE5">${a[0]}</i>${a[1]}`));
+ const tl=txt({t:'Kies je antwoord',y:1220,s:44,cls:'',col:'#9CCFB5'});
+ const bar=box(80,1310,920,20,'border-radius:10px;background:rgba(255,255,255,.14);overflow:hidden','<div style="height:20px;width:100%;background:#4FAE8A;border-radius:10px"></div>');
+ const verse=card(70,610,940,620,'padding:60px 62px','<div style="font:700 30px Inter;letter-spacing:5px;color:#0D7A66">1 SAMUËL 17:50</div><div class="l" style="font-size:52px;line-height:1.4;margin-top:32px">“Alzo overweldigde David den Filistijn <span class="hl" style="border-radius:10px;padding:2px 6px">met een slinger en met een steen</span>; en hij versloeg den Filistijn, en doodde hem; doch David had geen zwaard in de hand.”</div>');
+ const hl=verse.querySelector('.hl');
+ const end=tail(640,'Lees het verhaal met uitleg.','#fff','#DCEEE5');
+ sx(1.6,'pop',.8);sx(1.9,'pop',.8);sx(2.2,'pop',.8);[3.2,4.2,5.2,6.2].forEach(a=>sx(a,'tick',1));sx(7.2,'correct',1);sx(8.4,'chime',.8);sx(9.4,'sparkle',.4);sx(11.8,'pop',.9);sx(12.5,'chime',.7);
+ R=t=>{const g=1-p(t,11.4,.4);
+  show(lab,t,.1);show(q,t,.3);
+  ans.forEach((c,i)=>{const a=1.6+i*.3,k=back(t,a,.45),right=i===1,out=right?p(t,8.1,.3):1-p(t,7.2,.4);
+   c.style.opacity=(t>a?cl((t-a)/.12):0)*(right?1-out:out)*g;
+   let sc=t<a?0:k;if(right&&t>=7.2){c.style.background='#0D7A66';c.style.borderColor='#0D7A66';sc*=1+.05*Math.sin(cl((t-7.2)/.5)*3.14)}
+   c.style.transform=`scale(${sc})`});
+  show(tl,t,2.6,6.9);const f=1-cl((t-2.9)/4.0);bar.firstElementChild.style.width=(f*100)+'%';bar.style.opacity=cl((t-2.6)/.3)*(1-p(t,6.9,.3));
+  const vk=back(t,8.4,.6);verse.style.opacity=(t>8.4?cl((t-8.4)/.12):0)*g;verse.style.transform=`scale(${t<8.4?0:vk})`;
+  const hk=p(t,9.6,.9);hl.style.background=`rgba(13,122,102,${.22*hk})`;hl.style.boxShadow=`inset 0 -6px 0 rgba(13,122,102,${.9*hk})`;
+  [lab,q].forEach(e=>e.style.opacity=+e.style.opacity*g);
+  tl.style.opacity=+tl.style.opacity*g;
+  end(t,11.8)};window.D=15.6}
+</script>

@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-hoeveel-boeken",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:03:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "kind": "reel-upload",
+  "video": "hoeveel-boeken.mp4",
+  "coverAt": 4.4,
+  "caption": "De Bijbel heeft 66 boeken. Hoeveel heb jij er al gelezen? Je Bijbel in de app houdt het voor je bij.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbellezen", "#stilletijd"],
+  "basedOn": "Je Bijbel: aantal gelezen bijbelboeken",
+  "subject": "hoeveel van de 66 boeken heb je gelezen",
+  "experiment": { "topic": "app", "note": "gegenereerd vanuit de studio" }
+}

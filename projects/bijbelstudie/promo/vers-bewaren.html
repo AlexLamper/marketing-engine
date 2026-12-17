@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script>
+<script>
+// R(t) draws second t; D = length; MUSIC = a style in sound.py; sx(second, effect, loudness) adds a sound effect.
+{bg('#0C1512');window.MUSIC='vers-bewaren';grad('linear-gradient(170deg,#0F2A22,#14221E 50%,#0C1512)');
+ const h=txt({t:'Een vers dat je<br>wilt bewaren?',y:160,s:86,col:'#fff'});
+ const vc=card(70,420,940,440,'padding:56px','<div style="font:700 30px Inter;letter-spacing:5px;color:#0D7A66">PSALMEN 119:105</div><div class="l" style="font-size:58px;line-height:1.42;margin-top:30px">“Uw woord is <span class="hl" style="border-radius:10px;padding:2px 6px">een lamp voor mijn voet</span>, en een licht voor mijn pad.”</div>');
+ const hl=vc.querySelector('.hl');
+ const dots=['#0D7A66','#E8B9A0','#B9A8DA','#D6C79B'].map((c,i)=>box(340+i*100,910,64,64,`border-radius:50%;background:${c};border:4px solid #fff`));
+ const note=box(110,1010,860,200,'border-radius:44px;background:#fff;padding:34px 44px','<div style="font:700 28px Inter;letter-spacing:5px;color:#6B7280">NOTITIE</div><div id="nt" style="font:500 46px/1.3 Inter;color:#111827;margin-top:14px;height:60px"></div>');
+ const nt=note.querySelector('#nt');
+ const NOTE='Houvast in een drukke week.';
+ const bm=box(800,380,110,150,'','<svg viewBox="0 0 110 150" width="110" height="150"><path d="M10 0h90v150l-45-34-45 34z" fill="#0D7A66"/></svg>');bm.style.zIndex=5;
+ const chips=['Markering','Notitie','Bladwijzer'].map((s,i)=>box(60+i*320,1300,300,92,'border-radius:46px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.28);color:#fff;font:700 38px/86px Inter;text-align:center',s));
+ const sy=txt({t:'Op de website en in de app.',y:1450,s:52,col:'#9CCFB5',x:'font-weight:700'});
+ const end=tail(640,'Bewaar wat je raakt.','#fff','#DCEEE5');
+ sx(.5,'pop',.7);sx(2.4,'tap',.8);sx(2.9,'ding',.5);sx(4.5,'pop',.7);types(NOTE,4.9,16);sx(4.6,'click',.6);sx(7.2,'ding',.5);sx(7.3,'thud',.6);sx(8.1,'chime',.5);sx(9.6,'sparkle',.4);sx(11.8,'pop',.9);sx(12.5,'chime',.7);
+ R=t=>{const g=1-p(t,11.4,.4);
+  show(h,t,-.3,11);h.style.opacity=+h.style.opacity*g;
+  const k=back(t,.5,.6);vc.style.opacity=(t>.5?cl((t-.5)/.12):0)*g;vc.style.transform=`scale(${t<.5?0:k})`;
+  const hk=p(t,2.5,.8);hl.style.background=`rgba(13,122,102,${.24*hk})`;hl.style.boxShadow=`inset 0 -6px 0 rgba(13,122,102,${.9*hk})`;
+  dots.forEach((d,i)=>{const a=3.3+i*.2;d.style.opacity=(t>a?cl((t-a)/.12):0)*(1-p(t,4.4,.3))*g;d.style.transform=`scale(${t<a?0:back(t,a,.4)*(i===0?1+.2*Math.sin(cl((t-3.9)/.4)*3.14):1)})`});
+  const nk=back(t,4.5,.5);note.style.opacity=(t>4.5?cl((t-4.5)/.12):0)*g;note.style.transform=`scale(${t<4.5?0:nk})`;nt.textContent=typed(NOTE,t,4.9,16);
+  const bk=back(t,7.2,.5);bm.style.opacity=(t>7.2?cl((t-7.2)/.1):0)*g;bm.style.transform=`translateY(${(1-p(t,7.2,.4))*-60}px) scale(${t<7.2?0:bk})`;
+  chips.forEach((c,i)=>{const a=[2.9,4.6,7.3][i];c.style.opacity=(t>a?cl((t-a)/.12):0)*g;c.style.transform=`scale(${t<a?0:back(t,a,.4)})`;const on=t>=a;c.style.background=on?'#0D7A66':'rgba(255,255,255,.1)';c.style.borderColor=on?'#0D7A66':'rgba(255,255,255,.28)'});
+  show(sy,t,9.2,11);sy.style.opacity=+sy.style.opacity*g;
+  end(t,11.8)};window.D=15.6}
+</script>

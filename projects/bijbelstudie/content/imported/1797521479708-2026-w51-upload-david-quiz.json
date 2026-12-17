@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-david-quiz",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:02:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "kind": "reel-upload",
+  "video": "david-quiz.mp4",
+  "coverAt": 4.7,
+  "caption": "Weet jij het? Waarmee versloeg David Goliath? Antwoord in de comments, en lees het verhaal daarna met uitleg.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbelquiz", "#david"],
+  "basedOn": "Lessen met uitleg bij het bijbelverhaal",
+  "subject": "quizvraag over David en Goliath",
+  "experiment": { "topic": "persoon", "note": "gegenereerd vanuit de studio" }
+}

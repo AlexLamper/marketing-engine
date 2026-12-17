@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-vers-bewaren",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:04:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "kind": "reel-upload",
+  "video": "vers-bewaren.mp4",
+  "coverAt": 4.7,
+  "caption": "Een vers dat je wilt bewaren? Markeer het, schrijf er een notitie bij en zet er een bladwijzer in. Op de website en in de app.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbellezen", "#psalmen"],
+  "basedOn": "Notities, markeringen en bladwijzers",
+  "subject": "vers markeren en bewaren (Psalmen 119:105)",
+  "experiment": { "topic": "vers", "note": "gegenereerd vanuit de studio" }
+}
