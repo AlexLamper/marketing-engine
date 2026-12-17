@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-staat-het-erin",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:01:00+01:00",
+  "platforms": ["instagram", "facebook", "youtube"],
+  "caption": "Staat het er echt in? Twee stellingen over de Bijbel, waar of niet? Je weet het in 3 seconden.\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": ["#bijbel", "#bijbelquiz", "#jona", "#bijbelfeiten"],
+  "experiment": { "topic": "thema", "note": "gegenereerd vanuit de studio" },
+  "basedOn": "Quizzen en bijbelkennis op BijbelQuiz",
+  "subject": "staat het er echt in: Jona en Bileam",
+  "kind": "reel-upload",
+  "video": "staat-het-erin.mp4",
+  "coverAt": 1.6
+}

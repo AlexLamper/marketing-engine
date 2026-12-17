@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-hoeveel-dagen",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:00:00+01:00",
+  "platforms": ["instagram", "facebook", "youtube"],
+  "caption": "Hoeveel dagen regende het tijdens de zondvloed? Je hebt 6 seconden. Wat denk jij?\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": ["#bijbel", "#bijbelquiz", "#zondvloed", "#noach"],
+  "experiment": { "topic": "vers", "note": "gegenereerd vanuit de studio" },
+  "basedOn": "Quizzen over elk bijbelboek",
+  "subject": "hoeveel dagen regende het: de zondvloed",
+  "kind": "reel-upload",
+  "video": "hoeveel-dagen.mp4",
+  "coverAt": 1.6
+}
