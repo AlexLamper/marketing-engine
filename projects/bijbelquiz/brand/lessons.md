@@ -10,6 +10,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 ## Wat we maken
 
+- De oude quiz-run video's (`reel-quizrun`: lichte look, 10 vragen met antwoordlijst, zonder stem) worden niet meer gemaakt: `quizrun.paused` staat aan in `project.json`. Nieuwe video's zijn de eigen promovideo's (bron in `promo/`, studio-knop "Genereer video's") in het nieuwe format en de nieuwe styling. (Alex, 17 dec: "deze video's zijn nog in de 'oude' format en zijn NIET goed ... zorg dat die niet meer gemaakt worden, alleen de 'goede' nog")
 - Quiz-run video's (`reel-quizrun`): tien echte vragen van het platform, van makkelijk naar expert, met timer en antwoordlijst. Ze worden vanzelf gemaakt maar staan eerst bij Te beoordelen; pas na Alex' goedkeuring gaan ze online (`quizrun.autoPublish` = false). (Alex, 14 dec: "pas na goedkeuring ook echt online"; vervangt zijn keuze van 16 nov)
 
 - Promovideo's zijn vooral interactief: quizvragen waarbij de kijker zelf meedoet (aftellen, dan het antwoord). Dat is meteen het product; app-schermen zijn niet nodig. Alleen de echte BijbelQuiz-stijl. (Alex, 14 dec: "Het moeten vooral interactieve video's worden met quizvragen")

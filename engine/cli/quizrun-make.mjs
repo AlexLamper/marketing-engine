@@ -21,6 +21,7 @@ import { tiktokConfigured, uploadPostConfigured } from '../publish/tiktok.mjs';
 
 const P = project(); const cfg = P.quizrun;
 if (!cfg) { console.log(`[${P.id}] no quizrun in project.json - nothing to do`); process.exit(0); }
+if (cfg.paused) { console.log(`[${P.id}] quizrun is paused in project.json (Alex, 17 Dec 2026: the old quiz-run format is not made any more) - nothing made`); process.exit(0); }
 const force = process.argv.includes('--force');   // make even without a linked account (to look at)
 
 const api = platformApi(cfg.api);

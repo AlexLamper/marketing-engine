@@ -96,6 +96,7 @@
     }
   ],
   "quizrun": {
+    "paused": true,
     "lang": "nl",
     "api": "https://www.bijbelquiz.com/api/mobile/quizzes",
     "perDay": 2,

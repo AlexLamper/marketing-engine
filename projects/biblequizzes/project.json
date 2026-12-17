@@ -104,6 +104,7 @@
     "Quizzes"
   ],
   "quizrun": {
+    "paused": true,
     "lang": "en",
     "api": "https://biblequizzes.app/api/mobile/quizzes",
     "perDay": 2,
