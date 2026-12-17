@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-upload-duolingo-foto",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:40:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "duolingo-foto.mp4",
+  "coverAt": 4.6,
+  "caption": "Duolingo, maar dan voor de Bijbel. Elke les een klein stapje: lezen, uitleg en een quiz in je eigen leerpad.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbelstudeer",
+    "#duolingo",
+    "#geloof",
+    "#leren"
+  ],
+  "basedOn": "Leerpad in BijbelStudie",
+  "subject": "Duolingo voor de Bijbel, fotostart",
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo naar Imprint-voorbeeld, door Alex gevraagd in de chat"
+  }
+}
