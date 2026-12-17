@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 13 - Wie ben ik? (Esther) */
+VIDEOS['wie-ben-ik'] = { bg: 'paper', dur: 16.6, build() {
+  const stage = document.getElementById('stage');
+  const b = brand(false);
+  const h = head(290, 'Wie ben ik?', false);
+  const clues = ['Mijn vader en moeder waren er niet meer.', 'Ik werd koningin.', 'Ik ging ongeroepen naar de koning, hoewel dat mijn dood kon zijn.'];
+  const tc = [.8, 2, 3.2];
+  const card = el('card', '', undefined, at(450, 'padding:34px 44px;text-align:left'));
+  const lines = clues.map((c, i) => el('', `<i style="flex:none;width:64px;height:64px;border-radius:18px;background:#EAEEF7;color:#35548C;font:600 36px/64px Fredoka;font-style:normal;text-align:center">${i + 1}</i><span>${c}</span>`, card, `display:flex;align-items:center;gap:26px;font:600 46px/1.22 Fredoka;${i < 2 ? 'margin-bottom:26px' : ''}`));
+  const names = ['Ruth', 'Debora', 'Maria', 'Esther'], ok = 3;
+  const grid = el('', '', undefined, at(1130, 'display:grid;grid-template-columns:1fr 1fr;gap:24px'));
+  const as = names.map(n => { const a = answer(grid, n); a.style.margin = '0'; a.style.padding = '22px 20px'; return a; });
+  const tA = 3.9, tq = 4.3, tR = tq + 6;
+  const r = ring(stage, 170, false, 'left:455px;top:1500px');
+  const why = el('', `<div class="sub" style="color:#3E3C37">"Wanneer ik dan omkome,<br>zo kom ik om."</div><div style="text-align:center;margin-top:20px"><span class="chip y">Esther 4:16</span></div>`, undefined, at(1480));
+  lines.forEach((_, i) => sfx(tc[i], 'pop', .7)); as.forEach((_, i) => sfx(tA + i * .12, 'tap', .6)); ticks(tq, 6); sfx(tR, 'correct');
+  const tI = tR + 2.2;
+  // end: a lapis circle opens from the right answer and fills the screen
+  const iris = el('', '', stage, 'position:absolute;inset:0;background:linear-gradient(180deg,#3D5E98 0%,#35548C 45%,#263E69 100%);clip-path:circle(0px at 750px 1250px)');
+  const e = endCard('Ken jij ze allemaal?<br>Test het in de quiz.', true, 520);
+  sfx(tI, 'soft'); sfx(tI + .8, 'bell');
+  return t => {
+    show(b, t, .1, tI - .1); show(h, t, .1, tI - .1);
+    show(card, t, .5, tI - .1, { dur: .3 });
+    lines.forEach((l, i) => show(l, t, tc[i], 1e9, { dy: 16, dur: .35 }));
+    show(grid, t, tA, tI - .1, { dur: .3 });
+    as.forEach((a, i) => a.state(t >= tR ? (i === ok ? 'ok' : 'dim') : ''));
+    r(t, tq, 6);
+    show(why, t, tR + .2, tI - .1, { dy: 20, dur: .3 });
+    iris.style.clipPath = `circle(${2400 * P(t, tI, 1, io)}px at 750px 1250px)`;
+    cascade(e, t, tI + .9, [], .14);
+  };
+}};
+play('wie-ben-ik');
+</script>

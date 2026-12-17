@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 11 - Hoeveel dagen regende het? (Genesis 7:12) */
+VIDEOS['hoeveel-dagen'] = { bg: 'lapis', dur: 16.4, build() {
+  const stage = document.getElementById('stage');
+  const rain = [...Array(26)].map((_, i) => {
+    const r = n => (Math.sin(i * 53.1 + n * 31.7) * 43758.5453 % 1 + 1) % 1;
+    const n = el('', '', stage, `position:absolute;width:3px;height:${40 + r(1) * 50}px;border-radius:2px;background:#fff;opacity:${.06 + r(2) * .1}`);
+    return { n, x: r(3) * 1080, y: r(4) * 2000, v: 260 + r(5) * 140 };
+  });
+  const b = brand(true);
+  const h = head(300, 'Hoeveel dagen<br>regende het?', true);
+  const s = sub(545, 'Tijdens de zondvloed.', true);
+  const opts = [['12', 'dagen'], ['40', 'dagen'], ['7', 'dagen'], ['100', 'dagen']], ok = 1;
+  const grid = el('', '', undefined, at(700, 'display:grid;grid-template-columns:1fr 1fr;gap:24px'));
+  const as = opts.map(([n, u]) => {
+    const a = answer(grid, `<span style="display:block;font:600 120px/1 Fredoka">${n}</span><span style="display:block;font:800 34px Nunito;opacity:.7;margin-top:10px">${u}</span>`);
+    a.style.cssText += ';min-height:250px;padding:22px 20px;margin:0;flex-direction:column;gap:0';
+    return a;
+  });
+  const why = el('', `<div class="sub on-dark">Veertig dagen en veertig nachten.</div><div style="text-align:center;margin-top:22px"><span class="chip y">Genesis 7:12</span></div>`, undefined, at(1290));
+  const r = ring(stage, 170, true, 'left:455px;top:1520px');
+  const t0 = 1.2, tq = 2.2, tA = tq + 6, tEnd = tA + 3.4;
+  as.forEach((_, i) => sfx(t0 + i * .15, 'pop', .6)); ticks(tq, 6); sfx(tA, 'correct'); sfx(tEnd - .2, 'soft');
+  const e = endCard('Quizzen over<br>elk bijbelboek.', true, 520);
+  sfx(tEnd + .3, 'bell');
+  const ripple = [0, 1].map(() => el('', '', stage, 'position:absolute;left:540px;top:645px;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:4px solid rgba(201,212,236,.5);opacity:0'));
+  return t => {
+    rain.forEach(f => { f.n.style.left = f.x + 'px'; f.n.style.top = (f.y + f.v * t) % 2040 - 80 + 'px'; f.n.style.opacity = f.n.style.opacity; });
+    show(b, t, .1, tEnd - .1); show(h, t, .15, tEnd - .1); show(s, t, .55, tEnd - .1);
+    show(grid, t, t0, tEnd - .1, { dur: .3 });
+    as.forEach((a, i) => a.state(t >= tA ? (i === ok ? 'ok' : 'dim') : ''));
+    r(t, tq, 6);
+    show(why, t, tA + .15, tEnd - .1, { dy: 20, dur: .3 });
+    // end: two soft ripples spread from where the logo appears
+    ripple.forEach((n, i) => {
+      const p = clamp((t - (tEnd + .1 + i * .45)) / 1.6);
+      n.style.opacity = p > 0 && p < 1 ? .8 * (1 - p) : 0;
+      n.style.transform = `scale(${.6 + p * 4.5})`;
+    });
+    cascade(e, t, tEnd + .3, [], .14);
+  };
+}};
+play('hoeveel-dagen');
+</script>

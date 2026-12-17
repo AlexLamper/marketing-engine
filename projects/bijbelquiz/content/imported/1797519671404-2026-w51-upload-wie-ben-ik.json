@@ -1,0 +1,26 @@
+{
+  "id": "2026-w51-upload-wie-ben-ik",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:02:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "wie-ben-ik.mp4",
+  "coverAt": 4.4,
+  "caption": "Wie ben ik? Drie aanwijzingen, vier namen. Weet jij wie het is?\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelquiz",
+    "#esther",
+    "#wiebenik"
+  ],
+  "basedOn": "Quizzen over bijbelse personen op BijbelQuiz",
+  "subject": "wie ben ik: Esther",
+  "experiment": {
+    "topic": "persoon",
+    "note": "gegenereerd vanuit de studio"
+  }
+}

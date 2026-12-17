@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 12 - Staat het er echt in? */
+VIDEOS['staat-het-erin'] = { bg: 'sage', dur: 17.4, build() {
+  const stage = document.getElementById('stage');
+  const b = brand(false);
+  const h = head(300, 'Staat het er<br>echt in?', false);
+  const s = sub(545, 'Ja of nee.', false);
+  const R = [
+    { q: 'Jona werd door een walvis ingeslikt.', ok: 1, say: '"De HEERE nu beschikte een groten vis, om Jona in te slokken"', ref: 'Jona 1:17' },
+    { q: 'Een ezelin sprak tegen Bileam.', ok: 0, say: '"De HEERE nu opende den mond der ezelin, die tot Bileam zeide"', ref: 'Numeri 22:28' },
+  ];
+  const start = .9, len = 6.3;
+  const blocks = R.map((q, i) => {
+    const t0 = start + i * len, wrap = box(690);
+    el('card', `<span class="chip g">Stelling ${i + 1}</span><div class="q" style="font-size:60px;min-height:200px">${q.q}</div>`, wrap, 'margin-bottom:36px');
+    const row = el('', '', wrap, 'display:flex;gap:24px');
+    const as = ['Ja', 'Nee'].map(x => { const a = answer(row, x); a.style.flex = 1; a.style.padding = '22px 10px'; return a; });
+    const why = el('', `<div class="sub" style="font-size:40px;color:#3E3C37">${q.say}</div><div style="text-align:center;margin-top:20px"><span class="chip y">${q.ref}</span></div>`, wrap, 'margin-top:34px');
+    const r = ring(stage, 150, false, 'left:465px;top:1640px');
+    sfx(t0, 'pop'); ticks(t0 + .4, 3); sfx(t0 + 3.4, 'correct');
+    return { wrap, as, why, r, t0, q };
+  });
+  const tEnd = start + 2 * len;
+  // end: a lapis curtain rises with the end card on it
+  const curtain = el('', '', stage, 'position:absolute;left:0;right:0;top:0;height:1920px;border-radius:70px 70px 0 0;background:linear-gradient(180deg,#3D5E98 0%,#35548C 45%,#263E69 100%);box-shadow:0 -20px 60px rgba(25,41,66,.25)');
+  const e = endCard('Leer de Bijbel<br>al spelend kennen.', true, 520);
+  sfx(tEnd, 'slide'); sfx(tEnd + 1, 'bell', .8);
+  return t => {
+    show(b, t, .1, tEnd - .1); show(h, t, .1, tEnd - .1); show(s, t, .4, tEnd - .1);
+    blocks.forEach(k => {
+      show(k.wrap, t, k.t0, k.t0 + len - .3, { durOut: .25 });
+      const done = t >= k.t0 + 3.4;
+      k.as.forEach((a, j) => a.state(done ? (j === k.q.ok ? 'ok' : 'dim') : ''));
+      show(k.why, t, k.t0 + 3.6, 1e9, { dy: 20, dur: .3 });
+      k.r(t, k.t0 + .4, 3);
+    });
+    const up = P(t, tEnd, .9, io);
+    curtain.style.visibility = t >= tEnd ? 'visible' : 'hidden';
+    curtain.style.transform = `translateY(${1920 * (1 - up)}px)`;
+    cascade(e, t, tEnd + .8, [], .14);
+  };
+}};
+play('staat-het-erin');
+</script>

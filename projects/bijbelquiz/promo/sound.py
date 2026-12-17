@@ -48,6 +48,9 @@ STY = {
  'quizavond-geregeld': (116, 52, [(0,MIN),(10,MAJ),(8,MAJ),(10,MAJ)],'marimba', [0,0,2,1,0,2,3,2], True,  'kick'),
  'voornemens-2027': (80,  62, [(0,MAJ),(9,MIN),(2,MIN),(7,MAJ)],  'flute',   [2,None,None,3,None,1,None,None], True, None),
  'even-wachten': (104, 55, [(0,MAJ),(10,MAJ),(5,MAJ),(0,MAJ)], 'epiano',  [0,2,None,1,3,None,2,1], True, 'shaker'),
+ 'hoeveel-dagen': (88,  57, [(0,MIN),(7,MIN),(3,MAJ),(10,MAJ)], 'glass',   [0,None,1,2,None,1,3,None], True, None),
+ 'staat-het-erin': (102, 59, [(0,MAJ),(5,MAJ),(7,MAJ),(9,MIN)],  'marimba', [0,1,2,1,3,2,1,None], True, None),
+ 'wie-ben-ik': (90,  54, [(0,MIN),(8,MAJ),(10,MAJ),(7,MAJ)],  'piano',   [0,2,1,2,3,1,2,None], True, 'shaker'),
 }
 
 def music(key, dur):
