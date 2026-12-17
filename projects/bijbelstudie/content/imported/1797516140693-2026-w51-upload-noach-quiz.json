@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-noach-quiz",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:00:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "kind": "reel-upload",
+  "video": "noach-quiz.mp4",
+  "coverAt": 4.6,
+  "caption": "Weet jij het? Hoe lang regende het toen Noach in de ark zat? Antwoord in de comments, test jezelf daarna ook in de les.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbelquiz", "#noach"],
+  "basedOn": "Toetsing met quizvragen in de les",
+  "subject": "quizvraag over Noach en de zondvloed",
+  "experiment": { "topic": "vers", "note": "gegenereerd vanuit de studio" }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-vraag-bij-vers",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:01:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "kind": "reel-upload",
+  "video": "vraag-bij-vers.mp4",
+  "coverAt": 4.4,
+  "caption": "Je leest een vers en denkt: waarom? Stel je vraag bij het hoofdstuk, en de assistent antwoordt met versverwijzingen.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbellezen", "#stilletijd"],
+  "basedOn": "Assistent bij het hoofdstuk",
+  "subject": "vraag stellen bij Deuteronomium 2:5",
+  "experiment": { "topic": "app", "note": "gegenereerd vanuit de studio" }
+}

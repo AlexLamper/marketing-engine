@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script>
+<script>
+// R(t) draws second t; D = length; MUSIC = a style in sound.py; sx(second, effect, loudness) adds a sound effect.
+{bg('#F3F7F5');window.MUSIC='noach-quiz';
+ const lab=txt({t:'QUIZVRAAG',y:170,s:34,cls:'',col:'#0D7A66',x:'letter-spacing:7px;font-weight:700'});
+ const q=txt({t:'Hoe lang regende het,<br>toen Noach in de<br>ark zat?',y:260,s:78,col:INK});
+ const ans=[['A','7 dagen'],['B','40 dagen'],['C','100 dagen']].map((a,i)=>box(80,640+i*200,920,170,'border-radius:44px;background:#fff;box-shadow:0 14px 40px rgba(17,24,39,.10);border:3px solid #E5E7EB;font:700 58px/164px Inter;color:#111827;padding-left:150px',`<i style="position:absolute;left:40px;top:34px;width:90px;height:90px;border-radius:50%;background:#E5E7EB;font:800 46px/90px Inter;text-align:center;font-style:normal;color:#374151">${a[0]}</i>${a[1]}`));
+ const tl=txt({t:'Kies je antwoord',y:1290,s:44,cls:'',col:'#6B7280'});
+ const bar=box(80,1380,920,20,'border-radius:10px;background:#E5E7EB;overflow:hidden','<div style="height:20px;width:100%;background:#0D7A66;border-radius:10px"></div>');
+ const verse=box(80,1040,920,470,'border-radius:44px;background:#0F2A22;color:#fff;padding:56px 60px','<div style="font:700 30px Inter;letter-spacing:5px;color:#4FAE8A">GENESIS 7:12</div><div class="l" style="font-size:54px;line-height:1.4;margin-top:34px">“En een plasregen was op de aarde veertig dagen en veertig nachten.”</div>');
+ const end=tail(640,'Test jezelf in de les.',INK,'#374151');
+ sx(1.6,'pop',.8);sx(1.9,'pop',.8);sx(2.2,'pop',.8);[3,4,5,6].forEach(a=>sx(a,'tick',1));sx(7,'correct',1);sx(8.2,'chime',.8);sx(11.6,'pop',.9);sx(12.3,'chime',.7);
+ R=t=>{const g=1-p(t,11.2,.4);
+  show(lab,t,.1);show(q,t,.3);
+  ans.forEach((c,i)=>{const a=1.6+i*.3,k=back(t,a,.45),wrong=i!==1,out=wrong?1-p(t,7.2,.4):1;c.style.opacity=(t>a?cl((t-a)/.12):0)*out*g;
+   let sc=t<a?0:k;if(!wrong&&t>=7){c.style.background='#0D7A66';c.style.color='#fff';c.style.borderColor='#0D7A66';c.firstElementChild.style.background='rgba(255,255,255,.28)';c.firstElementChild.style.color='#fff';sc*=1+.05*Math.sin(cl((t-7)/.5)*3.14)}
+   c.style.transform=`scale(${sc})`});
+  show(tl,t,2.6,6.9);const f=1-cl((t-2.9)/3.9);bar.firstElementChild.style.width=(f*100)+'%';bar.style.opacity=cl((t-2.6)/.3)*(1-p(t,6.9,.3));
+  const vk=back(t,8.2,.6);verse.style.opacity=t>8.2?cl((t-8.2)/.12):0;verse.style.transform=`scale(${t<8.2?0:vk})`;
+  [lab,q,tl,verse].forEach(e=>e.style.opacity=+e.style.opacity*g);ans.forEach(()=>0);
+  end(t,11.6)};window.D=15.2}
+</script>

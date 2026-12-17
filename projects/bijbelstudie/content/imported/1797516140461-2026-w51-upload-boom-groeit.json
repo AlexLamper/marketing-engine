@@ -1,0 +1,14 @@
+{
+  "id": "2026-w51-upload-boom-groeit",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:02:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "kind": "reel-upload",
+  "video": "boom-groeit.mp4",
+  "coverAt": 4.5,
+  "caption": "Merk je dat je groeit? In BijbelStudie groeit je boom met elk hoofdstuk dat je bestudeert.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbellezen", "#stilletijd"],
+  "basedOn": "Voortgang en je boom",
+  "subject": "je boom groeit met elk hoofdstuk",
+  "experiment": { "topic": "app", "note": "gegenereerd vanuit de studio" }
+}

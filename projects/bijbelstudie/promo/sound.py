@@ -74,7 +74,10 @@ STY={ # bpm, chords (midi), layers
  'shelf':(94,[[50,54,57],[55,59,62],[57,61,64],[50,54,57]]),
  'marimba':(112,[[60,64,67],[57,60,64],[62,65,69],[55,59,62]]),
  'dawn':(66,[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,61]]),
- 'quiz':(104,[[53,57,60],[58,62,65],[55,58,62],[60,64,67]])}
+ 'quiz':(104,[[53,57,60],[58,62,65],[55,58,62],[60,64,67]]),
+ 'noach-quiz':(92,[[62,66,69],[59,62,66],[55,59,62],[57,61,64]]),
+ 'vraag-bij-vers':(62,[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59]]),
+ 'boom-groeit':(72,[[57,61,64],[62,66,69],[59,62,66],[64,68,71]])}
 def music(name,D):
     bpm,ch=STY[name]; b=60/bpm; x=np.zeros(int(D*SR)+SR*2); bar=4*b
     for n in range(int(D/bar)+1):
@@ -112,6 +115,15 @@ def music(name,D):
             for i in range(8):
                 mixat(x,pluck(c[0]-12 if i%2==0 else c[1+i%2],.25,14,.3),t0+i*b/2,.2)
             mixat(x,marimba(c[2]+12),t0+b*1.5,.1); mixat(x,marimba(c[1]+12),t0+b*3.5,.1)
+        if name=='noach-quiz':
+            for i,k in enumerate([0,1,2,1,2,1,0,2]): mixat(x,marimba(c[k]+12),t0+i*b/2,.12)
+            for i in range(2): mixat(x,pluck(c[0]-12,.6,6,.2),t0+i*2*b,.22)
+        if name=='vraag-bij-vers':
+            for i,k in enumerate([0,2,1,3,2,1]): mixat(x,pluck(c[k]+12,1.4,3,.1),t0+i*b*.66,.1)
+            mixat(x,bell(hz(c[0]-12),3.2,.9,((1,1),(2,.25))),t0,.08)
+        if name=='boom-groeit':
+            for i,k in enumerate([0,1,2,1,2,0,2,1]): mixat(x,guitar(c[k]+(0 if i else -12),1.1),t0+i*b/2,.15)
+            mixat(x,bell(hz(c[2]+24),1.6,2.5,((1,1),(2,.2))),t0+b*3,.05)
     x=x[:int(D*SR)]; t=T(D)[:len(x)]; x*=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.2); return lp(x,9000)
 def make(style,events,D,path):
     m=music(style,D); e=np.zeros_like(m)
