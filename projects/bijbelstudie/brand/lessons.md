@@ -18,7 +18,6 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 - Elke reel vertelt een bijbelverhaal met een echte verhaallijn: een begin dat pakt, een wending, een einde dat blijft hangen. Geen uitleg-video's of lijstjes. (Alex, 24 okt: "the storytelling videos are going to do the best")
 - Elke dag één vers van de dag (`verse-still`). (Alex, 24 okt)
 - Nooit twee keer hetzelfde: geen herhaalde onderwerpen, verzen of openingszinnen. (Alex: geen repetitieve video's)
-- Gegenereerde promovideo's (studio-knop "Genereer video's") volgen alleen het format en de stijl uit `promo/examples.md`: een kort verhaal (herkenbare situatie, het probleem realistisch getoond, BijbelStudie als omslag), donkergroen. Nooit quiz-video's, losse functie-uitleg of een lichte achtergrond met witte kaarten; die zijn afgekeurd. (Alex, 17 dec: "deze video's zijn nog in de 'oude' format en zijn NIET goed ... alleen de 'goede' nog"; noach-quiz, vraag-bij-vers, boom-groeit)
 - Promovideo's: korte verhalen (herkenbaar probleem, dan de oplossing) op een effen of verloop-achtergrond zodat de inhoud naar voren springt; een realistische iPhone; downloadknop met weinig afgeronde hoeken; elke video eigen muziek, zachte effecten (geen harde "swipe") en een ander slot. (14 dec)
 
 ## Verhaal en script

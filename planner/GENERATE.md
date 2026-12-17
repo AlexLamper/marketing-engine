@@ -6,16 +6,13 @@ names it). `P/` means `projects/<project>/`. They go to Te beoordelen; nothing i
 1. Read `P/content/context/generate.json` (`count`, `note` = his wish for this batch, `week`, `date`), `P/project.json`,
    `P/brand/product.md`, `P/brand/voice-and-rules.md`, `P/brand/lessons.md` (every rule applies), `P/brand/visual.md`
    and `engine/promo/render.mjs`.
-2. If `P/promo/examples.md` exists it is BINDING and beats everything below that it contradicts (format, style,
-   what is forbidden): read it first, then read ONLY the approved examples it names (their `P/promo/<name>.html`).
-   Never take an idea, layout or style from a video it lists as rejected, even if its spec is still in
-   `P/content/imported/`. Then look at the rest: `P/promo/lib.js`, `base.css`, `sound.py`, `P/promo/media/`, and
-   the specs `P/content/imported/*upload*.json` (to avoid repeating a subject, question, verse or ending).
+2. Look at what exists: every `P/promo/*.html`, `P/promo/lib.js`, `base.css`, `sound.py`, `P/promo/media/`, and
+   the specs `P/content/imported/*upload*.json`. Do not make a subject, question, verse or ending that was
+   made before. The newest videos show the quality and style that is expected.
 3. Each video is one NEW file `P/promo/<name>.html` (lowercase, digits and hyphens) that sets `window.R(t)`,
-   `D`, `MUSIC` and `SFX` like the others, using the shared helpers. 9:16, about 12-16 seconds, a different idea and
-   a different ending per video. Format and look: `P/promo/examples.md` (a short story: recognisable situation,
-   the problem shown realistically, BijbelStudie as the turn, end card). Without that file: a short story, calm
-   solid or gradient background.
+   `D`, `MUSIC` and `SFX` like the others, using the shared helpers. 9:16, about 12-16 seconds, a calm solid or
+   gradient background, a different idea and a different ending per video. A short story or a quiz the viewer
+   joins in with; give enough time to read the question and every answer (at least 3 seconds to answer).
    End: logo, one benefit, button "Download gratis" (slightly rounded), the store badges the project's
    existing videos use, "Ook op <website>".
 4. Only this project's own colours, fonts, logo and media. Never copy another project's style. You cannot make
