@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-upload-quiz-eerst",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:20:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "quiz-eerst.mp4",
+  "coverAt": 6.8,
+  "caption": "Welke discipelen nam Jezus mee naar Gethsémané? Na elke les test je wat je hebt geleerd, in je eigen leerpad.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbelstudeer",
+    "#duolingo",
+    "#geloof",
+    "#leren"
+  ],
+  "basedOn": "Leerpad met quiz",
+  "subject": "quizvraag als hook",
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo met stem, door Alex gevraagd in de chat"
+  }
+}

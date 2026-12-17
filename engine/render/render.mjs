@@ -371,12 +371,15 @@ function slideshowVideo(spec, slides, dir, work) {
 
 // reel-upload: a ready-made video. With a source (promo/<name>.html for <name>.mp4) it is rendered from
 // that, so it can be changed later; else the file in content/uploads/ is copied. Then the cover frame.
-async function uploadedVideo(spec, dir, shared) {
+async function uploadedVideo(spec, dir, shared, say) {
   const media = join(dir, `${spec.id}.mp4`), cover = join(dir, `${spec.id}-cover.jpg`);
   const html = join(project().paths.content, '..', 'promo', spec.video.replace(/\.mp4$/, '.html'));
+  const notes = [];
   if (existsSync(html)) {
     const browser = shared || await launch();
-    try { await renderPromo(browser, html, media); } finally { if (!shared) await browser.close(); }
+    // window.VOICE of the source: lines at fixed seconds, one voice take (the same machinery as every reel)
+    const voice = (v, work) => voiceClips({ id: spec.id, kind: spec.kind, voice: v.voice || 'male', voiceStyle: v.style || 'rustig' }, v.lines.map(l => ({ text: l.text })), work, say || synthesize);
+    try { notes.push(...(await renderPromo(browser, html, media, { voice })).notes); } finally { if (!shared) await browser.close(); }
   } else {
     const src = join(project().paths.content, 'uploads', spec.video);
     if (!existsSync(src)) throw new Error(`"${spec.video}": no source in promo/ and no file in content/uploads/`);
@@ -384,13 +387,13 @@ async function uploadedVideo(spec, dir, shared) {
   }
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(spec.coverAt), '-i', media, '-frames:v', '1', '-q:v', '3', cover]);
   const duration = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', media]).toString().trim());
-  return { id: spec.id, kind: spec.kind, files: { media, cover }, duration, notes: [] };
+  return { id: spec.id, kind: spec.kind, files: { media, cover }, duration, notes };
 }
 
 export async function renderSpec(raw, { outDir = join(OUT, project().id), browser: shared, say } = {}) {   // say: a cached synthesize (render-pending)
   const spec = await prepare(raw);
   const dir = join(outDir, spec.id); mkdirSync(dir, { recursive: true });
-  if (spec.kind === 'reel-upload') return uploadedVideo(spec, dir, shared);
+  if (spec.kind === 'reel-upload') return uploadedVideo(spec, dir, shared, say);
   const work = mkdtempSync(join(process.env.TMPDIR || tmpdir(), `r-${spec.id}-`));
   const browser = shared || await launch();
   try {

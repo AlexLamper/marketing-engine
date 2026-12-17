@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-upload-vijf-stappen",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:25:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "vijf-stappen.mp4",
+  "coverAt": 15.4,
+  "caption": "De Bijbel leren in vijf stappen: context, lezen, uitleg, quiz en toepassing.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbelstudeer",
+    "#duolingo",
+    "#geloof",
+    "#leren"
+  ],
+  "basedOn": "Lesopbouw in vijf stappen",
+  "subject": "de vijf stappen van een les",
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo met stem, door Alex gevraagd in de chat"
+  }
+}

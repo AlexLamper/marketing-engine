@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script><script src="pad.js"></script>
+<script>
+build({music:'quiz-eerst',D:23,pa:.2,pb:16.8,ea:17.2,py:600,w:680,
+ voice:{voice:'male',style:'levendig',lines:[{t:.5,text:'Welke discipelen nam Jezus mee naar Gethsémané?'},{t:4.6,text:'Ja, dit is een quiz. En ja, het is een Bijbel-app.'},{t:9,text:'Duolingo, maar dan voor de Bijbel??? Ja, het bestaat echt.'},{t:14,text:'Na elke les test je wat je hebt geleerd.'},{t:17.8,text:'Download BijbelStudie gratis.'}]},
+ hooks:[],
+ calls:[{t:'Ken jij het *antwoord?*',y:200,s:92,a:.5,b:4.4},{t:'Een quiz, in een *Bijbel-app*',y:200,s:80,a:4.8,b:8.8},{t:'Duolingo, maar dan *voor de Bijbel*',y:200,s:80,a:9.2,b:13.6},{t:'Elke les eindigt met een *quiz*',y:200,s:76,a:14.2,b:16.6}],
+ screens:[{img:'quiz1',at:0},{img:'quiz2',at:6.6},{img:'pad',at:9.8},{img:'quiz3',at:14.2}],
+ taps:[{t:6.0,fx:.5,fy:.41,sfx:'tap'}],sfx:[[6.6,'correct',1]],endLine:'Duolingo, maar dan voor de Bijbel.'});
+</script>

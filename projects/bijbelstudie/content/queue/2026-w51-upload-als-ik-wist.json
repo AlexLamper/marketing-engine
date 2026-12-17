@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-upload-als-ik-wist",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:15:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "als-ik-wist.mp4",
+  "coverAt": 17.0,
+  "caption": "Als ik wist dat deze app bestond, had ik de Bijbel zoveel makkelijker begrepen. Context, lezen, uitleg en een quiz, stap voor stap.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbelstudeer",
+    "#duolingo",
+    "#geloof",
+    "#leren"
+  ],
+  "basedOn": "Leerpad in BijbelStudie",
+  "subject": "als ik dit eerder had geweten",
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo met stem, door Alex gevraagd in de chat"
+  }
+}

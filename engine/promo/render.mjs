@@ -22,7 +22,7 @@ async function open(browser, html) {
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await page.goto(pathToFileURL(html).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
-  const info = await page.evaluate(() => ({ seconds: window.D, music: window.MUSIC, sfx: window.SFX }));
+  const info = await page.evaluate(() => ({ seconds: window.D, music: window.MUSIC, sfx: window.SFX, voice: window.VOICE || null }));
   if (errs.length || !(info.seconds > 0)) throw new Error(`promo ${html.split('/').pop()}: ${errs.join(' | ') || 'window.D is not set'}`);
   return { page, info, errs };
 }
@@ -30,18 +30,46 @@ async function open(browser, html) {
 function soundtrack(html, info, work) {
   python();
   const spec = join(work, 'sound.json'), wav = join(work, 'sound.wav');
-  writeFileSync(spec, JSON.stringify(info));
+  writeFileSync(spec, JSON.stringify({ music: info.music, sfx: info.sfx, seconds: info.seconds }));
   execFileSync('python3', ['-B', join(dirname(html), 'sound.py'), spec, wav], { env: CLEAN(), stdio: 'inherit', timeout: 300e3 });
   return wav;
 }
 
-export async function renderPromo(browser, html, out) {
+/** Voice-over (window.VOICE = { voice, style, lines: [{ t, text }] }): the lines are voiced as ONE take by `voice`
+ *  (render.mjs voiceClips: ElevenLabs, kept take, checks), each placed at its second t. A line that would run into
+ *  the next one is sped up a little (at most 1.2x). The music + effects bed ducks under the voice. Returns the mixed
+ *  audio and a note, or null without a voice (no key: the video stays silent and says so). */
+async function voiceover(info, wav, work, voice) {
+  const v = info.voice;
+  if (!v?.lines?.length || !voice) return null;
+  const got = await voice(v, work);
+  if (!got?.clips?.length) return { file: null, note: got?.note || 'Geen stem gemaakt' };
+  const starts = v.lines.map(l => l.t), args = ['-v', 'error', '-y', '-i', wav], f = [];
+  got.clips.forEach((c, i) => {
+    args.push('-i', c.f);
+    const room = (i < starts.length - 1 ? starts[i + 1] - 0.15 : info.seconds - 0.4) - starts[i];
+    const tempo = Math.min(1.2, Math.max(1, c.dur / room)), d = Math.round(starts[i] * 1000);
+    f.push(`[${i + 1}:a]aresample=44100,${tempo > 1.01 ? `atempo=${tempo.toFixed(3)},` : ''}adelay=${d}|${d}[v${i}]`);
+  });
+  const n = got.clips.length, D = info.seconds.toFixed(2), ST = 'aformat=channel_layouts=stereo';
+  f.push(`${got.clips.map((_, i) => `[v${i}]`).join('')}amix=inputs=${n}:normalize=0:duration=longest,apad=whole_dur=${D},loudnorm=I=-16:TP=-2:LRA=7,aresample=44100,${ST},asplit=2[v1][v2]`,
+    `[0:a]aresample=44100,${ST},loudnorm=I=-28:TP=-6:LRA=7[bed]`,
+    '[bed][v2]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=500[duck]',
+    `[v1][duck]amix=inputs=2:normalize=0:duration=longest,${ST},loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
+  const file = join(work, 'mixed.m4a');
+  execFileSync('ffmpeg', [...args, '-filter_complex', f.join(';'), '-map', '[out]', '-t', D, '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', file]);
+  return { file, note: null };
+}
+
+export async function renderPromo(browser, html, out, { voice } = {}) {
   const work = mkdtempSync(join(tmpdir(), 'promo-'));
-  const { page, info, errs } = await open(browser, html);
+  const { page, info, errs } = await open(browser, html), notes = [];
   try {
     const wav = soundtrack(html, info, work);
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', wav,
-      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-23:TP=-2', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k',
+    const vo = await voiceover(info, wav, work, voice);
+    notes.push(...(vo?.note ? [vo.note] : []));
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', vo?.file || wav,
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', ...(vo?.file ? [] : ['-af', 'loudnorm=I=-23:TP=-2']), '-ar', '44100', '-c:a', 'aac', '-b:a', '192k',
       '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = 0; i < Math.floor(info.seconds * FPS); i++) {
       await page.evaluate(t => { R(t); }, i / FPS);
@@ -52,6 +80,7 @@ export async function renderPromo(browser, html, out) {
     if (code) throw new Error(`ffmpeg stopped with ${code}`);
     if (errs.length) throw new Error(errs.join(' | '));
   } finally { await page.close(); }
+  return { notes };
 }
 
 /** One picture with 8 moments side by side, to check a change; also runs sound.py so a broken one shows. */

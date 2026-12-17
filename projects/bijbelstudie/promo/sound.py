@@ -64,6 +64,7 @@ def guitar(m,d=1.4):
 def kick(): t=T(.25); return sweep(110,45,.25,.4)*np.exp(-t*18)
 def hat(): t=T(.06); return hp(nz(.06),7000)*np.exp(-t*90)
 def clap(): t=T(.12); return bp(nz(.12),900,3500)*np.exp(-t*35)
+ALIAS={'duolingo-bijbel':'bright','als-ik-wist':'morning','quiz-eerst':'quiz','vijf-stappen':'marimba','saai-tot':'pulse'}
 STY={ # bpm, chords (midi), layers
  'pulse':(100,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]),
  'deep':(86,[[50,53,57],[46,50,53],[53,57,60],[48,52,55]]),
@@ -80,60 +81,65 @@ STY={ # bpm, chords (midi), layers
  'boom-groeit':(72,[[57,61,64],[62,66,69],[59,62,66],[64,68,71]]),
  'david-quiz':(98,[[52,55,59],[48,52,55],[45,48,52],[47,51,54]]),
  'hoeveel-boeken':(78,[[60,64,67],[65,69,72],[62,65,69],[67,71,74]]),
+ 'duolingo-bijbel':(112,[[60,64,67],[65,69,72],[57,60,64],[67,71,74]]),
+ 'als-ik-wist':(72,[[57,60,64,67],[53,57,60,64],[60,64,67],[55,59,62,67]]),
+ 'quiz-eerst':(110,[[53,57,60],[58,62,65],[55,58,62],[60,64,67]]),
+ 'vijf-stappen':(104,[[60,64,67],[57,60,64],[62,65,69],[55,59,62]]),
+ 'saai-tot':(98,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]),
  'vers-bewaren':(64,[[53,57,60,64],[55,58,62],[52,55,59,62],[57,60,64]])}
 def music(name,D):
-    bpm,ch=STY[name]; b=60/bpm; x=np.zeros(int(D*SR)+SR*2); bar=4*b
+    base=ALIAS.get(name,name); bpm,ch=STY[name]; b=60/bpm; x=np.zeros(int(D*SR)+SR*2); bar=4*b
     for n in range(int(D/bar)+1):
         c=ch[n%4]; t0=n*bar
-        mixat(x,pad(c,bar+.5),t0,{'night':.34,'morning':.26,'deep':.24}.get(name,.14))
-        if name=='pulse':
+        mixat(x,pad(c,bar+.5),t0,{'night':.34,'morning':.26,'deep':.24}.get(base,.14))
+        if base=='pulse':
             for i in range(8):
                 mixat(x,pluck(c[i%3]+12,.4,10),t0+i*b/2,.11)
                 if i%2==0: mixat(x,kick(),t0+i*b/2,.3); mixat(x,pluck(c[0]-12,.5,6,.2),t0+i*b/2,.2)
                 else: mixat(x,hat(),t0+i*b/2,.09)
-        if name=='deep':
+        if base=='deep':
             for i in range(4):
                 mixat(x,pluck(c[0]-12,.8,4,.15),t0+i*b,.3); mixat(x,kick(),t0+i*b,.22 if i%2==0 else 0)
                 mixat(x,pluck(c[(i*2)%3]+12,.9,5,.2),t0+i*b+b*.75,.09)
-        if name=='bright':
+        if base=='bright':
             for i,k in enumerate([0,2,1,2,0,2,1,2]): mixat(x,marimba(c[k]+12),t0+i*b/2,.13)
             for i in range(4): mixat(x,pluck(c[0]-12,.4,8,.2),t0+i*b,.2); mixat(x,clap(),t0+i*b,.09 if i%2 else 0)
-        if name=='morning':
+        if base=='morning':
             for i,k in enumerate([0,2,3,1,2,0]): mixat(x,pluck(c[k%len(c)]+12,1.2,3.2,.15),t0+i*b*.66,.12)
-        if name=='night':
+        if base=='night':
             for i,k in enumerate([2,0,1]): mixat(x,bell(hz(c[k]+12),2.2,1.8,((1,1),(2,.15))),t0+i*b*1.33,.07)
-        if name=='homey':
+        if base=='homey':
             for i,k in enumerate([0,1,2,1,0,2,1,2]): mixat(x,guitar(c[k]+(0 if i else -12)),t0+i*b/2,.16)
-        if name=='shelf':
+        if base=='shelf':
             for i in range(4):
                 mixat(x,guitar(c[[0,2,0,1][i]]-12,.5),t0+i*b,.3); mixat(x,marimba(c[(i+1)%3]+12),t0+i*b+b/2,.12); mixat(x,hat(),t0+i*b+b/2,.05)
-        if name=='marimba':
+        if base=='marimba':
             for i,k in enumerate([0,1,2,1,2,0,1,2]): mixat(x,marimba(c[k]+(24 if i in (4,7) else 12)),t0+i*b/2,.14)
             for i in range(4): mixat(x,pluck(c[0]-12,.35,9,.2),t0+i*b,.22); mixat(x,hat(),t0+i*b+b/2,.07)
-        if name=='dawn':
+        if base=='dawn':
             mixat(x,pad(c[:3],bar+.8),t0,.2)
             mixat(x,bell(hz(c[0]-12),3.0,.9,((1,1),(2,.3))),t0,.09)
             for i,k in enumerate([0,1,2,3,2,1,3,2]): mixat(x,bell(hz(c[k]+12),1.8,2.2,((1,1),(2,.22),(3,.06))),t0+i*b/2,.075 if i else .1)
-        if name=='quiz':
+        if base=='quiz':
             for i in range(8):
                 mixat(x,pluck(c[0]-12 if i%2==0 else c[1+i%2],.25,14,.3),t0+i*b/2,.2)
             mixat(x,marimba(c[2]+12),t0+b*1.5,.1); mixat(x,marimba(c[1]+12),t0+b*3.5,.1)
-        if name=='noach-quiz':
+        if base=='noach-quiz':
             for i,k in enumerate([0,1,2,1,2,1,0,2]): mixat(x,marimba(c[k]+12),t0+i*b/2,.12)
             for i in range(2): mixat(x,pluck(c[0]-12,.6,6,.2),t0+i*2*b,.22)
-        if name=='vraag-bij-vers':
+        if base=='vraag-bij-vers':
             for i,k in enumerate([0,2,1,3,2,1]): mixat(x,pluck(c[k]+12,1.4,3,.1),t0+i*b*.66,.1)
             mixat(x,bell(hz(c[0]-12),3.2,.9,((1,1),(2,.25))),t0,.08)
-        if name=='boom-groeit':
+        if base=='boom-groeit':
             for i,k in enumerate([0,1,2,1,2,0,2,1]): mixat(x,guitar(c[k]+(0 if i else -12),1.1),t0+i*b/2,.15)
             mixat(x,bell(hz(c[2]+24),1.6,2.5,((1,1),(2,.2))),t0+b*3,.05)
-        if name=='david-quiz':
+        if base=='david-quiz':
             for i,k in enumerate([0,1,2,1,0,2,1,2]): mixat(x,pluck(c[k]+12,.5,9,.3),t0+i*b/2,.13)
             for i in range(2): mixat(x,pluck(c[0]-12,.8,5,.2),t0+i*2*b,.26); mixat(x,hat(),t0+i*2*b+b,.05)
-        if name=='hoeveel-boeken':
+        if base=='hoeveel-boeken':
             for i,k in enumerate([0,1,2,1,2,0,1,2]): mixat(x,marimba(c[k]+12+(12 if i==7 else 0)),t0+i*b/2,.11)
             mixat(x,bell(hz(c[0]-12),2.4,1.6,((1,1),(2,.2))),t0,.1)
-        if name=='vers-bewaren':
+        if base=='vers-bewaren':
             for i,k in enumerate([0,2,1,2,1,2]): mixat(x,guitar(c[k%len(c)]+(-12 if i==0 else 0),1.6),t0+i*b*.66,.15)
             mixat(x,bell(hz(c[1]+24),2.0,2.0,((1,1),(2,.15))),t0+b*2.6,.05)
     x=x[:int(D*SR)]; t=T(D)[:len(x)]; x*=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.2); return lp(x,9000)

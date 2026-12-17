@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script><script src="pad.js"></script>
+<script>
+build({music:'als-ik-wist',D:24,pa:7.2,pb:19.6,ea:20,py:560,
+ voice:{voice:'male',style:'rustig',lines:[{t:.4,text:'Als ik wist dat deze app bestond, had ik de Bijbel zoveel makkelijker begrepen.'},{t:7.4,text:'Elke les neemt je stap voor stap mee.'},{t:10.6,text:'Eerst de context, dan lezen, dan de uitleg.'},{t:14.4,text:'En daarna test je jezelf met een quiz.'},{t:18.2,text:'BijbelStudie. Gratis te downloaden.'}]},
+ hooks:[{t:'Als ik wist dat',y:470,s:104,a:.4,b:6.8,gap:.2},{t:'deze *app* bestond...',y:640,s:104,a:1.8,b:6.8,gap:.2},{t:'had ik de Bijbel zoveel *makkelijker* begrepen',y:880,s:70,col:'#DCEEE5',a:3.6,b:6.8,gap:.2}],
+ calls:[{t:'Stap voor stap *mee*',y:190,s:84,a:7.6,b:10.4},{t:'Context. Lezen. *Uitleg.*',y:190,s:84,a:10.8,b:14.2},{t:'En dan de *quiz*',y:190,s:84,a:14.6,b:19.4}],
+ screens:[{img:'pad',at:0},{img:'ctx',at:10.7},{img:'lezen',at:12.0},{img:'verdieping',at:13.2},{img:'quiz1',at:14.6},{img:'quiz2',at:17.0}],
+ taps:[{t:16.4,fx:.5,fy:.41,sfx:'tap'}],sfx:[[17,'correct',1]],endLine:'Begrijp de Bijbel, stap voor stap.'});
+</script>

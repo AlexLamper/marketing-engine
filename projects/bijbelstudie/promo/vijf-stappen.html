@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script><script src="pad.js"></script>
+<script>
+build({music:'vijf-stappen',D:24,pa:3.6,pb:19.4,ea:19.8,py:600,w:660,
+ voice:{voice:'male',style:'rustig',lines:[{t:.4,text:'Zo leer je de Bijbel, in vijf stappen.'},{t:4.0,text:'Een: de Bijbelse context, met foto\'s van de plekken.'},{t:8.4,text:'Twee: de tekst lezen.'},{t:10.8,text:'Drie: uitleg bij elk vers.'},{t:13.4,text:'Vier: een quiz. Vijf: toepassen.'},{t:16.6,text:'Duolingo, maar dan voor de Bijbel. Gratis in BijbelStudie.'}]},
+ hooks:[{t:'De Bijbel leren in',y:620,s:100,a:.4,b:3.3},{t:'*vijf stappen*',y:800,s:130,a:1.4,b:3.3}],
+ calls:[{t:'*Context* met foto\'s',y:170,s:76,a:4.2,b:8.2},{t:'Eerst *lezen*',y:170,s:76,a:8.6,b:10.6},{t:'Dan de *uitleg*',y:170,s:76,a:11,b:13.2},{t:'Test jezelf met een *quiz*',y:170,s:72,a:13.6,b:15.3},{t:'Pas het *toe*',y:170,s:76,a:15.5,b:19.2}],
+ chips:{y:350,a:3.8,names:['Context','Lezen','Verdieping','Quiz','Toepassing'],times:[4.0,8.4,10.8,13.4,15.4]},
+ screens:[{img:'ctx',at:0},{img:'lezen',at:8.5},{img:'verdieping',at:10.9},{img:'quiz1',at:13.5},{img:'quiz2',at:15.2},{img:'pad',at:16.6}],
+ taps:[{t:14.6,fx:.5,fy:.41,sfx:'tap'}],sfx:[[15.2,'correct',1]],endLine:'Duolingo, maar dan voor de Bijbel.'});
+</script>
