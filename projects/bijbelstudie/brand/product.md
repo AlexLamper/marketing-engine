@@ -27,7 +27,7 @@ BijbelStudie zet uitleg, context en de grondtekst direct naast elk bijbelhoofdst
 - Kies een hoofdstuk: bestudeer een los hoofdstuk zonder een hele studie te starten
 - Jaarplan
 - Tekst van de dag met herinnering, leesreeks (streak), beloningen/badges
-- Voortgang / je boom: groeit met elk bestudeerd hoofdstuk (XP), niveaus ("Jonge boom"), boomsoorten, seizoenen; "Je boom groeide" na een hoofdstuk
+- Voortgang: leesstreak en voltooide hoofdstukken. De boom (XP, niveaus, boomsoorten) is geen hoofdfeature meer en wordt niet gebruikt in marketing.
 - Je Bijbel: percentage en aantal bijbelboeken gelezen
 - Notities, markeringen in kleuren, bladwijzers (gesynchroniseerd tussen web en app)
 - Groepen en vriendenkring
@@ -39,7 +39,7 @@ BijbelStudie zet uitleg, context en de grondtekst direct naast elk bijbelhoofdst
 
 ## Prijzen
 
-- Gratis, zonder einddatum: lezen, alle studies, KingComments, 10 notities, 3 vragen per dag, voortgang en Levensboom.
+- Gratis, zonder einddatum: lezen, alle studies, KingComments, 10 notities, 3 vragen per dag, voortgang.
 - Pro via de website: 9,99 euro per maand of 89,99 euro per jaar. 7 dagen gratis proberen, een keer per account.
 - Pro in de App Store: 10,99 euro per maand of 99,99 euro per jaar (paywall: "Bespaar 24%"). Bevestigd door Alex op 21 okt 2026. Opzeggen via je Apple ID; de gratis versie blijft beschikbaar.
 - Noem in een advertentie alleen de prijs van het platform waar de advertentie naartoe linkt.

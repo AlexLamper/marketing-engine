@@ -10,6 +10,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 ## Wat we maken
 
+- De boom ("je boom groeit", Levensboom, boomsoorten) is geen hoofdfeature meer van BijbelStudie: noem hem niet in video's, teksten of captions. Voortgang gaat over lezen: leesstreak en voltooide hoofdstukken. (Alex, dec 2026: boom uit onboarding en landing gehaald; nov 2026: geen "je boom" in mails, pushmeldingen of het Start-scherm; video `boom-groeit` van 17 dec brak dit)
 - Vanaf 14 december 2026 wordt er geen dagelijkse carrousel meer gepland: vanzelf komt alleen de dagtekst. De carrousel-regels hieronder gelden als er weer een gemaakt wordt. (Alex, 14 dec: "Die hoeft niet namelijk")
 - Elke dag de dagtekst, precies zoals de website en de app hem tonen, als simpele afbeelding in de stijl van de eerdere vers-van-de-dag posts, automatisch op Instagram en Facebook zonder dat Alex iets doet (`engine/cli/dagtekst.mjs`; geen model schrijft er iets van). (Alex, 12 dec: "elke dag 1 dagtekst posten ... automatisch, zonder dat ik iets hoef te doen")
 - Vanaf 11 december 2026: geen reels meer, maar elke dag één carrousel/slideshow (hook, 5 inhoudsslides, een slide die de lezer iets vraagt, eindkaart) plus het vers van de dag. Alex keurt alles zelf goed. De regels over reels hieronder gelden weer als reels terugkomen. (Alex, 11 dec: koos "Slideshows / carrousels" en "Vers van de dag", "1 per dag overal", "Alles zelf keuren")
