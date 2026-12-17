@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-upload-foto-tarwe",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:45:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "foto-tarwe.mp4",
+  "coverAt": 3.2,
+  "caption": "Je leert een taal met een app. Waarom de Bijbel dan niet? Duolingo, maar dan voor de Bijbel, stap voor stap.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbelstudeer",
+    "#duolingo",
+    "#geloof",
+    "#leren"
+  ],
+  "basedOn": "Leerpad in BijbelStudie",
+  "subject": "een taal leren met een app, waarom de Bijbel niet",
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo naar Imprint-voorbeeld, door Alex gevraagd in de chat"
+  }
+}

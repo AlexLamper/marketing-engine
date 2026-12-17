@@ -1,0 +1,29 @@
+{
+  "id": "2026-w51-upload-foto-zee",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:50:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "foto-zee.mp4",
+  "coverAt": 1.5,
+  "caption": "Eerlijk? Ik begreep de Bijbel nooit. Tot ik een app vond: Duolingo, maar dan voor de Bijbel.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbelstudeer",
+    "#duolingo",
+    "#geloof",
+    "#leren"
+  ],
+  "basedOn": "Leerpad in BijbelStudie",
+  "subject": "ik begreep de Bijbel nooit",
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo naar Imprint-voorbeeld, door Alex gevraagd in de chat"
+  }
+}

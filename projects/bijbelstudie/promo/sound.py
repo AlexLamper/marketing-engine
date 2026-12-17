@@ -64,7 +64,7 @@ def guitar(m,d=1.4):
 def kick(): t=T(.25); return sweep(110,45,.25,.4)*np.exp(-t*18)
 def hat(): t=T(.06); return hp(nz(.06),7000)*np.exp(-t*90)
 def clap(): t=T(.12); return bp(nz(.12),900,3500)*np.exp(-t*35)
-ALIAS={'duolingo-bijbel':'bright','als-ik-wist':'morning','quiz-eerst':'quiz','vijf-stappen':'marimba','saai-tot':'pulse','duolingo-foto':'morning'}
+ALIAS={'duolingo-bijbel':'bright','als-ik-wist':'morning','quiz-eerst':'quiz','vijf-stappen':'marimba','saai-tot':'pulse','duolingo-foto':'morning','foto-tarwe':'morning','foto-zee':'dawn','foto-zon':'bright'}
 STY={ # bpm, chords (midi), layers
  'pulse':(100,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]),
  'deep':(86,[[50,53,57],[46,50,53],[53,57,60],[48,52,55]]),
@@ -87,6 +87,9 @@ STY={ # bpm, chords (midi), layers
  'vijf-stappen':(104,[[60,64,67],[57,60,64],[62,65,69],[55,59,62]]),
  'saai-tot':(98,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]),
  'duolingo-foto':(68,[[57,60,64,67],[53,57,60,64],[60,64,67],[55,59,62,67]]),
+ 'foto-tarwe':(70,[[57,60,64,67],[55,59,62,67],[53,57,60,64],[60,64,67]]),
+ 'foto-zee':(64,[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,61]]),
+ 'foto-zon':(106,[[60,64,67],[65,69,72],[57,60,64],[67,71,74]]),
  'vers-bewaren':(64,[[53,57,60,64],[55,58,62],[52,55,59,62],[57,60,64]])}
 def music(name,D):
     base=ALIAS.get(name,name); bpm,ch=STY[name]; b=60/bpm; x=np.zeros(int(D*SR)+SR*2); bar=4*b

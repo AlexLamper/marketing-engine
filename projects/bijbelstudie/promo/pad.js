@@ -1,7 +1,7 @@
 // "Mijn pad" promos: one engine, one config per video (hook words, phone with the real screens, callouts, taps, voice).
 const AC='#2DBE98';
 function kin(o){ // words pop in one by one at o.a, leave at o.b; "*word*" is the accent colour
- const ws=o.t.split(' '),e=txt({t:ws.map(w=>`<span style="display:inline-block;opacity:0;${/^\*/.test(w)?`color:${AC}`:''}">${w.replace(/\*/g,'')}</span>`).join(' '),y:o.y,s:o.s||92,col:o.col||'#fff',cls:o.cls,x:'padding:0 50px;line-height:1.12;'+(o.x||'')});
+ let ac=false;const ws=o.t.split(' '),e=txt({t:ws.map(w=>{if(/^\*/.test(w))ac=true;const c=ac;if(/\*$/.test(w))ac=false;return `<span style="display:inline-block;opacity:0;${c?`color:${AC}`:''}">${w.replace(/\*/g,'')}</span>`}).join(' '),y:o.y,s:o.s||92,col:o.col||'#fff',cls:o.cls,x:'padding:0 50px;line-height:1.12;'+(o.x||'')});
  e.style.zIndex=2;const sp=[...e.querySelectorAll('span')],g=o.gap||.15;
  e.upd=t=>{const x=o.b?p(t,o.b,.35):0;e.style.opacity=1;e.style.transform=`translateY(${-x*50}px)`;
   sp.forEach((s,i)=>{const k=cl((t-o.a-i*g)/.4),b=t<o.a+i*g?0:back(t,o.a+i*g,.45);s.style.opacity=cl(k*5)*(1-x);s.style.transform=`translateY(${(1-ez(k))*45}px) scale(${.6+.4*b})`})};
@@ -11,7 +11,7 @@ function build(c){
  const g=layer('linear-gradient(180deg,#0C1512,#14221E 55%,#0E3328)'),
   glow=box(-300,200,1100,1100,'border-radius:50%;background:radial-gradient(circle,rgba(31,158,128,.5),rgba(31,158,128,0) 65%)'),
   glow2=box(300,1100,1000,1000,'border-radius:50%;background:radial-gradient(circle,rgba(13,122,102,.45),rgba(13,122,102,0) 65%)');
- const PH=c.photo&&box(-60,-60,1200,2040,'background:linear-gradient(rgba(5,12,10,.35),rgba(5,12,10,.62)),url(media/photo.jpg) center/cover;z-index:1');
+ const PH=c.photo&&box(-60,-60,1200,2040,'background:linear-gradient(rgba(5,12,10,.35),rgba(5,12,10,.62)),url(media/'+(c.photo.img||'photo.jpg')+') center/cover;z-index:1');
  const W=c.w||700,py=c.py||520,ks=(c.hooks||[]).concat(c.calls||[]).map(o=>kin(o)),phs=c.screens.map(s=>phone(W,s.img)),
   chips=c.chips&&box(30,c.chips.y,1020,70,'display:flex;gap:10px;justify-content:center',c.chips.names.map(n=>`<div style="padding:0 22px;height:64px;line-height:64px;border-radius:99px;font:700 31px Inter;white-space:nowrap"></div>`).join('')),
   rings=(c.taps||[]).map(()=>box(0,0,150,150,'border-radius:50%;border:8px solid #fff;opacity:0')),dots=(c.taps||[]).map(()=>box(0,0,90,90,'border-radius:50%;background:rgba(255,255,255,.55);opacity:0')),
