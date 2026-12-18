@@ -1,0 +1,26 @@
+{
+  "id": "2026-w51-upload-johannes-doper",
+  "week": "2026-W51",
+  "slot": "2026-12-18T09:00:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "johannes-doper.mp4",
+  "coverAt": 3.0,
+  "caption": "Wat at Johannes de Doper? Je hebt 6 seconden. Wat denk jij?\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelquiz",
+    "#johannesdedoper",
+    "#quiz"
+  ],
+  "basedOn": "Speel bijbelquizzen, alleen of samen",
+  "subject": "wat at Johannes de Doper: sprinkhanen en wilde honing",
+  "experiment": {
+    "topic": "persoon",
+    "note": "gegenereerd vanuit de studio"
+  }
+}

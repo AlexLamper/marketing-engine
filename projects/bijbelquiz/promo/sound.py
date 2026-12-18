@@ -51,6 +51,9 @@ STY = {
  'hoeveel-dagen': (88,  57, [(0,MIN),(7,MIN),(3,MAJ),(10,MAJ)], 'glass',   [0,None,1,2,None,1,3,None], True, None),
  'staat-het-erin': (102, 59, [(0,MAJ),(5,MAJ),(7,MAJ),(9,MIN)],  'marimba', [0,1,2,1,3,2,1,None], True, None),
  'wie-ben-ik': (90,  54, [(0,MIN),(8,MAJ),(10,MAJ),(7,MAJ)],  'piano',   [0,2,1,2,3,1,2,None], True, 'shaker'),
+ 'johannes-doper': (94,  56, [(0,MAJ),(7,MAJ),(9,MIN),(5,MAJ)],  'flute',   [0,None,1,2,None,3,2,None], True, 'shaker'),
+ 'zacheus-boom': (98,  53, [(0,MAJ),(5,MAJ),(0,MAJ),(7,MAJ)],  'pluck',   [0,1,2,1,3,None,2,1], True, None),
+ 'wie-ben-ik-petrus': (86,  50, [(0,MIN),(5,MIN),(8,MAJ),(10,MAJ)], 'glass',  [0,2,1,3,2,1,None,2], True, 'shaker'),
 }
 
 def music(key, dur):

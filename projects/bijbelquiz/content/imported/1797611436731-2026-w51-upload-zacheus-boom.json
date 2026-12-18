@@ -1,0 +1,27 @@
+{
+  "id": "2026-w51-upload-zacheus-boom",
+  "week": "2026-W51",
+  "slot": "2026-12-18T09:01:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "zacheus-boom.mp4",
+  "coverAt": 3.0,
+  "caption": "Waar of niet waar? Twee stellingen over Zacheüs, 3 seconden per stelling. Hoeveel had jij goed?\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelquiz",
+    "#zacheus",
+    "#jezus",
+    "#quiz"
+  ],
+  "basedOn": "Test je bijbelkennis en bouw je reeks op",
+  "subject": "waar of niet waar: Zacheüs in de wilde vijgeboom",
+  "experiment": {
+    "topic": "persoon",
+    "note": "gegenereerd vanuit de studio"
+  }
+}

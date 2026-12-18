@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 16 - Wie ben ik? (Petrus) */
+VIDEOS['wie-ben-ik-petrus'] = { bg: 'lapis', dur: 17.2, build() {
+  const stage = document.getElementById('stage');
+  // slow water lines across the lower half
+  const waves = [...Array(7)].map((_, i) => el('', `<svg viewBox="0 0 1400 60" width="1400" height="60"><path d="M0 30 Q87.500 0 175 30 T350 30 T525 30 T700 30 T875 30 T1050 30 T1225 30 T1400 30" fill="none" stroke="#C9D4EC" stroke-width="4" stroke-linecap="round"/></svg>`, stage, `position:absolute;top:${1180 + i * 120}px;opacity:${.1 + i * .02}`));
+  const b = brand(true);
+  const h = head(290, 'Wie ben ik?', true);
+  const clues = ['Ik was visser.', 'Ik liep op het water.', 'Ik zei drie keer dat ik Jezus niet kende.'];
+  const tc = [.8, 1.9, 3.0];
+  const card = el('card', '', undefined, at(450, 'padding:34px 44px;text-align:left'));
+  const lines = clues.map((c, i) => el('', `<i style="flex:none;width:64px;height:64px;border-radius:18px;background:#EAEEF7;color:#35548C;font:600 36px/64px Fredoka;font-style:normal;text-align:center">${i + 1}</i><span>${c}</span>`, card, `display:flex;align-items:center;gap:26px;font:600 46px/1.22 Fredoka;${i < 2 ? 'margin-bottom:26px' : ''}`));
+  const names = ['Petrus', 'Andreas', 'Paulus', 'Thomas'], ok = 0;
+  const grid = el('', '', undefined, at(1000, 'display:grid;grid-template-columns:1fr 1fr;gap:24px'));
+  const as = names.map(n => { const a = answer(grid, n); a.style.margin = '0'; a.style.padding = '22px 20px'; return a; });
+  const tA = 3.8, tq = 4.2, tR = tq + 6;
+  const r = ring(stage, 170, true, 'left:455px;top:1330px');
+  const why = el('', `<div class="sub on-dark" style="font-size:42px">"Eer de haan gekraaid zal hebben, zult gij Mij driemaal verloochenen."</div><div style="text-align:center;margin-top:20px"><span class="chip y">Mattheüs 26:75</span></div>`, undefined, at(1330));
+  lines.forEach((_, i) => sfx(tc[i], 'pop', .7)); as.forEach((_, i) => sfx(tA + i * .12, 'tap', .6)); ticks(tq, 6); sfx(tR, 'correct');
+  const tI = tR + 3.4;
+  // end: the lapis ground stays, a deeper curtain lowers from the top with the end card
+  const curtain = el('', '', stage, 'position:absolute;inset:0;background:linear-gradient(180deg,#22365A 0%,#192942 60%,#152238 100%)');
+  const e = endCard('Speel samen met<br>familie en vrienden.', true, 520);
+  sfx(tI, 'slide'); sfx(tI + .9, 'bell', .8);
+  return t => {
+    waves.forEach((w, i) => { w.style.left = -((t * (18 + i * 6) + i * 90) % 175) - 0 + 'px'; });
+    show(b, t, .1, tI - .1); show(h, t, .1, tI - .1);
+    show(card, t, .5, tI - .1, { dur: .3 });
+    lines.forEach((l, i) => show(l, t, tc[i], 1e9, { dy: 16, dur: .35 }));
+    show(grid, t, tA, tI - .1, { dur: .3 });
+    as.forEach((a, i) => a.state(t >= tR ? (i === ok ? 'ok' : 'dim') : ''));
+    r(t, tq, 6);
+    show(why, t, tR + .2, tI - .1, { dy: 20, dur: .3 });
+    const p = P(t, tI, .9, io);
+    curtain.style.visibility = t >= tI ? 'visible' : 'hidden';
+    curtain.style.clipPath = `inset(0 0 ${100 * (1 - p)}% 0)`;
+    cascade(e, t, tI + .8, [], .14);
+  };
+}};
+play('wie-ben-ik-petrus');
+</script>

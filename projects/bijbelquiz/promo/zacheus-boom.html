@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 15 - Zacheus in de boom: waar of niet waar (Lukas 19:3-4) */
+VIDEOS['zacheus-boom'] = { bg: 'sage', dur: 17.2, build() {
+  const stage = document.getElementById('stage');
+  // a quiet tree behind everything; the small man climbs it while the video plays
+  const tree = el('', `<svg viewBox="0 0 1080 1920" width="1080" height="1920"><rect x="800" y="1180" width="60" height="740" rx="24" fill="#CFE0D2"/><path d="M830 1330 L930 1220 M830 1450 L740 1350" stroke="#CFE0D2" stroke-width="26" stroke-linecap="round"/><circle cx="830" cy="1080" r="190" fill="#D9E7DC"/><circle cx="700" cy="1200" r="130" fill="#D9E7DC"/><circle cx="950" cy="1210" r="120" fill="#D9E7DC"/></svg>`, stage, 'position:absolute;left:0;top:0');
+  const man = el('', `<svg viewBox="0 0 40 70" width="64" height="112"><circle cx="20" cy="12" r="9" fill="#B9CFBE"/><path d="M12 24 Q20 20 28 24 L30 52 L24 52 L20 40 L16 52 L10 52 Z" fill="#B9CFBE"/></svg>`, stage, 'position:absolute;left:812px;top:1700px');
+  const b = brand(false);
+  const h = head(300, 'Waar of<br>niet waar?', false);
+  const s = sub(545, 'Zacheüs in Jericho.', false);
+  const R = [
+    { q: 'Zacheüs was klein van persoon.', ok: 0, say: '"Hij was klein van persoon."', ref: 'Lukas 19:3' },
+    { q: 'Hij klom in een palmboom.', ok: 1, say: '"Klom hij op een wilden vijgeboom."', ref: 'Lukas 19:4' },
+  ];
+  const start = .9, len = 6.3;
+  const blocks = R.map((q, i) => {
+    const t0 = start + i * len, wrap = box(690);
+    el('card', `<span class="chip g">Stelling ${i + 1}</span><div class="q" style="font-size:62px;min-height:190px">${q.q}</div>`, wrap, 'margin-bottom:36px');
+    const row = el('', '', wrap, 'display:flex;gap:24px');
+    const as = ['Waar', 'Niet waar'].map(x => { const a = answer(row, x); a.style.flex = 1; a.style.padding = '22px 10px'; return a; });
+    const why = el('', `<div class="sub" style="font-size:42px;color:#3E3C37">${q.say}</div><div style="text-align:center;margin-top:20px"><span class="chip y">${q.ref}</span></div>`, wrap, 'margin-top:34px');
+    const r = ring(stage, 150, false, 'left:465px;top:1640px');
+    sfx(t0, 'pop'); ticks(t0 + .4, 3); sfx(t0 + 3.4, 'correct');
+    return { wrap, as, why, r, t0, q };
+  });
+  const tEnd = start + 2 * len;
+  // end: a light card wipes in from the left (the others end dark)
+  const sheet = el('', '', stage, 'position:absolute;inset:0;background:linear-gradient(180deg,#F1F5F1 0%,#ECEAE4 100%)');
+  const e = endCard('Test je bijbelkennis<br>en bouw je reeks op.', false, 500);
+  sfx(tEnd, 'soft'); sfx(tEnd + .8, 'bell');
+  return t => {
+    tree.style.opacity = 1;
+    man.style.top = 1700 - 520 * P(t, 1, tEnd - 2, io) + 'px';
+    show(b, t, .1, tEnd - .1); show(h, t, .1, tEnd - .1); show(s, t, .4, tEnd - .1);
+    blocks.forEach(k => {
+      show(k.wrap, t, k.t0, k.t0 + len - .3, { durOut: .25 });
+      const done = t >= k.t0 + 3.4;
+      k.as.forEach((a, j) => a.state(done ? (j === k.q.ok ? 'ok' : 'dim') : ''));
+      show(k.why, t, k.t0 + 3.6, 1e9, { dy: 20, dur: .3 });
+      k.r(t, k.t0 + .4, 3);
+    });
+    const p = P(t, tEnd, .9, io);
+    sheet.style.visibility = t >= tEnd ? 'visible' : 'hidden';
+    sheet.style.clipPath = `inset(0 ${100 * (1 - p)}% 0 0)`;
+    cascade(e, t, tEnd + .6, [], .14);
+  };
+}};
+play('zacheus-boom');
+</script>

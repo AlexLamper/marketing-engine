@@ -1,0 +1,27 @@
+{
+  "id": "2026-w51-upload-wie-ben-ik-petrus",
+  "week": "2026-W51",
+  "slot": "2026-12-18T09:02:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "kind": "reel-upload",
+  "video": "wie-ben-ik-petrus.mp4",
+  "coverAt": 5.0,
+  "caption": "Wie ben ik? Drie aanwijzingen, 6 seconden om te kiezen. Wie is het?\n\nDownload BijbelQuiz gratis, of speel op bijbelquiz.com.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelquiz",
+    "#petrus",
+    "#discipelen",
+    "#quiz"
+  ],
+  "basedOn": "Speel samen met familie en vrienden",
+  "subject": "wie ben ik: Petrus",
+  "experiment": {
+    "topic": "persoon",
+    "note": "gegenereerd vanuit de studio"
+  }
+}

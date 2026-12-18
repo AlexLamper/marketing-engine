@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+/* 14 - Wat at Johannes de Doper? (Mattheus 3:4) */
+VIDEOS['johannes-doper'] = { bg: 'sky', dur: 16.4, build() {
+  const stage = document.getElementById('stage');
+  // faint honeycomb cells drifting upward, the honey of the question
+  const cells = [...Array(14)].map((_, i) => {
+    const r = n => (Math.sin(i * 41.7 + n * 17.3) * 43758.5453 % 1 + 1) % 1;
+    const sz = 90 + r(1) * 110;
+    const n = el('', `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#C9D4EC" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`, stage, `position:absolute;opacity:${.35 + r(2) * .3}`);
+    return { n, x: r(3) * 1000 - 40, y: r(4) * 2100, v: 14 + r(5) * 18 };
+  });
+  const b = brand(false);
+  const h = head(300, 'Wat at Johannes<br>de Doper?', false);
+  const s = sub(545, 'Kies je antwoord.', false);
+  const opts = ['Brood en vis', 'Sprinkhanen en wilde honing', 'Dadels en vijgen', 'Lamsvlees en wijn'], ok = 1;
+  const col = box(690);
+  const as = opts.map(o => { const a = answer(col, o); a.style.marginBottom = '22px'; return a; });
+  const why = el('', `<div class="sub" style="font-size:42px;color:#3E3C37">"Zijn voedsel was sprinkhanen en wilde honig."</div><div style="text-align:center;margin-top:22px"><span class="chip y">Mattheüs 3:4</span></div>`, undefined, at(1350));
+  const r = ring(stage, 170, false, 'left:455px;top:1600px');
+  const t0 = 1.2, tq = 2.4, tA = tq + 6, tEnd = tA + 3.8;
+  as.forEach((_, i) => sfx(t0 + i * .15, 'pop', .6)); ticks(tq, 6); sfx(tA, 'correct'); sfx(tEnd - .1, 'soft');
+  // end: a lapis panel opens from the middle
+  const panel = el('', '', stage, 'position:absolute;inset:0;background:linear-gradient(180deg,#3D5E98 0%,#35548C 45%,#263E69 100%)');
+  const e = endCard('Speel bijbelquizzen,<br>alleen of samen.', true, 520);
+  sfx(tEnd + .5, 'bell');
+  return t => {
+    cells.forEach(f => { f.n.style.left = f.x + 'px'; f.n.style.top = ((f.y - f.v * t) % 2200 + 2200) % 2200 - 150 + 'px'; });
+    show(b, t, .1, tEnd - .1); show(h, t, .15, tEnd - .1); show(s, t, .55, tEnd - .1);
+    show(col, t, t0, tEnd - .1, { dur: .3 });
+    as.forEach((a, i) => a.state(t >= tA ? (i === ok ? 'ok' : 'dim') : ''));
+    r(t, tq, 6);
+    show(why, t, tA + .2, tEnd - .1, { dy: 20, dur: .3 });
+    const p = P(t, tEnd, 1, io);
+    panel.style.clipPath = `inset(0 ${50 * (1 - p)}% 0 ${50 * (1 - p)}%)`;
+    panel.style.visibility = t >= tEnd ? 'visible' : 'hidden';
+    cascade(e, t, tEnd + .6, [], .14);
+  };
+}};
+play('johannes-doper');
+</script>
