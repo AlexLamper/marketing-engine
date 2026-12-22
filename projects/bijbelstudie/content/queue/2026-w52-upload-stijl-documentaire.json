@@ -1,0 +1,29 @@
+{
+ "id": "2026-w52-upload-stijl-documentaire",
+ "week": "2026-W52",
+ "slot": "2026-12-22T09:00:00+01:00",
+ "platforms": [
+  "instagram",
+  "facebook",
+  "tiktok",
+  "youtube"
+ ],
+ "kind": "reel-upload",
+ "video": "stijl-documentaire.mp4",
+ "coverAt": 1.6,
+ "caption": "Stijl 1 (documentaire): je leest een heel hoofdstuk, maar snap je het ook? Zet Matthew Henry en Calvijn naast de tekst. Hun uitleg zit in Pro.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+ "hashtags": [
+  "#bijbel",
+  "#bijbelstudie",
+  "#stilletijd",
+  "#geloof",
+  "#matthewhenry",
+  "#calvijn"
+ ],
+ "basedOn": "Alex: experimenteren met editstijlen (3 Instagram-video's als voorbeeld)",
+ "subject": "uitleg van Matthew Henry en Calvijn naast de tekst",
+ "experiment": {
+  "topic": "thema",
+  "note": "documentaire-montage: flitsen, getypte ondertitels, grote namen"
+ }
+}

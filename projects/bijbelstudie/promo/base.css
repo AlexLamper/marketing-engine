@@ -4,6 +4,8 @@
 @font-face{font-family:Inter;font-weight:700;src:url(../../../assets/fonts/Inter-Bold.ttf)}
 @font-face{font-family:Inter;font-weight:800;src:url(../../../assets/fonts/Inter-ExtraBold-Latin.woff2)}
 @font-face{font-family:Inter;font-weight:900;src:url(../../../assets/fonts/Inter-Black.woff2)}
+@font-face{font-family:Heb;src:url(../../../assets/fonts/NotoSerifHebrew-SemiBold.woff2)}
+@font-face{font-family:LoraI;font-style:italic;src:url(../../../assets/fonts/Lora-MediumItalic-Latin.woff2)}
 @font-face{font-family:Lora;font-weight:400 700;src:url(../../../assets/fonts/Lora-Variable.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter}
 #s{position:relative;width:1080px;height:1920px;overflow:hidden}

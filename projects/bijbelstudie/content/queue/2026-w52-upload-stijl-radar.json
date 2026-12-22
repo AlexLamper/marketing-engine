@@ -1,0 +1,29 @@
+{
+ "id": "2026-w52-upload-stijl-radar",
+ "week": "2026-W52",
+ "slot": "2026-12-25T09:00:00+01:00",
+ "platforms": [
+  "instagram",
+  "facebook",
+  "tiktok",
+  "youtube"
+ ],
+ "kind": "reel-upload",
+ "video": "stijl-radar.mp4",
+ "coverAt": 1.8,
+ "caption": "Stijl 4 (radar): waar begin je in de Bijbel? Volg gewoon een pad, les voor les. Comment BIJBEL en ik stuur je de app gratis op.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+ "hashtags": [
+  "#bijbel",
+  "#bijbelstudie",
+  "#stilletijd",
+  "#geloof",
+  "#leerpad",
+  "#bijbelapp"
+ ],
+ "basedOn": "Alex: experimenteren met editstijlen (3 Instagram-video's als voorbeeld)",
+ "subject": "waar begin je: het leerpad",
+ "experiment": {
+  "topic": "app",
+  "note": "motion graphics: radar, pad dat zichzelf tekent; test met comment-oproep"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "2026-w52-upload-stijl-dossier",
+ "week": "2026-W52",
+ "slot": "2026-12-23T09:00:00+01:00",
+ "platforms": [
+  "instagram",
+  "facebook",
+  "tiktok",
+  "youtube"
+ ],
+ "kind": "reel-upload",
+ "video": "stijl-dossier.mp4",
+ "coverAt": 2.6,
+ "caption": "Stijl 2 (dossier): Genesis 1:1 telt tien woorden. Wat zag Matthew Henry erin? In de app lees je zijn uitleg en die van Calvijn (Pro).\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+ "hashtags": [
+  "#bijbel",
+  "#bijbelstudie",
+  "#stilletijd",
+  "#geloof",
+  "#genesis",
+  "#matthewhenry"
+ ],
+ "basedOn": "Alex: experimenteren met editstijlen (3 Instagram-video's als voorbeeld)",
+ "subject": "Genesis 1:1 met Matthew Henry",
+ "experiment": {
+  "topic": "vers",
+  "note": "dossier: losse woorden, markeerstift, verbindingsbord"
+ }
+}

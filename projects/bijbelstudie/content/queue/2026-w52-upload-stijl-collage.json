@@ -1,0 +1,29 @@
+{
+ "id": "2026-w52-upload-stijl-collage",
+ "week": "2026-W52",
+ "slot": "2026-12-26T09:00:00+01:00",
+ "platforms": [
+  "instagram",
+  "facebook",
+  "tiktok",
+  "youtube"
+ ],
+ "kind": "reel-upload",
+ "video": "stijl-collage.mp4",
+ "coverAt": 2.2,
+ "caption": "Stijl 5 (collage): drie dingen die in deze Bijbelapp zitten: uitleg van Matthew Henry en Calvijn (Pro), een leerpad en de grondtekst.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+ "hashtags": [
+  "#bijbel",
+  "#bijbelstudie",
+  "#stilletijd",
+  "#geloof",
+  "#grondtekst",
+  "#bijbelapp"
+ ],
+ "basedOn": "Alex: experimenteren met editstijlen (3 Instagram-video's als voorbeeld)",
+ "subject": "drie dingen in de app: uitleg, leerpad, grondtekst",
+ "experiment": {
+  "topic": "app",
+  "note": "snelle collage: krantenkoppen, grote cijfers, Hebreeuws"
+ }
+}

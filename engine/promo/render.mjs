@@ -22,7 +22,7 @@ async function open(browser, html) {
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await page.goto(pathToFileURL(html).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
-  const info = await page.evaluate(() => ({ seconds: window.D, music: window.MUSIC, sfx: window.SFX, voice: window.VOICE || null }));
+  const info = await page.evaluate(() => ({ seconds: window.D, music: window.MUSIC, sfx: window.SFX, voice: window.VOICE || null, split: !!window.SPLIT }));
   if (errs.length || !(info.seconds > 0)) throw new Error(`promo ${html.split('/').pop()}: ${errs.join(' | ') || 'window.D is not set'}`);
   return { page, info, errs };
 }
@@ -30,7 +30,7 @@ async function open(browser, html) {
 function soundtrack(html, info, work) {
   python();
   const spec = join(work, 'sound.json'), wav = join(work, 'sound.wav');
-  writeFileSync(spec, JSON.stringify({ music: info.music, sfx: info.sfx, seconds: info.seconds }));
+  writeFileSync(spec, JSON.stringify({ music: info.music, sfx: info.sfx, seconds: info.seconds, split: info.split }));
   execFileSync('python3', ['-B', join(dirname(html), 'sound.py'), spec, wav], { env: CLEAN(), stdio: 'inherit', timeout: 300e3 });
   return wav;
 }
@@ -44,21 +44,24 @@ async function voiceover(info, wav, work, voice) {
   if (!v?.lines?.length || !voice) return null;
   const got = await voice(v, work);
   if (!got?.clips?.length) return { file: null, note: got?.note || 'Geen stem gemaakt' };
-  const starts = v.lines.map(l => l.t), args = ['-v', 'error', '-y', '-i', wav], f = [];
+  const starts = v.lines.map(l => l.t), args = ['-v', 'error', '-y', '-i', wav], f = [], words = [];
   got.clips.forEach((c, i) => {
     args.push('-i', c.f);
     const room = (i < starts.length - 1 ? starts[i + 1] - 0.15 : info.seconds - 0.4) - starts[i];
     const tempo = Math.min(1.2, Math.max(1, c.dur / room)), d = Math.round(starts[i] * 1000);
+    words[i] = { t: starts[i], dur: c.dur / tempo, words: c.words?.map(w => ({ a: w.a / tempo, b: w.b / tempo })) || null };
     f.push(`[${i + 1}:a]aresample=44100,${tempo > 1.01 ? `atempo=${tempo.toFixed(3)},` : ''}adelay=${d}|${d}[v${i}]`);
   });
   const n = got.clips.length, D = info.seconds.toFixed(2), ST = 'aformat=channel_layouts=stereo';
   f.push(`${got.clips.map((_, i) => `[v${i}]`).join('')}amix=inputs=${n}:normalize=0:duration=longest,apad=whole_dur=${D},loudnorm=I=-16:TP=-2:LRA=7,aresample=44100,${ST},asplit=2[v1][v2]`,
     `[0:a]aresample=44100,${ST},loudnorm=I=-28:TP=-6:LRA=7[bed]`,
     '[bed][v2]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=500[duck]',
-    `[v1][duck]amix=inputs=2:normalize=0:duration=longest,${ST},loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
+    info.split ? `[${n + 1}:a]aresample=44100,${ST},volume=0.4[fx]` : null,
+    `[v1][duck]${info.split ? '[fx]' : ''}amix=inputs=${info.split ? 3 : 2}:normalize=0:duration=longest,${ST},loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
+  if (info.split) args.push('-i', `${wav}.fx.wav`);
   const file = join(work, 'mixed.m4a');
-  execFileSync('ffmpeg', [...args, '-filter_complex', f.join(';'), '-map', '[out]', '-t', D, '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', file]);
-  return { file, note: null };
+  execFileSync('ffmpeg', [...args, '-filter_complex', f.filter(Boolean).join(';'), '-map', '[out]', '-t', D, '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', file]);
+  return { file, note: null, words };
 }
 
 export async function renderPromo(browser, html, out, { voice } = {}) {
@@ -68,7 +71,14 @@ export async function renderPromo(browser, html, out, { voice } = {}) {
     const wav = soundtrack(html, info, work);
     const vo = await voiceover(info, wav, work, voice);
     notes.push(...(vo?.note ? [vo.note] : []));
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', vo?.file || wav,
+    if (vo?.words) await page.evaluate(w => { window.VW = w; }, vo.words);   // captions follow the real word times
+    // without a voice the effects that were split off still belong in the video
+    let bed = vo?.file || wav;
+    if (!vo?.file && info.split) {
+      bed = join(work, 'bed.wav');
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-i', `${wav}.fx.wav`, '-filter_complex', 'amix=inputs=2:normalize=0', bed]);
+    }
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', bed,
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', ...(vo?.file ? [] : ['-af', 'loudnorm=I=-23:TP=-2']), '-ar', '44100', '-c:a', 'aac', '-b:a', '192k',
       '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = 0; i < Math.floor(info.seconds * FPS); i++) {

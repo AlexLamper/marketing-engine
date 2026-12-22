@@ -20,6 +20,8 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 - Nooit twee keer hetzelfde: geen herhaalde onderwerpen, verzen of openingszinnen. (Alex: geen repetitieve video's)
 - Promovideo's: korte verhalen (herkenbaar probleem, dan de oplossing) op een effen of verloop-achtergrond zodat de inhoud naar voren springt; een realistische iPhone; downloadknop met weinig afgeronde hoeken; elke video eigen muziek, zachte effecten (geen harde "swipe") en een ander slot. (14 dec)
 
+- Editstijl-experimenten (Alex, 22 dec 2026): "Vooral eigenlijk expirementeren met verschillende video-stylen. En dan kijken welke ik het beste vind, en wat het meest bekeken word". Montage en geluidseffecten mogen per video echt verschillen (flitsen, klappen, getypte of cursieve ondertitels, collage), in de kleuren en letters van de app. Promoot daarbij ook de commentaren (Calvijn, Matthew Henry) direct in de app en het nieuwe leerpad. Bronnen: `promo/stijl-*.html` + `promo/edit.js`.
+
 ## Verhaal en script
 
 - Eén verteller per video, met een van de twee standaardstemmen (`male` of `female`). Pas als er meerdere mensen spreken, mogen ook stemmen uit de testset meedoen. (Alex, 24 okt: "only use those if there is 1 person speaking")
@@ -132,3 +134,4 @@ Wie een template of `render.mjs` aanpast, leest dit eerst en maakt niets hiervan
 - "dengenen"/"dengene" (Statenvertaling) heet voor de stem "den-genen"/"den-gene" (spraakherkenning hoorde eerst "denk geenen", daarna "den genen"). (9 nov, `brand/pronunciation.json`)
 
 - Mijn pad promo (Alex, 17 Dec 2026): leerpad in Duolingo-stijl, haken "Als ik wist dat deze app bestond..." en "Duolingo, maar dan voor de Bijbel???" -> "Ja, het bestaat echt". Echte schermen in `promo/media/` (pad, ctx, lezen, verdieping, quiz1-3), motor `promo/pad.js` (een config per video), stem via `window.VOICE` (ElevenLabs, een take, op vaste seconden; zonder sleutel blijft de video stil en staat dat in de renderopmerking).
+- Editstijlen voor eigen video's: `window.SPLIT` mengt effecten los van de muziek (niet weggedrukt door de stem), nieuwe effecten (boom, hit, shutter, glitch, marker, paper, suck) in `promo/sound.py`, ondertitels volgen de echte woordtijden (`window.VW`). (22 dec, `engine/promo/render.mjs`, `promo/edit.js`)

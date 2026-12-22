@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script><script src="edit.js"></script>
+<script>
+// Style 2: dossier edit - black ground, spaced-out words, scramble, paper clippings, highlighter, selection boxes.
+window.MUSIC='stijl-dossier';window.D=21;window.SPLIT=true;
+window.VOICE={voice:'male',style:'rustig',lines:[
+ {t:.3,text:'Eén vers. Tien woorden. Maar er zit zoveel in.'},
+ {t:4.3,text:'Matthew Henry begint bij God als de Schepper.'},
+ {t:8.4,text:'In de app staat zijn uitleg, en ook die van Calvijn.'},
+ {t:12.4,text:'Jij kiest zelf wie je wilt lezen.'},
+ {t:15.3,text:'Lees het met uitleg, in de BijbelStudie app.'}]};
+bg('#070C0A');
+// the verse, word by word, spread over the screen
+const a=scene(0,4.2,'');
+const V=['In','den','beginne','schiep','God','den','hemel','en','de','aarde.'];
+const P=[[110,430],[330,430],[560,430],[180,590],[640,590],[120,780],[400,780],[760,780],[250,930],[520,930]];
+const ws=V.map((v,i)=>{const big=i===2||i===4||i===6;return into(a,`left:${P[i][0]}px;top:${P[i][1]}px;font:${big?'700 104px/1 Lora':'600 68px/1.4 Lora'};color:${i===4?LIME:'#fff'}`,v)});
+const ref=into(a,'left:0;width:1080px;top:1150px;text-align:center;font:800 40px Inter;letter-spacing:14px;color:#8fa39b','GENESIS 1:1');
+const cnt=slam(a,1270,'10 WOORDEN',130,'#fff');
+up(t=>{if(t>4.2)return;ws.forEach((e,i)=>{const at=.25+i*.17;e.textContent=scramble(V[i],t,at,.25);e.style.opacity=t>=at?1:0});ref.style.opacity=p(t,2,.3);cnt.at(t,said(0,/tien/i)+.05);a.style.transform=`scale(${1+t*.018})`});
+// Matthew Henry: paper clipping with his words about Genesis 1, highlighted
+const b=scene(4.2,8.3,'background:#F3F7F5');
+into(b,'left:80px;top:250px;width:920px;font:900 190px/.9 Inter;letter-spacing:-.06em;color:rgba(13,122,102,.15)','GENESIS<br>EEN');
+const M=s=>`<span class="hl" style="background:linear-gradient(rgba(45,190,152,.55),rgba(45,190,152,.55)) 0 60%/0% 82% no-repeat;-webkit-box-decoration-break:clone">${s}</span>`;
+const card1=into(b,'left:70px;top:590px;width:940px;background:#fff;box-shadow:0 40px 90px rgba(12,21,18,.28);padding:64px 64px 72px',
+ '<div style="font:800 30px Inter;letter-spacing:6px;color:#0D7A66">MATTHEW HENRY BIJ GENESIS 1</div><div style="margin-top:40px;border-top:5px solid #111827"></div><div style="margin-top:40px;font:400 50px/1.65 Lora;color:#111827">Daar de grondslag van alle Godsdienst gelegd is in onze betrekking tot '+M('God als onze Schepper')+', was het voegzaam dat het boek van de Goddelijke openbaringen begint met een bericht van de '+M('schepping.')+'</div>');
+const hl=card1.querySelectorAll('.hl');
+up(t=>{if(t<4.2||t>8.3)return;card1.style.transform=`rotate(${mix(-9,-1.6,p(t,4.2,.45))}deg) translateY(${(1-p(t,4.2,.45))*700}px) scale(${1+(t-4.2)*.015})`;hl[0].style.backgroundSize=`${100*p(t,said(1,/God/),.6)}% 82%`;hl[1].style.backgroundSize=`${100*p(t,said(1,/Schepper/i)+.35,.4)}% 82%`});
+// evidence board: the verse connected to the explainers
+const c=scene(8.3,12.3,'background:#070C0A');
+into(c,'left:-40px;top:-40px;width:1160px;height:2000px;background-image:radial-gradient(rgba(255,255,255,.13) 2px,transparent 3px);background-size:54px 54px');
+const svg=into(c,'left:0;top:0',`<svg width="1080" height="1920" fill="none" stroke="${LIME}" stroke-width="4"><path pathLength="1" d="M540 640 L290 940"/><path pathLength="1" d="M540 640 L790 1100"/></svg>`);
+const node=(x,y,w,title,sub)=>into(c,`left:${x}px;top:${y}px;width:${w}px;padding:44px 20px;text-align:center;background:#14221E;border:3px solid #2b473e;color:#fff;font:800 58px/1.2 Inter`,title+`<div style="margin-top:12px;font:600 30px Inter;letter-spacing:5px;color:${LIME}">${sub}</div>`);
+const n0=node(290,450,500,'Genesis 1:1','HET VERS'),n1=node(70,940,450,'Matthew<br>Henry','1662 - 1714'),n2=node(560,1100,450,'Johannes<br>Calvijn','1509 - 1564');
+const s1=select(c,50,920,490,300),s2=select(c,540,1080,490,300);
+up(t=>{if(t<8.3||t>12.3)return;const m=said(2,/uitleg/i),k=said(2,/Calvijn/i);pop(n0,t,8.4,.4);const paths=svg.querySelectorAll('path');paths.forEach((pt,i)=>{pt.style.strokeDasharray=1;pt.style.strokeDashoffset=1-p(t,(i?k-.45:m-.45),.45)});
+ pop(n1,t,m,.4);pop(n2,t,k,.4);s1.at(t,m+.25);s2.at(t,k+.25);s1.style.opacity*=t<k?1:0;c.style.transform=`scale(${1+(t-8.3)*.015})`});
+// choosing in the app
+const d=scene(12.3,15.2,'background:linear-gradient(180deg,#14221E,#0C1512)');
+const ph=phoneIn(d,660,'comm'),menu=into(d,'left:120px;top:830px;width:840px;background:#fff;border-radius:34px;box-shadow:0 40px 100px rgba(0,0,0,.55);padding:20px 0;z-index:5');
+const names=['KingComments','Matthew Henry','Calvijn','Dachsel'];
+menu.innerHTML=names.map((n,i)=>`<div style="height:120px;padding:0 50px;font:700 46px/120px Inter;color:#111827">${n}${i?'<span style="float:right;margin-top:38px;font:800 24px/44px Inter;letter-spacing:2px;background:#CA9A16;color:#422E04;border-radius:10px;padding:0 14px">PRO</span>':''}</div>`).join('');
+up(t=>{if(t<12.3||t>15.2)return;place(ph,mix(700,240,p(t,12.3,.45)),1);pop(menu,t,12.7,.45);const i=t<13.4?0:t<14.1?1:2;[...menu.children].forEach((r,k)=>r.style.background=k===i?'#CCFBF1':'transparent')});
+const end=scene(15.2,99,'background:#14221E');const tl=tail(470,'Uitleg naast elk hoofdstuk.','#fff','#DCEEE5');
+[...S.children].slice(-6).forEach(e=>{if(e!==end&&e.style.zIndex==='20')end.appendChild(e)});up(t=>{if(t>=15.2)tl(t,15.4)});
+captions({y:1490,until:15.2,skip:[0],plate:'rgba(12,21,18,.72)'});
+watermark(15.2);vignette();grain(.14);flashes([4.2,8.3,12.3,15.2],.55);
+for(let i=0;i<10;i++)sx(.25+i*.17,i%2?'click':'glitch',i%2?.8:.4);sx(2.3,'boom',.8);sx(3.7,'suck',1);
+sx(4.2,'whoosh',1);sx(4.45,'paper',1.2);sx(6.0,'marker',1.2);sx(7.0,'marker',1.2);sx(7.15,'hit',.8);sx(8.3,'boom',.8);sx(9.1,'riser',.4);sx(9.8,'pop',.8);sx(9.9,'click',1);sx(10.9,'pop',.8);sx(11.0,'click',1);
+sx(12.3,'whoosh',1);sx(12.7,'pop',.8);sx(13.4,'tap',1);sx(14.1,'tap',1);sx(15.2,'boom',.8);sx(15.8,'pop',.8);sx(16.8,'sparkle',.5);
+film();
+</script>

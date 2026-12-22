@@ -47,6 +47,20 @@ def sfx(k):
         for i in range(4): mixat(x,bell(1046 if i%2==0 else 1318,.2,14,((1,1),(2,.3))),i*.16,.22)
         return x
     if k=='powerdown': t=T(.6); return sweep(520,60,.6,.6)*np.exp(-t*4)*.35+whoosh(.6,600,.08)
+    # edit-style experiments (stijl-*): the hits, clicks and risers of Alex's inspiration reels, kept soft
+    if k=='boom': t=T(1.3); return sweep(95,32,1.3,.35)*np.exp(-t*3.2)*.75+lp(nz(1.3),500)*np.exp(-t*14)*.3
+    if k=='hit': t=T(.35); return sweep(160,55,.35,.3)*np.exp(-t*14)*.6+bp(nz(.35),600,2600)*np.exp(-t*30)*.25
+    if k=='shutter':
+        x=np.zeros(int(.2*SR))
+        for a,g in [(0,.5),(.07,.35)]: mixat(x,bp(nz(.05),1800,7000)*np.exp(-T(.05)*110),a,g)
+        return x
+    if k=='glitch':
+        x=np.zeros(int(.32*SR))
+        for i in range(7): mixat(x,np.sign(np.sin(2*np.pi*rng.uniform(300,2400)*T(.025)))*.1,i*.042,1)
+        return lp(x,5000)
+    if k=='marker': d=.34; return bp(nz(d),1500,6000)*np.hanning(int(d*SR))*(.6+.4*np.sin(2*np.pi*55*T(d)))*.3
+    if k=='paper': d=.22; return bp(nz(d),800,5000)*np.exp(-T(d)*16)*np.minimum(1,T(d)/.01)*.32
+    if k=='suck': d=.55; return whoosh(d,2600,.14)*(T(d)/d)**2
     raise ValueError(k)
 hz=lambda m: 440*2**((m-69)/12)
 def pad(ms,d):
@@ -90,7 +104,12 @@ STY={ # bpm, chords (midi), layers
  'foto-tarwe':(70,[[57,60,64,67],[55,59,62,67],[53,57,60,64],[60,64,67]]),
  'foto-zee':(64,[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,61]]),
  'foto-zon':(106,[[60,64,67],[65,69,72],[57,60,64],[67,71,74]]),
- 'vers-bewaren':(64,[[53,57,60,64],[55,58,62],[52,55,59,62],[57,60,64]])}
+ 'vers-bewaren':(64,[[53,57,60,64],[55,58,62],[52,55,59,62],[57,60,64]]),
+ 'stijl-doc':(84,[[45,52,57],[41,48,53],[48,55,60],[43,50,55]]),
+ 'stijl-dossier':(92,[[50,53,57],[46,50,53],[43,46,50],[45,49,52]]),
+ 'stijl-serif':(82,[[57,60,64,67],[53,57,60,64],[48,55,60,64],[55,59,62,67]]),
+ 'stijl-radar':(100,[[52,55,59],[48,52,55],[55,59,62],[50,54,57]]),
+ 'stijl-collage':(112,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]])}
 def music(name,D):
     base=ALIAS.get(name,name); bpm,ch=STY[name]; b=60/bpm; x=np.zeros(int(D*SR)+SR*2); bar=4*b
     for n in range(int(D/bar)+1):
@@ -143,19 +162,44 @@ def music(name,D):
         if base=='hoeveel-boeken':
             for i,k in enumerate([0,1,2,1,2,0,1,2]): mixat(x,marimba(c[k]+12+(12 if i==7 else 0)),t0+i*b/2,.11)
             mixat(x,bell(hz(c[0]-12),2.4,1.6,((1,1),(2,.2))),t0,.1)
+        if base=='stijl-doc':   # low drone, heartbeat, a ticking eighth
+            mixat(x,pad([c[0]-12,c[1]-12],bar+.6),t0,.3)
+            for i in range(8):
+                mixat(x,hat(),t0+i*b/2,.035)
+                if i in (0,3): mixat(x,kick(),t0+i*b/2,.3)
+            mixat(x,pluck(c[2]+12,1.2,3,.1),t0+b*2,.09)
+        if base=='stijl-dossier':
+            for i in range(8): mixat(x,pluck(c[0]-12,.22,16,.4),t0+i*b/2,.17 if i%2==0 else .09)
+            mixat(x,pad(c,bar+.5),t0,.12); mixat(x,kick(),t0,.28); mixat(x,clap(),t0+2*b,.07)
+        if base=='stijl-serif':
+            for i in range(4):
+                mixat(x,kick(),t0+i*b,.26)
+                mixat(x,guitar(c[[0,2,1,3][i]],1.1),t0+i*b+b/2,.13); mixat(x,hat(),t0+i*b+b/2,.05)
+        if base=='stijl-radar':
+            for i,k in enumerate([0,1,2,1,0,2,1,2]): mixat(x,pluck(c[k]+12,.5,8,.2),t0+i*b/2,.1)
+            for i in range(4): mixat(x,kick(),t0+i*b,.22); mixat(x,pluck(c[0]-12,.5,7,.15),t0+i*b,.14)
+        if base=='stijl-collage':
+            for i in range(8):
+                mixat(x,pluck(c[i%3]+12,.3,13),t0+i*b/2,.09)
+                if i%2==0: mixat(x,kick(),t0+i*b/2,.3)
+                else: mixat(x,hat(),t0+i*b/2,.08)
+            mixat(x,clap(),t0+b,.08); mixat(x,clap(),t0+3*b,.08)
         if base=='vers-bewaren':
             for i,k in enumerate([0,2,1,2,1,2]): mixat(x,guitar(c[k%len(c)]+(-12 if i==0 else 0),1.6),t0+i*b*.66,.15)
             mixat(x,bell(hz(c[1]+24),2.0,2.0,((1,1),(2,.15))),t0+b*2.6,.05)
     x=x[:int(D*SR)]; t=T(D)[:len(x)]; x*=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.2); return lp(x,9000)
-def make(style,events,D,path):
+def save(y,path):
+    with wave.open(path,'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes())
+def make(style,events,D,path,split=False):   # split: music and effects apart, so the voice only ducks the music
     m=music(style,D); e=np.zeros_like(m)
     for t,k,g in events: mixat(e,sfx(k),t,g)
     # small room on the effects
     wet=e.copy()
     for d,g in [(.031,.18),(.047,.14),(.073,.1),(.109,.07)]: n=int(d*SR); wet[n:]+=e[:-n]*g
+    if split: save(m*.55/max(1,np.abs(m*.55).max()/.95),path); save(wet*.85,path+'.fx.wav'); return
     y=m*.55+wet*.85; y/=max(1,np.abs(y).max()/.95)
     with wave.open(path,'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y*32767).astype(np.int16).tobytes())
 
 if __name__=='__main__':   # python3 sound.py <spec.json> <out.wav>   spec: {"music":..,"sfx":[[t,name,gain]],"seconds":..}
     import json,sys
-    j=json.load(open(sys.argv[1])); make(j['music'],j['sfx'],j['seconds'],sys.argv[2])
+    j=json.load(open(sys.argv[1])); make(j['music'],j['sfx'],j['seconds'],sys.argv[2],j.get('split',False))

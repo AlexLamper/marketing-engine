@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script><script src="edit.js"></script>
+<script>
+// Style 1: documentary edit - flash cuts, typed captions, eye-strip collage, huge type on a white vignette.
+window.MUSIC='stijl-doc';window.D=20;window.SPLIT=true;
+window.VOICE={voice:'daniel',style:'rustig',lines:[
+ {t:.3,text:'Je leest een heel hoofdstuk. Maar snap je het ook?'},
+ {t:4.6,text:'Stel dat Matthew Henry naast je zit.'},
+ {t:7.8,text:'En Calvijn schuift ook aan.'},
+ {t:10.8,text:'Hun uitleg staat gewoon naast de tekst.'},
+ {t:14.3,text:'Lees het met uitleg, in de BijbelStudie app.'}]};
+bg(NIGHT);
+// cold open: fast photo cuts
+[[31,0,.45],[118,.45,.85],[64,.85,1.25],[203,1.25,1.7],[12,1.7,2.3]].forEach(([n,a,b],i)=>scene(a,b,'',(u,t,s)=>s.firstChild.style.transform=`scale(${1.18-u*.12}) rotate(${(i%2?1:-1)*u*1.5}deg)`).appendChild(Object.assign(document.createElement('div'),{className:'a',style:`width:1080px;height:1920px;background:${photoUrl(n)} center/cover;filter:grayscale(1) sepia(.25) contrast(1.15) brightness(.8)`})));
+// strips over a photo, like the eyes collage
+const c=scene(2.3,3.1,'');photo_(c,12,'filter:grayscale(1) blur(14px) brightness(.55)');
+const strips=[[60,380,820,250,22,1],[200,720,820,250,46,-1],[80,1060,820,250,70,1]].map(([x,y,w,h,n,d])=>{const e=into(c,`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff url(media/bijbel.png) 50% ${n}%/150% auto no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.6);border:6px solid #fff`);e.d=d;return e});
+up(t=>strips.forEach((e,i)=>{const k=p(t,2.3+i*.12,.3);e.style.transform=`translateX(${(1-k)*900*e.d}px)`;e.style.opacity=t>=2.3+i*.12?1:0}));
+// white vignette: SNAP JE HET?
+const w=scene(3.1,4.5,'background:radial-gradient(circle at 50% 45%,#fff 0,#e9efec 45%,#8fa39b 120%)');
+const w1=slam(w,720,'SNAP JE',230,'#111827'),w2=slam(w,960,'HET?',330,'#0D7A66');up(t=>{w1.at(t,3.12);w2.at(t,3.45)});
+// Matthew Henry: name plate over a photo
+const nameplate=(a,b,n,first,last,years,i)=>{const s=scene(a,b,'');const ph=photo_(s,n,'filter:grayscale(1) contrast(1.1) brightness(.5)');into(s,'inset:0;background:linear-gradient(180deg,rgba(13,122,102,.35),rgba(12,21,18,.85))');
+ const f=into(s,'left:80px;width:920px;top:600px;text-align:center;font:italic 500 80px/1 LoraI;color:#DCEEE5',first),l=slam(s,710,last,last.length>6?200:280,'#fff'),y=into(s,'left:0;width:1080px;top:990px;text-align:center;font:700 40px/1 Inter;letter-spacing:12px;color:'+LIME,years),sel=select(s,80,570,920,500,LIME);
+ up(t=>{if(t<a||t>b)return;ph.style.transform=`scale(${1.05+(t-a)*.05})`;l.at(t,a+.25);f.style.opacity=p(t,a+.1,.25);y.textContent=scramble(years,t,a+.6,.5);sel.at(t,a+.55)})};
+nameplate(4.5,7.7,150,'Matthew','HENRY','1662 - 1714');
+nameplate(7.7,10.7,221,'Johannes','CALVIJN','1509 - 1564');
+// the real screen: commentary next to the text
+const sc=scene(10.7,14.2,'background:linear-gradient(180deg,#14221E,#0E3328)');
+const ph=phoneIn(sc,660,'comm');const tag=slam(sc,190,'NAAST DE TEKST',88,'#fff');tag.style.zIndex=20;
+const chip=(y,x,name,rot)=>{const e=into(sc,`left:${x}px;top:${y}px;padding:22px 34px;border-radius:26px;background:#fff;color:#111827;font:800 60px Inter;box-shadow:0 30px 70px rgba(0,0,0,.5);z-index:6;white-space:nowrap`,name+' <span style="font:800 26px/46px Inter;vertical-align:middle;background:#CA9A16;color:#422E04;border-radius:10px;padding:4px 14px;margin-left:10px">PRO</span>');e.r=rot;return e};
+const ch1=chip(760,50,'Matthew Henry',-3),ch2=chip(940,480,'Calvijn',3);
+up(t=>{if(t<10.7||t>14.2)return;const k=p(t,10.7,.6),z=1+.22*p(t,12.1,1.8);place(ph,mix(1500,330,k)-(z-1)*380,z);tag.at(t,said(3,/naast/i));[[ch1,11.1],[ch2,11.6]].forEach(([e,at])=>{pop(e,t,at,.4);e.style.transform+=` rotate(${e.r}deg)`})});
+const end=scene(14.2,99,'background:#14221E');const tl=tail(470,'Begrijp wat je leest.','#fff','#DCEEE5'),n0=end;
+[...S.children].slice(-6).forEach(e=>{if(e!==n0&&e.style.zIndex==='20')end.appendChild(e)});up(t=>{if(t>=14.2)tl(t,14.4)});
+captions({y:1500,until:14.2,plate:'rgba(12,21,18,.55)'});
+watermark(14.2);vignette();grain(.16);flashes([.45,.85,1.25,1.7,2.3,3.1,4.5,7.7,10.7,14.2],.6);
+[.45,.85,1.25,1.7].forEach(a=>sx(a,'shutter',.9));[2.3,2.42,2.54].forEach(a=>sx(a,'paper',1));
+sx(2.6,'suck',1);sx(3.12,'boom',.9);sx(3.45,'hit',1);sx(4.5,'whoosh',1);sx(4.75,'boom',.7);sx(5.05,'glitch',.8);sx(5.1,'click',1);
+sx(7.2,'suck',.8);sx(7.95,'boom',.7);sx(8.25,'glitch',.8);sx(8.3,'click',1);sx(10.7,'whoosh',1);sx(12.1,'riser',.5);sx(14.2,'boom',.8);sx(14.8,'pop',.8);sx(15.8,'sparkle',.5);
+for(let k=.3;k<3;k+=.16)sx(k,'tick',.35);
+film();
+</script>

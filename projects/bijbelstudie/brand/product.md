@@ -18,7 +18,7 @@ BijbelStudie zet uitleg, context en de grondtekst direct naast elk bijbelhoofdst
 
 - Lezen met uitleg ernaast (tab Bijbel / Studie per hoofdstuk)
 - Vertalingen (NL): Statenvertaling, NBG-vertaling 1951, De Heilige Schrift 1917, Canisiusbijbel 1939. Daarnaast Engelse en Duitse vertalingen. Het Woord en EBV24 komen eraan; HSV, NBV21 en BGT niet.
-- Commentaren: KingComments (gratis); Matthew Henry en Dachsel (Pro), op de website ook Calvijn (Pro)
+- Commentaren: KingComments (gratis); Matthew Henry, Calvijn en Dachsel (Pro; in de app en op de website; Calvijn niet bij elk bijbelboek)
 - Grondtekst: Hebreeuws en Grieks per woord met transliteratie, betekenis en Strong-nummers (Pro)
 - Assistent: vragen over het open hoofdstuk, antwoorden met versverwijzingen; toont "AI kan fouten maken. Controleer met de Bijbel."
 - Info per bijbelboek: achtergrond met foto's van de plaatsen (met bronvermelding)

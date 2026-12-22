@@ -1,0 +1,29 @@
+{
+ "id": "2026-w52-upload-stijl-serif",
+ "week": "2026-W52",
+ "slot": "2026-12-24T09:00:00+01:00",
+ "platforms": [
+  "instagram",
+  "facebook",
+  "tiktok",
+  "youtube"
+ ],
+ "kind": "reel-upload",
+ "video": "stijl-serif.mp4",
+ "coverAt": 2.0,
+ "caption": "Stijl 3 (serif): een Bijbelapp die je stap voor stap meeneemt: context, lezen, uitleg en een korte quiz.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+ "hashtags": [
+  "#bijbel",
+  "#bijbelstudie",
+  "#stilletijd",
+  "#geloof",
+  "#leerpad",
+  "#bijbelapp"
+ ],
+ "basedOn": "Alex: experimenteren met editstijlen (3 Instagram-video's als voorbeeld)",
+ "subject": "leerpad: context, lezen, uitleg, quiz",
+ "experiment": {
+  "topic": "app",
+  "note": "cursieve serif met grote kapitalen, telefoon dichtbij, fotostapel"
+ }
+}
