@@ -22,6 +22,8 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Editstijl-experimenten (Alex, 22 dec 2026): "Vooral eigenlijk expirementeren met verschillende video-stylen. En dan kijken welke ik het beste vind, en wat het meest bekeken word". Montage en geluidseffecten mogen per video echt verschillen (flitsen, klappen, getypte of cursieve ondertitels, collage), in de kleuren en letters van de app. Promoot daarbij ook de commentaren (Calvijn, Matthew Henry) direct in de app en het nieuwe leerpad. Bronnen: `promo/stijl-*.html` + `promo/edit.js`.
 
+- Video's over de commentaren citeren ook Calvijn zelf (Alex, 22 dec 2026: "Calvijn-citaat toevoegen"): letterlijk uit `calvijn_nl` (privérepo bijbelapi-data, alleen het korte citaat overnemen), nooit uit het hoofd.
+
 ## Verhaal en script
 
 - Eén verteller per video, met een van de twee standaardstemmen (`male` of `female`). Pas als er meerdere mensen spreken, mogen ook stemmen uit de testset meedoen. (Alex, 24 okt: "only use those if there is 1 person speaking")
