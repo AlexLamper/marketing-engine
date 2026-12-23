@@ -100,6 +100,10 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Beloof in beeldtekst en tussentekst niet dat de hele app gratis is: "Gratis" staat alleen bij het downloaden ("Download gratis", de gratis app als cadeau bij een comment), niet in een slogan als "Kort. Helder. Gratis." want een deel van de app is betaald. Kies in zo'n slogan wat echt klopt (Kort. Helder. Begrijpelijk.). (Alex, 17 dec: "in plaats van de tekst 'Kort, Helder, Gratis' zet daar iets anders in plaats van de 'Gratis' want dat is niet helemaal zo"; 2026-w51-upload-duolingo-bijbel)
 
+- Een stelling klinkt als een stelling: een zin met "vraag", "waarom" of een vraagwoord erin of aan het eind laat de stem omhoog gaan alsof hij nog niet klaar is ("met een vraag onderweg"). Schrijf de gesproken zin zo dat hij op een gewoon zelfstandig naamwoord of werkwoord eindigt ("met onderweg een quiz"), en een korte bevestiging ("Ja") zonder komma of punt erachter, anders rekt de stem hem ("Ja het bestaat echt."). (Alex, 23 dec: "de 'ja' ... duurt te lang ... haal de komma gewoon weg"; "'met een vraag onderweg' gaat de klemtoon omhoog. Alsof de zin nog niet klaar is"; 2026-w51-upload-duolingo-bijbel)
+
+- Tussen de gesproken zinnen van een promovideo valt geen gat van meer dan ongeveer een halve tot een hele seconde, en vooral niet vlak voor de reactie-oproep ("Comment BIJBEL"): die komt direct achter de laatste uitleg, anders haken kijkers af. Schat de duur van een zin op ongeveer 5,5 lettergrepen per seconde (de rustige stem leest sneller dan het aantal tekens doet denken), zet de volgende zin daar vlak achter en laat beeld, schermen en eindkaart meeschuiven. (Alex, 23 dec: "De tijd tussen 'en je begrijpt wat je leest' en 'Comment BIJBEL' duurt TE LANG ... hier haken mensen af, zet dat er gewoon direct achter"; 2026-w51-upload-duolingo-bijbel)
+
 ## Plaatsen
 
 - Het vers van de dag gaat alleen naar Instagram en Facebook, als post. (Alex, 24 okt: "this should ONLY be posted on Instagram and maybe on Facebook")
