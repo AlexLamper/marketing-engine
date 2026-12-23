@@ -19,6 +19,7 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 - Elke dag één vers van de dag (`verse-still`). (Alex, 24 okt)
 - Nooit twee keer hetzelfde: geen herhaalde onderwerpen, verzen of openingszinnen. (Alex: geen repetitieve video's)
 - Promovideo's: korte verhalen (herkenbaar probleem, dan de oplossing) op een effen of verloop-achtergrond zodat de inhoud naar voren springt; een realistische iPhone; downloadknop met weinig afgeronde hoeken; elke video eigen muziek, zachte effecten (geen harde "swipe") en een ander slot. (14 dec)
+- Beeldtekst in een promovideo zegt niet iets wat de stem op dat moment niet zegt: een merk- of vergelijkingstag als "Duolingo-stijl" staat niet in de opening in beeld als de voice-over het daar niet noemt. (Alex, 23 dec: "'Duo-lingo stijl' hoeft niet erin, want dit word in de voice-over ook niet benoemd aan het begin"; 2026-w51-upload-saai-tot)
 
 - Editstijl-experimenten (Alex, 22 dec 2026): "Vooral eigenlijk expirementeren met verschillende video-stylen. En dan kijken welke ik het beste vind, en wat het meest bekeken word". Montage en geluidseffecten mogen per video echt verschillen (flitsen, klappen, getypte of cursieve ondertitels, collage), in de kleuren en letters van de app. Promoot daarbij ook de commentaren (Calvijn, Matthew Henry) direct in de app en het nieuwe leerpad. Bronnen: `promo/stijl-*.html` + `promo/edit.js`.
 

@@ -1,0 +1,17 @@
+{
+  "id": "2026-w51-upload-saai-tot",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:30:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "caption": "Bijbel studeren? Saai. Tot ik dit zag: een leerpad met tussentoets, net als Duolingo.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbelstudeer", "#duolingo", "#geloof", "#leren"],
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo met stem, door Alex gevraagd in de chat"
+  },
+  "basedOn": "Leerpad met tussentoets",
+  "subject": "saai tot je dit ziet",
+  "kind": "reel-upload",
+  "video": "saai-tot.mp4",
+  "coverAt": 2
+}
