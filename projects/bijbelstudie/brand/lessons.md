@@ -104,6 +104,10 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Tussen de gesproken zinnen van een promovideo valt geen gat van meer dan ongeveer een halve tot een hele seconde, en vooral niet vlak voor de reactie-oproep ("Comment BIJBEL"): die komt direct achter de laatste uitleg, anders haken kijkers af. Schat de duur van een zin op ongeveer 5,5 lettergrepen per seconde (de rustige stem leest sneller dan het aantal tekens doet denken), zet de volgende zin daar vlak achter en laat beeld, schermen en eindkaart meeschuiven. (Alex, 23 dec: "De tijd tussen 'en je begrijpt wat je leest' en 'Comment BIJBEL' duurt TE LANG ... hier haken mensen af, zet dat er gewoon direct achter"; 2026-w51-upload-duolingo-bijbel)
 
+- Het laatste scherm van een promovideo is rustig: de reactie-oproep ("Comment BIJBEL" + "een week gratis Pro") staat eerst alleen in beeld, zolang de stem hem zegt, en maakt dan plaats voor de eindkaart (logo, voordeel, knop, badges). Oproep en eindkaart staan nooit tegelijk op het scherm. (Alex, 23 dec: "het laatste scherm is een beetje te druk, je ziet nu 'comment BIJBEL' en een week gratis pro, maar ook de download ... ik wil dat je dit wat minder druk maakt"; 2026-w51-upload-duolingo-bijbel)
+
+- Zeg en toon in promovideo's "test je niveau" of "test je bijbelkennis", niet "tussentoets" of "toets": dat klinkt negatief. De slotzin van de stem is "Download de BijbelStudie app gratis." (stem en eindkaart gelijk). (Alex, 23 dec: "Pas 'Tussentoets' aan naar 'test je niveau' of 'test je bijbelkennis' Toets klinkt zo 'negatief'"; "misschien de voice-over aanpassen naar 'Download de BijbelStudie app gratis'"; 2026-w51-upload-saai-tot)
+
 ## Plaatsen
 
 - Het vers van de dag gaat alleen naar Instagram en Facebook, als post. (Alex, 24 okt: "this should ONLY be posted on Instagram and maybe on Facebook")
