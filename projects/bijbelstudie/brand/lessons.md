@@ -27,6 +27,8 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Promovideo's over de lesopbouw volgen het nieuwe leerpad van de app-update (Studie-tab: leerpad met delen en lessen, tussentoets, dagelijks doel, leesreeks), niet de oude vaste volgorde "context, lezen, uitleg, quiz". Som die vijf stappen niet meer op in stem, tekst of caption; toon het pad en een les en zeg alleen wat op het scherm staat. Zodra er nieuwe schermen in `promo/media/` staan, gaan de video's die de oude lesstappen tonen (pad, ctx, lezen, verdieping, quiz) daarmee op de nieuwe leest. (Alex, 23 dec: "de stappen die we nu hebben moet dit waarschijnlijk net iets anders ... zoals de nieuwe leer methode"; "Nu we het nieuwe leerpad hebben, verandert ook de wijze van het leren, dus de 'opbouw' van deze video moet ook iets anders"; 2026-w52-upload-stijl-serif, 2026-w51-upload-foto-zon)
 
+- Promovideo's gebruiken alleen de actuele schermen (`promo/media/`, ververst 23 dec 2026) en het nieuwe app-icoon (teal met kruis en pad, `promo/media/mark.svg`); de eindkaart toont het icoon naast "BijbelStudie". Dit vervangt voor promovideo's de oude omlijnde mark. (Alex, 23 dec: "gebruik nieuwe, geupdate screenshots", "we hebben een nieuw icoontje ... gebruik die!")
+
 - "app" spreekt de stem uit als "ep", ook in "Bijbelapp" en "BijbelStudie app" (`brand/pronunciation.json`, alleen voor de stem; beeldtekst blijft "app"). (Alex, 23 dec: "'app' aan het begin uitspreken als 'ep'"; 2026-w52-upload-stijl-serif)
 
 - Video's over de commentaren citeren ook Calvijn zelf (Alex, 22 dec 2026: "Calvijn-citaat toevoegen"): letterlijk uit `calvijn_nl` (privérepo bijbelapi-data, alleen het korte citaat overnemen), nooit uit het hoofd.

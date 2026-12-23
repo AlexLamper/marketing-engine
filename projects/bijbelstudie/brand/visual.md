@@ -42,4 +42,5 @@ Gradients: banner `linear-gradient(135deg, #0F766E, #0F172A)`, verse `linear-gra
 
 ## Sources of images
 - App screenshots: `assets/screenshots/` in this project - 20 current screens from 21 October 2026, 1170x2391, status bar cropped off (the mockup draws its own). The set in the app repo's `screenshots/app-store-connect-2026-09-18/` is outdated: never use it. `01-start` and `15-profiel` show Alex's own account; crop the invite link if legible.
+- Promo videos (`promo/media/`): the screens Alex sent on 23 December 2026 (status bar cropped) - `pad` path, `ctx` context, `boek` where in the book, `lezen` lesson text, `verdieping` map, `quiz1-3` answered question, `start` home. `mark.svg` is the new app icon.
 - Verse backgrounds: `assets/photos/001-365.jpg` in this project (from the website's `public/images/daytext/`), with a 45-55% black scrim.

@@ -40,6 +40,8 @@ const back=(t,a,d=.5)=>{const x=cl((t-a)/d)-1;return 1+2.7*x*x*x+1.7*x*x};
 const box=(x,y,w,h,css='',inner='')=>el(`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${inner}</div>`);
 const pop=(e,t,a,d=.45)=>{e.style.opacity=cl((t-a)/.12);e.style.transform=`scale(${t<a?0:back(t,a,d)})`};
 const rise=(e,t,a,d=.55)=>{const k=p(t,a,d);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*90}px)`};
+// logo lockup: app icon beside the wordmark
+const lockup=(y,col=INK)=>box(0,y,1080,170,'display:flex;align-items:center;justify-content:center;gap:34px',`<img src="media/mark.svg" style="width:170px;height:170px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.25))"><div class="h" style="font-size:96px;line-height:1;color:${col}">Bijbel<span style="color:${col===INK?'#0D7A66':'#2DBE98'}">Studie</span></div>`);
 const mark=(y,s=200)=>box(540-s/2,y,s,s,`background:url(media/mark.svg) center/contain no-repeat`);
 const wm=(y,col=INK,s=96)=>txt({t:`Bijbel<span style="color:${col===INK?'#0D7A66':'#1F9E80'}">Studie</span>`,y,s,col});
 const btn=(y,label='Download gratis')=>box(220,y,640,136,`border-radius:30px;background:${CT};color:#fff;font:700 52px/136px Inter;text-align:center;overflow:hidden`,label+'<i style="position:absolute;top:0;width:90px;height:136px;background:rgba(255,255,255,.28);transform:skewX(-20deg);left:-200px"></i>');
@@ -54,8 +56,8 @@ const widget=(y,v,r)=>box(90,y,900,860,`border-radius:70px;overflow:hidden;backg
 
 const grad=c=>layer(c);
 const card=(x,y,w,h,css='',inner='')=>box(x,y,w,h,`border-radius:52px;background:#fff;color:${INK};box-shadow:0 30px 80px rgba(0,0,0,.28);overflow:hidden;${css}`,inner);
-function tail(y,line,col=INK,sub='#374151'){const l=line?txt({t:line,y:y+270,s:46,cls:'',col:sub,x:'line-height:1.35'}):null,mk=mark(y,150),wn=wm(y+165,col,80),dy=line?(line.includes('<br>')?150:100):0,b=btn(y+300+dy),bd=badges(y+480+dy),s=site(y+600+dy,col==INK?'#6B7280':'#9CA3AF');
- [mk,wn,b,bd,s,l].forEach(e=>{if(e)e.style.zIndex=20});
- return (t,a)=>{pop(mk,t,a,.6);rise(wn,t,a+.2);if(l)rise(l,t,a+.35);pop(b,t,a+.5);shine(b,t,a+1.4);rise(bd,t,a+.75);rise(s,t,a+.9)}}
+function tail(y,line,col=INK,sub='#374151'){const l=line?txt({t:line,y:y+270,s:46,cls:'',col:sub,x:'line-height:1.35'}):null,lg=lockup(y+40,col),dy=line?(line.includes('<br>')?150:100):0,b=btn(y+300+dy),bd=badges(y+480+dy),s=site(y+600+dy,col==INK?'#6B7280':'#9CA3AF');
+ [lg,b,bd,s,l].forEach(e=>{if(e)e.style.zIndex=20});
+ return (t,a)=>{pop(lg,t,a,.6);if(l)rise(l,t,a+.35);pop(b,t,a+.5);shine(b,t,a+1.4);rise(bd,t,a+.75);rise(s,t,a+.9)}}
 const typed=(s,t,a,cps=18)=>s.slice(0,Math.max(0,Math.floor((t-a)*cps)));
 const types=(s,a,cps=18,g=.7)=>{for(let i=0;i<s.length;i+=2)sx(a+i/cps,'tick',g)};
