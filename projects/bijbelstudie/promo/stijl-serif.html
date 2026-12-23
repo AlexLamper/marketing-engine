@@ -8,7 +8,7 @@ window.VOICE={voice:'daniel',style:'rustig',lines:[
  {t:.3,text:'Zo leer je de Bijbel, stap voor stap.'},
  {t:4.4,text:'Je volgt een leerpad, les voor les.'},
  {t:7.1,text:'Met uitleg bij elk vers.'},
- {t:9.4,text:'Na elk deel volgt een tussentoets.'},
+ {t:9.4,text:'Na elk deel test je je bijbelkennis.'},
  {t:12.0,text:'Zo bouw je elke dag je leesreeks op.'},
  {t:14.9,text:'Lees het met uitleg, in de BijbelStudie app.'}]};
 bg(NIGHT);
@@ -20,7 +20,7 @@ const step=(from,to,img,label,zoomY)=>{const s=scene(from,to,'background:linear-
  up(t=>{if(t<from||t>=to)return;const u=t-from;place(q,mix(330,260,p(t,from,.3))-u*zoomY,1.06+u*.045);pop(l,t,from+.05,.35)})};
 step(4.2,7.0,'ctx','Les voor les',40);step(7.0,9.2,'lezen','Uitleg erbij',60);
 // the path: the mid-test card of a part
-{const s2=scene(9.2,11.9,'background:linear-gradient(180deg,#0E3328,#0C1512)');const q=phoneIn(s2,760,'pad');into(s2,'left:0;top:1120px;width:1080px;height:800px;z-index:5;background:linear-gradient(rgba(12,21,18,0),rgba(12,21,18,.92) 35%,rgba(12,21,18,.96))');const l=into(s2,'left:70px;top:150px;padding:14px 30px;border-radius:99px;background:#0D7A66;color:#fff;font:800 40px Inter;z-index:6','Tussentoets');
+{const s2=scene(9.2,11.9,'background:linear-gradient(180deg,#0E3328,#0C1512)');const q=phoneIn(s2,760,'pad');into(s2,'left:0;top:1120px;width:1080px;height:800px;z-index:5;background:linear-gradient(rgba(12,21,18,0),rgba(12,21,18,.92) 35%,rgba(12,21,18,.96))');const l=into(s2,'left:70px;top:150px;padding:14px 30px;border-radius:99px;background:#0D7A66;color:#fff;font:800 40px Inter;z-index:6','Test je bijbelkennis');
  up(t=>{if(t<9.2||t>=11.9)return;const u=t-9.2;place(q,mix(290,230,p(t,9.2,.5))-u*12,.8+u*.015);pop(l,t,9.25,.35)})}
 // prints piling up
 const d=scene(11.9,14.6,'background:#0C1512');
