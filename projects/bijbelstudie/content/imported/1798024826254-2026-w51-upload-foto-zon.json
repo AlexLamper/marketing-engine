@@ -1,0 +1,17 @@
+{
+  "id": "2026-w51-upload-foto-zon",
+  "week": "2026-W51",
+  "slot": "2026-12-17T09:55:00+01:00",
+  "platforms": ["instagram", "facebook", "tiktok", "youtube"],
+  "caption": "Stel je voor: Duolingo, maar dan voor de Bijbel. Korte lessen, uitleg bij elk vers en quizvragen, en een leesreeks om op te bouwen.\n\nDownload BijbelStudie gratis, of ga naar bijbelstudie.io.",
+  "hashtags": ["#bijbel", "#bijbelstudie", "#bijbelstudeer", "#duolingo", "#geloof", "#leren"],
+  "experiment": {
+    "topic": "app",
+    "note": "Mijn pad promo naar Imprint-voorbeeld, door Alex gevraagd in de chat"
+  },
+  "basedOn": "Leerpad in BijbelStudie",
+  "subject": "stel je voor Duolingo voor de Bijbel",
+  "kind": "reel-upload",
+  "video": "foto-zon.mp4",
+  "coverAt": 1.6
+}
