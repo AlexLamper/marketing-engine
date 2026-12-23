@@ -79,6 +79,8 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 - Na een shot naar de lucht (`sky`) gaat de camera logisch terug omlaag; de achtergrond gaat nooit omhoog en springt dan terug. (Alex, 24 okt: "De achtergrond gaat 'omhoog' maar sprint daarna weer terug ... Gewoon smooth en logisch"; weduwe 0:47)
 - Kaartverhalen hebben een rustig tempo: per scène één gebeurtenis in één of twee korte zinnen (samen hooguit ongeveer 100 tekens; de scène met het vers mag iets langer), liever een zijpad minder dan haasten, en na elke zin even stilte waarin de kaart, de route of het icoon uitloopt voordat de volgende zin begint. Een reis met twee etappes (Karmel - Jizreël - Berseba) wordt twee kaartscènes, elk met zijn eigen korte zin. (Alex, 25 okt: "Rustiger tempo"; 2026-w44-story-elia)
 
+- In een promovideo valt er geen stilte tussen de haak en het eerste echte beeld: de telefoon met het scherm komt binnen terwijl de laatste woorden van de haak nog klinken (ongeveer 0,5 s na het einde van de haak, niet 1 s of meer), en de volgende zin begint direct daarna. Daar klikken mensen weg. Zo ook tussen elke zin en het scherm dat erbij hoort: liever strak dan een gat. (Alex, 23 dec: "'tot ik dit zag' zin en het laten zien van het leerpad zit teveel tijd tussen, dit is zo'n moment dat mensen wegklikken"; 2026-w51-upload-saai-tot)
+
 ## Tekst, verzen en kleuren
 
 - Verzen en accenten in het groenblauw van de app (`#0d9488`), nooit goud of geel. (Alex, 24 okt: "use the green-ish colour from the app")
