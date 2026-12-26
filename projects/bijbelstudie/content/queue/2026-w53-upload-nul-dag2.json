@@ -1,0 +1,29 @@
+{
+  "id": "2026-w53-upload-nul-dag2",
+  "week": "2026-W53",
+  "slot": "2027-01-01T19:30:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "caption": "Dag 2: waar begin je met Bijbellezen? Welk boek zou jij iemand als eerste aanraden?\n\nOns voorstel: begin bij Markus. Het is met 16 hoofdstukken het kortste van de vier evangeliën. Daarna Genesis, en elke dag een psalm erbij. Een vaste volgorde is er niet, dit is een manier om te beginnen.",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbellezen",
+    "#geloof",
+    "#christelijk",
+    "#leren"
+  ],
+  "experiment": {
+    "topic": "markus",
+    "note": "test 28 dec - 10 jan, serie De Bijbel vanaf nul, dag 2; zonder CTA-slotzin; 3D-kast, stem Thomas"
+  },
+  "basedOn": "Markus 1:1 (SV); aantal hoofdstukken en woorden van de vier evangeliën, geteld in de Statenvertaling",
+  "subject": "waar begin je met Bijbellezen: Markus",
+  "kind": "reel-upload",
+  "video": "nul-dag2.mp4",
+  "coverAt": 1.8
+}

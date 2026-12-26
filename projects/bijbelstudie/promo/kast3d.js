@@ -43,7 +43,8 @@ const spineTex = (name, w, h, light) => tex(canvas(160, Math.round(160 * h / w),
   let s = 92; g.font = `700 ${s}px Lora`; const m = g.measureText(name).width, max = H * .7; if (m > max) { s *= max / m; g.font = `700 ${s}px Lora`; } g.fillText(name, 0, 4);
 }));
 
-export function makeKast(parent, names, rows) {
+/** heroIds: books that can come to the front ({ index: leather }); gospels: [index, words] books shown side by side by thickness. */
+export function makeKast(parent, names, rows, { heroIds = { 39: '#7c3b22', 2: '#25402f' }, gospels = [] } = {}) {
   const mk = (z, alpha) => { const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha }); r.setPixelRatio(.8); r.setSize(1080, 1920); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
     Object.assign(r.domElement.style, { position: 'absolute', left: 0, top: 0, zIndex: z }); parent.appendChild(r.domElement); return r; };
   const R = mk(1, false), R2 = mk(3, true); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
@@ -105,7 +106,15 @@ export function makeKast(parent, names, rows) {
     const f = tex(canvas(840, 1200, (q, W, H) => { q.strokeStyle = q.fillStyle = ink; q.lineWidth = 6; q.strokeRect(58, 58, W - 116, H - 116); q.lineWidth = 2; q.strokeRect(74, 74, W - 148, H - 148); q.textAlign = 'center'; q.textBaseline = 'middle';
       q.font = '700 380px Lora'; q.fillText(nr, W / 2, 440); q.fillRect(W / 2 - 90, 690, 180, 6); let s = 142; q.font = `700 ${s}px Lora`; const m = q.measureText(names[i]).width; if (m > 640) { s *= 640 / m; q.font = `700 ${s}px Lora`; } q.fillText(names[i], W / 2, 830); }));
     add(new THREE.PlaneGeometry(w - .04, h - .04), M({ map: f, transparent: true, roughness: .36, metalness: .2 }), 0, 0, d / 2 + .104, g); g.visible = false; return g; };
-  const heroes = { 39: hero(39, '40', '#7c3b22'), 2: hero(2, '3', '#25402f') };
+  const heroes = Object.fromEntries(Object.entries(heroIds).map(([i, c]) => [i, hero(+i, String(+i + 1), c)]));
+  // four books upright, as thick as they are long (words)
+  const GH = 8.4, gTotal = gospels.reduce((n, g) => n + g.words, 0), row4 = new THREE.Group(); s2.add(row4); let gx = -4.7;
+  const stand = gospels.map((g, n) => { const gap = .28, w = (9.4 - gap * (gospels.length - 1)) * g.words / gTotal, o = new THREE.Group(); o.position.set(gx + w / 2, -4.6, 0); gx += w + gap; row4.add(o);
+    const m = M({ color: g.col, map: leatherT, roughness: .5 }); add(bookGeo(w, GH, 2.4, .22), m, 0, 0, 0, o);
+    const c4 = (hh, off, y, mat) => { const p4 = new THREE.PlaneGeometry(w * .92, hh, 10, 1), q = p4.attributes.position; for (let k = 0; k < q.count; k++) { const u = q.getX(k) / (w / 2); q.setZ(k, .23 * (1 - u * u) + off); } p4.computeVertexNormals(); add(p4, mat, 0, y, 0, o); };
+    const bm = M({ color: new THREE.Color(g.col).multiplyScalar(.6), roughness: .5 }); for (const y of [.1, .9]) c4(.16, .06, GH * y, bm);
+    const tm = M({ map: spineTex(g.name, w, GH, isLight(g.col)), transparent: true, roughness: .4 }); c4(GH * .98, .04, GH / 2, tm);
+    return { o, m, tm, bm, c: new THREE.Color(g.col), x: o.position.x, w }; });
   const v = new THREE.Vector3(), green = new THREE.Color('#2dbe98');
   return { books, pitch,
     /** s: { open 0..1.., peek, land, shake:[x,y,r], pull (0 = Bible on the table, 1 = shelf fills the picture), sway, zoom, look, light, books: i -> {in, y, z, br, glow, s}, hero: {i,k,age} } */
@@ -117,8 +126,12 @@ export function makeKast(parent, names, rows) {
       for (const b of books) { const q = s.books(b.i); b.g.visible = q.in > .01; if (!b.g.visible) continue; b.g.position.set(b.base.x, b.base.y + q.y + (1 - Math.min(1, q.in)) * .5, b.base.z + q.z + (1 - Math.min(1, q.in)) * 3.2); b.g.scale.setScalar(q.s || 1); b.g.rotation.z = b.tilt + (1 - Math.min(1, q.in)) * .25;
         b.m.color.copy(b.c).multiplyScalar(q.br); b.bm.color.copy(b.c).multiplyScalar(q.br * .62); b.tm.color.setScalar(Math.min(1.25, .12 + q.br * .9)); b.m.emissiveIntensity = q.glow * .035; }
       R.domElement.style.visibility = 'visible'; if (s.shelf !== false) R.render(scene, cam);
-      R2.domElement.style.visibility = s.hero ? 'visible' : 'hidden'; for (const i in heroes) heroes[i].visible = !!s.hero && s.hero.i == i;
-      if (s.hero) { const g = heroes[s.hero.i], b = books[s.hero.i], k = s.hero.k, c = Math.min(1, k); v.copy(b.g.position).project(cam); const sx = v.x * 30 * Math.tan(17 * Math.PI / 180) * 1080 / 1920, sy = (v.y) * 30 * Math.tan(17 * Math.PI / 180);
-        g.position.set(sx * (1 - c), (sy + .6) * (1 - c) + .75, 0); g.scale.setScalar(.2 + .74 * k + s.hero.age * .012); g.rotation.set(.04 * c, 1.45 * (1 - c) + .36 - s.hero.age * .07, -.05 * c); R2.render(s2, cam2); }
+      // hero: one book, or a list of { i, k, age, x, sc }; four: k per standing book + pick (the one that steps forward)
+      const hs = [].concat(s.hero || []); row4.visible = !!s.four;
+      R2.domElement.style.visibility = hs.length || s.four ? 'visible' : 'hidden'; for (const i in heroes) heroes[i].visible = hs.some(h => h.i == i);
+      for (const h of hs) { const g = heroes[h.i], b = books[h.i], k = h.k, c = Math.min(1, k); v.copy(b.g.position).project(cam); const u = 30 * Math.tan(17 * Math.PI / 180), sx = v.x * u * 1080 / 1920, sy = v.y * u;
+        g.position.set(sx * (1 - c) + (h.x || 0) * c, (sy + .6) * (1 - c) + .75, 0); g.scale.setScalar((.2 + .74 * k + h.age * .012) * (h.sc || 1)); g.rotation.set(.04 * c, 1.45 * (1 - c) + .36 * (h.x > 0 ? -1 : 1) - h.age * .07, -.05 * c + (h.rz || 0)); }
+      if (s.four) stand.forEach((e, n) => { const k = s.four.k[n], up = n === s.four.i ? s.four.pick : 0, dim = 1 - .72 * (n === s.four.i ? 0 : s.four.pick); e.o.position.set(e.x, -4.6 + (1 - k) * 14, up * 3); e.o.rotation.z = (1 - Math.min(1, k)) * .3; e.o.visible = k > 0; e.m.color.copy(e.c).multiplyScalar(dim); e.tm.color.setScalar(dim); e.bm.color.copy(e.c).multiplyScalar(.6 * dim); });
+      if (hs.length || s.four) R2.render(s2, cam2);
     } };
 }

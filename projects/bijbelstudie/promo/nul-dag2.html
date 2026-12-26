@@ -1,15 +1,112 @@
-<!doctype html><meta charset="utf-8"><script>
-window.VOICE={voice:'thomas2',style:'rustig',lines:[
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script><script src="edit.js"></script>
+<script type="importmap">{ "imports": { "three": "../../../node_modules/three/build/three.module.js", "three/addons/": "../../../node_modules/three/examples/jsm/" } }</script>
+<script>
+// Series "De Bijbel vanaf nul", day 2: where to begin reading (Markus). Same bookcase and voice as day 1; no closing
+// CTA line. The kept voice take (voice/nul-dag2.mp3) sets every time; VW = its real word times, so effects hit too.
+window.MUSIC='nul-dag1';window.D=41.6;window.SPLIT=true;
+window.VOICE={voice:'thomas2',take:'nul-dag2',style:'rustig',lines:[
  {t:0.15,text:'Begin niet bij bladzijde één.'},
- {t:2,text:'Dan zit je al snel midden in de wetten.'},
- {t:5,text:'Dag twee. De Bijbel leren kennen, vanaf nul.'},
- {t:8,text:'Begin bij boek eenenveertig. Markus.'},
- {t:12,text:'Waarom Markus?'},
- {t:14,text:'Het is het kortste van de vier boeken over het leven van Jezus.'},
- {t:18,text:'Zestien hoofdstukken. Lees er elke dag één, en na zestien dagen heb je het uit.'},
- {t:24,text:'De eerste zin past precies. Het begin des Evangelies van Jezus Christus.'},
- {t:30,text:'En wat lees je daarna?'},
- {t:32,text:'Dan ga je naar Genesis, waar alles begint.'},
- {t:35,text:'En elke dag een psalm erbij.'},
- {t:38,text:'Dag drie. Het hele Oude Testament, in zestig seconden.'}]};
+ {t:2.45,text:'Dan zit je al snel midden in de wetten.'},
+ {t:4.85,text:'Dag twee. De Bijbel leren kennen, vanaf nul.'},
+ {t:8.51,text:'Begin bij boek eenenveertig. Markus.'},
+ {t:11.8,text:'Waarom Markus?'},
+ {t:13.11,text:'Het is het kortste van de vier boeken over het leven van Jezus.'},
+ {t:17.5,text:'Zestien hoofdstukken. Lees er elke dag één, en na zestien dagen heb je het uit.'},
+ {t:23.5,text:'De eerste zin past precies. Het begin des Evangelies van Jezus Christus.'},
+ {t:29.65,text:'En wat lees je daarna?'},
+ {t:31.1,text:'Dan ga je naar Genesis, waar alles begint.'},
+ {t:34.06,text:'En elke dag een psalm erbij.'},
+ {t:36.75,text:'Dag drie. Het hele Oude Testament, in zestig seconden.'}]};
+window.VW=[{"t":0.15,"dur":1.78,"words":[{"a":0,"b":0.37},{"a":0.43,"b":0.59},{"a":0.65,"b":0.77},{"a":0.82,"b":1.32},{"a":1.39,"b":1.73}]},{"t":2.45,"dur":2.01,"words":[{"a":0.08,"b":0.21},{"a":0.25,"b":0.39},{"a":0.45,"b":0.5},{"a":0.54,"b":0.65},{"a":0.72,"b":1.02},{"a":1.1,"b":1.35},{"a":1.38,"b":1.46},{"a":1.5,"b":1.54},{"a":1.59,"b":1.96}]},{"t":4.85,"dur":3.33,"words":[{"a":0.08,"b":0.32},{"a":0.38,"b":0.91},{"a":0.98,"b":1.09},{"a":1.17,"b":1.5},{"a":1.53,"b":1.77},{"a":1.8,"b":2.38},{"a":2.53,"b":2.8},{"a":2.91,"b":3.27}]},{"t":8.51,"dur":2.93,"words":[{"a":0.08,"b":0.42},{"a":0.48,"b":0.58},{"a":0.64,"b":0.81},{"a":0.94,"b":1.82},{"a":2.02,"b":2.74}]},{"t":11.8,"dur":1.03,"words":[{"a":0.08,"b":0.4},{"a":0.46,"b":0.97}]},{"t":13.11,"dur":4.06,"words":[{"a":0.08,"b":0.23},{"a":0.29,"b":0.36},{"a":0.38,"b":0.46},{"a":0.54,"b":0.93},{"a":0.99,"b":1.1},{"a":1.14,"b":1.2},{"a":1.24,"b":1.47},{"a":1.54,"b":1.88},{"a":2.01,"b":2.32},{"a":2.37,"b":2.45},{"a":2.52,"b":3.05},{"a":3.2,"b":3.39},{"a":3.47,"b":4}]},{"t":17.5,"dur":5.67,"words":[{"a":0.08,"b":0.51},{"a":0.56,"b":1.34},{"a":1.77,"b":1.99},{"a":2.04,"b":2.1},{"a":2.22,"b":2.51},{"a":2.55,"b":2.7},{"a":2.79,"b":3.19},{"a":3.28,"b":3.39},{"a":3.41,"b":3.48},{"a":3.54,"b":3.93},{"a":3.98,"b":4.51},{"a":4.75,"b":4.96},{"a":5.03,"b":5.1},{"a":5.12,"b":5.25},{"a":5.31,"b":5.61}]},{"t":23.5,"dur":5.67,"words":[{"a":0.08,"b":0.2},{"a":0.25,"b":0.5},{"a":0.53,"b":0.68},{"a":0.76,"b":1.03},{"a":1.09,"b":1.75},{"a":1.87,"b":2.02},{"a":2.06,"b":2.55},{"a":2.88,"b":3.07},{"a":3.15,"b":4.02},{"a":4.36,"b":4.55},{"a":4.63,"b":4.95},{"a":5.03,"b":5.61}]},{"t":29.65,"dur":1.16,"words":[{"a":0.08,"b":0.21},{"a":0.23,"b":0.36},{"a":0.42,"b":0.58},{"a":0.63,"b":0.67},{"a":0.72,"b":1.11}]},{"t":31.1,"dur":2.69,"words":[{"a":0.08,"b":0.23},{"a":0.29,"b":0.42},{"a":0.47,"b":0.54},{"a":0.58,"b":0.71},{"a":0.78,"b":1.5},{"a":1.55,"b":1.7},{"a":1.8,"b":2.09},{"a":2.16,"b":2.62}]},{"t":34.06,"dur":2.26,"words":[{"a":0.08,"b":0.23},{"a":0.35,"b":0.65},{"a":0.7,"b":0.98},{"a":1.25,"b":1.37},{"a":1.42,"b":1.75},{"a":1.81,"b":2.2}]},{"t":36.75,"dur":3.98,"words":[{"a":0.08,"b":0.3},{"a":0.34,"b":0.77},{"a":1.08,"b":1.24},{"a":1.3,"b":1.58},{"a":1.64,"b":1.85},{"a":1.89,"b":2.65},{"a":2.75,"b":2.91},{"a":2.98,"b":3.35},{"a":3.41,"b":3.92}]}];
+bg('#120c08');
+const N=['Genesis','Exodus','Leviticus','Numeri','Deuteronomium','Jozua','Richteren','Ruth','1 Samuël','2 Samuël','1 Koningen','2 Koningen','1 Kronieken','2 Kronieken','Ezra','Nehemia','Esther','Job','Psalmen','Spreuken','Prediker','Hooglied','Jesaja','Jeremia','Klaagliederen','Ezechiël','Daniël','Hosea','Joël','Amos','Obadja','Jona','Micha','Nahum','Habakuk','Zefanja','Haggaï','Zacharia','Maleachi',
+ 'Mattheüs','Markus','Lukas','Johannes','Handelingen','Romeinen','1 Korinthe','2 Korinthe','Galaten','Efeze','Filippenzen','Kolossenzen','1 Thessalonicenzen','2 Thessalonicenzen','1 Timotheüs','2 Timotheüs','Titus','Filemon','Hebreeën','Jakobus','1 Petrus','2 Petrus','1 Johannes','2 Johannes','3 Johannes','Judas','Openbaring'];
+const ROW=[[0,13],[13,26],[26,39],[39,52],[52,66]];
+const wrap=box(0,0,1080,1920,'');let K;
+// words per gospel counted in the Statenvertaling (data/statenvertaling): Markus is the shortest
+window.READY=(async()=>{await Promise.all([...document.fonts].map(f=>f.load()));K=(await import('./kast3d.js')).makeKast(wrap,N,ROW,{heroIds:{0:'#8b5330',2:'#25402f',40:'#6a231d',18:'#cdb98d'},
+ gospels:[{name:'Mattheüs',words:22049,col:'#46301f'},{name:'Markus',words:14129,col:'#6a231d'},{name:'Lukas',words:24055,col:'#25402f'},{name:'Johannes',words:17959,col:'#8b5330'}]})})();
+const V=i=>window.VOICE.lines[i].t;
+const top_=box(0,0,1080,1920,'z-index:20;pointer-events:none');
+const big=(y,s,z,c='#fff')=>slam(top_,y,s,z,c);
+const a1=big(150,'BEGIN NIET',160),a2=big(300,'BIJ BLADZIJDE 1',118,LIME);
+const stamp=into(top_,'left:190px;top:790px;width:700px;text-align:center;font:900 128px/1 Inter;letter-spacing:-.03em;color:#f1e9d8;border:14px solid #f1e9d8;border-radius:26px;padding:30px 0;background:rgba(122,31,26,.92);box-shadow:0 30px 70px rgba(0,0,0,.55)','NOG NIET');
+const g1=big(560,'DAG 2',330),g2=big(900,'DE BIJBEL VANAF NUL',80,LIME);
+const num=into(top_,'left:0;width:1080px;top:150px;text-align:center;font:900 140px/1 Inter;letter-spacing:-.05em;color:#fff');
+const law=Array.from({length:14},(_,i)=>into(top_,`left:${[18,838,120,700,420][i%5]+rnd(i)*40}px;top:${440+(i*211)%860}px;width:236px;height:112px;border-radius:5px 9px 6px 8px;background:radial-gradient(90% 90% at 30% 20%,#f6ebcb,#dcc797);box-shadow:0 18px 40px rgba(0,0,0,.6);padding:22px;opacity:0`,[88,64,76].map(w=>`<i style="display:block;height:10px;margin-bottom:16px;border-radius:5px;background:rgba(74,42,24,.55);width:${w-(i*7)%30}%"></i>`).join('')));
+const w1=big(118,'WAAROM',156),w2=big(268,'MARKUS?',156,LIME);
+const k1=big(160,'HET KORTSTE',148),k2=into(top_,'left:0;width:1080px;top:322px;text-align:center;font:700 50px/1.2 Inter;color:#f1e9d8','aantal hoofdstukken');
+const GT=[22049,14129,24055,17959],CH=[28,16,24,21];let cx=0;const px=GT.map(w=>{const W=(9.4-.84)*w/78192,c=-4.7+cx+W/2;cx+=W+.28;return 540+c/(30*Math.tan(17*Math.PI/180)*1080/1920)*540});
+const ch=CH.map((n,i)=>into(top_,`left:${px[i]-130}px;width:260px;top:${i==1?400:424}px;text-align:center;font:900 ${i==1?112:84}px/1 Inter;letter-spacing:-.04em;color:${i==1?LIME:'#fff'}`,String(n)));
+// the reading sheet: sixteen days on old paper
+const old=(k)=>`background:radial-gradient(120% 90% at ${k?70:25}% 20%,rgba(255,250,232,.9),transparent 60%),radial-gradient(60% 40% at ${k?15:90}% 95%,rgba(120,78,36,.42),transparent 70%),radial-gradient(40% 30% at ${k?95:5}% 5%,rgba(120,78,36,.3),transparent 70%),#e6d5ae;box-shadow:0 50px 90px rgba(0,0,0,.6),inset 0 0 60px rgba(120,78,36,.35)`;
+const pg=box(0,0,1080,1920,'z-index:22');
+const sheet=into(pg,`left:110px;top:330px;width:860px;height:1090px;border-radius:8px 16px 10px 14px;${old(0)};color:#3a2415`,`<div style="text-align:center;font:700 96px/1 Lora;color:#6a231d;margin-top:54px">Markus</div><div style="text-align:center;font:600 38px/1.3 Inter;opacity:.8;margin-top:14px">1 hoofdstuk per dag</div>`);
+const day=Array.from({length:16},(_,i)=>into(sheet,`left:${56+(i%4)*190}px;top:${270+Math.floor(i/4)*196}px;width:178px;height:178px;border-radius:16px;border:4px solid rgba(74,42,24,.45);font:700 74px/170px Lora;text-align:center;color:#4a2a18`,`${i+1}<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%"><path d="M22 54 L43 75 L80 26" fill="none" stroke="#0D7A66" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="100"/></svg>`));
+const done=big(140,'UIT IN 16 DAGEN',112);done.style.zIndex=30;
+// the first sentence of Markus, Statenvertaling
+const vs=into(pg,`left:80px;top:500px;width:920px;height:720px;border-radius:8px 16px 10px 14px;${old(1)};color:#3a2415;padding:80px 76px`,`<div style="font:700 60px/1 Lora;color:#6a231d">Markus 1:1</div><div class="vt" style="font:italic 500 82px/1.36 LoraI;margin-top:60px"></div>`);
+const VT='Het begin des Evangelies van JEZUS CHRISTUS, den Zone Gods.'.split(' ');vs.querySelector('.vt').innerHTML=VT.map((w,i)=>`<span style="${i<2?'background:linear-gradient(#9fdcc5,#9fdcc5) no-repeat 0 60%/0% 62%;':''}">${w}</span>`).join(' ');const sp=[...vs.querySelectorAll('.vt span')];
+const v1=big(180,'DE EERSTE ZIN',128);
+const n1=big(560,'EN WAT LEES',150),n2=big(740,'JE DAARNA?',182,LIME);
+const r1=big(170,'DAN GENESIS',146),r2=big(170,'+ ELKE DAG EEN PSALM',88);
+const e1=big(560,'DAG 3',330),e2=into(top_,'left:60px;width:960px;top:910px;text-align:center;font:700 62px/1.25 Inter;color:#DCEEE5','Het hele Oude Testament<br>in 60 seconden');
+const mk=mark(1150,120),wn=wm(1292,'#fff',62);[mk,wn].forEach(e=>e.style.zIndex=23);
+const inOut=x=>{x=clamp(x);return x*x*(3-2*x)};
+const only=(es,on)=>es.forEach(e=>e.style.display=on?'':'none');
+const T={niet:said(0,/niet/),wet:said(1,/wetten/),m:said(3,/Markus/),kort:said(5,/kortste/),vier:said(5,/vier/),z:said(6,/Zestien/),lees:said(6,/Lees/),uit:said(6,/uit\./),begin:said(7,/^begin/),gen:said(9,/Genesis/),psalm:said(10,/psalm/)};
+up(t=>{if(!K)return;
+ const L=i=>(i===0||t>=V(i)-.08)&&t<(i<11?V(i+1)-.08:99);
+ only([a1,a2],L(0));a1.at(t,-.3);a2.at(t,said(0,/bladzijde/)-.1);
+ const st=T.niet+.95;only([stamp],t>=st&&L(0));{const k=ez((t-st)/.2);stamp.style.transform=`rotate(-9deg) scale(${mix(2.4,1,k)})`;stamp.style.opacity=clamp((t-st)/.05)}
+ only(law,L(1));law.forEach((e,i)=>{const a=V(1)+.75+i*.075;e.style.opacity=clamp((t-a)/.06);e.style.transform=`translateY(${(1-ez((t-a)/.3))*-260}px) rotate(${(rnd(i*3)-.5)*26}deg)`});
+ only([g1,g2],L(2));g1.at(t,V(2)-.08);g2.at(t,said(2,/Bijbel/)-.1);
+ // along the shelf to book 41
+ let run=-1;const ra=V(3)+.05;if(L(1))run=Math.min(2,Math.floor((t-V(1))/.22));if(L(3)){const k=clamp((t-ra)/(T.m-ra-.12));run=Math.min(40,Math.floor((1-Math.pow(1-k,1.7))*40.99))}
+ only([num],L(3)||L(1));num.textContent='Boek '+(run+1);num.style.transform=`scale(${1+.16*Math.max(0,1-Math.abs(t-T.m)/.16)})`;
+ only([w1,w2],L(4));w1.at(t,said(4,/Waarom/)-.05);w2.at(t,said(4,/Markus/)-.05);
+ only([k1,k2,...ch],L(5));k1.at(t,T.kort-.1);k2.style.opacity=p(t,T.vier-.1,.3);const inn=CH.map((_,i)=>back(t,V(5)-.05+i*.13,.5)*(t>=V(5)-.05+i*.13?1:0)),pick=ez((t-T.vier-.45)/.4);
+ ch.forEach((e,i)=>{pop(e,t,T.vier+i*.1);if(i!=1)e.style.color=`rgba(255,255,255,${1-.55*pick})`});
+ // sixteen days
+ pg.style.display=L(6)||L(7)?'':'none';only([sheet,done],L(6));{const k=p(t,V(6)-.08,.4);sheet.style.transform=`translateY(${(1-k)*1100}px) rotate(${mix(5,-1.2,k)}deg) scale(${1+(t-V(6))*.006})`}
+ const da=T.lees+.1,dz=T.uit-.25;day.forEach((e,i)=>{const s0=V(6)+.1+i*.045;e.style.opacity=clamp((t-s0)/.1);e.style.transform=`scale(${t<s0?0:back(t,s0,.3)})`;const a=da+(dz-da)*Math.pow(i/15,.8),k=ez((t-a)/.18);e.querySelector('path').style.strokeDashoffset=100*(1-k);e.style.background=`rgba(45,190,152,${.24*k})`});done.at(t,T.uit-.1);
+ only([vs,v1],L(7));v1.at(t,V(7)-.05);{const k=p(t,V(7)+.25,.45);vs.style.transform=`translateY(${(1-k)*1200}px) rotate(${mix(-5,1,k)}deg) scale(${1+.03*clamp((t-V(7))/6)})`}
+ {const ws=words(7).slice(5);sp.forEach((e,i)=>{const a=i<ws.length?ws[i].a:ws[ws.length-1].b+(i-ws.length)*.12;e.style.opacity=.16+.84*clamp((t-a)/.1)});const h=ez((t-T.begin-.45)/.45)*100;sp[0].style.backgroundSize=sp[1].style.backgroundSize=h+'% 62%'}
+ only([n1,n2],L(8));n1.at(t,V(8)-.05);n2.at(t,said(8,/daarna/)-.08);
+ only([r1],L(9));r1.at(t,T.gen-.1);only([r2],L(10));r2.at(t,V(10)-.05);
+ const e_=L(11);only([e1,e2,mk,wn],e_);e1.at(t,V(11)-.08);e2.style.opacity=p(t,said(11,/Het/)-.1,.3);pop(mk,t,V(11)+2);rise(wn,t,V(11)+2.1);
+ // ---- shelf and books
+ const back0=inOut((t-st-.45)/.35);   // Genesis goes back after the stamp
+ stamp.style.opacity=stamp.style.opacity*(1-back0);
+ const blur=L(0)||L(2)||L(4)||L(5)||L(6)||L(7)||L(8)||L(9)||L(10)||e_||(L(1)&&t>V(1)+.62)||(L(3)&&t>=T.m);
+ const state=i=>{let z=0,s=1,y=0,br=1,glow=0;
+  if(L(0)&&i===0)br=.1;
+  if(L(1)||L(3)){br=i<run?.42:i===run?1.6:.2;if(i===run){z=1.1;s=1.1;y=.05;glow=1.6}else if(i<run)z=.5*Math.max(0,1-(run-i)/4)}
+  if(L(8)||L(11))br=.25+1.1*Math.max(0,Math.sin(t*9+rnd(i)*40)-.72)*3;
+  return{in:1,y,z,s,br,glow}};
+ const H=(i,a,o={})=>({i,k:back(t,a,.5),age:t-a,...o});
+ let hero=null,four=null;
+ if(L(0)){const k=back(t,-.42,.62)*(1-back0);hero=back0<1?[{i:0,k:Math.max(.001,k),age:t,rz:t>st?Math.sin((t-st)*60)*.05*Math.max(0,1-(t-st)/.3):Math.sin(t*2.2)*.02}]:null}
+ else if(L(1)&&t>V(1)+.62)hero=[H(2,V(1)+.62)];
+ else if(L(3)&&t>=T.m-.05||L(4))hero=[H(40,T.m-.05)];
+ else if(L(5))four={k:inn,i:1,pick};
+ else if(L(9))hero=[H(0,T.gen-.15)];
+ else if(L(10)){const m=inOut((t-V(10))/.45);hero=[{i:0,k:1,age:.6,x:-2.5*m,sc:mix(1,.76,m)}];if(t>T.psalm-.2)hero.push(H(18,T.psalm-.2,{x:2.5,sc:.76}))}
+ const rb=run>=0&&L(3)?K.books[run]:null;
+ K.draw({open:1,peek:0,glow:0,land:1,pull:1,shake:[0,0,0],sway:Math.sin((t+2)*.5),zoom:rb?.2:.04,look:rb?[rb.base.x*.12,0]:[0,0],light:L(8)||e_?.8:1,books:state,shelf:!(L(6)&&t>V(6)+.4||L(7)),hero,four});
+ wrap.firstElementChild.style.filter=blur?`blur(${L(2)||L(8)||e_?9:7}px) brightness(${L(6)||L(7)?.4:.5})`:'';
+});
+captions({y:1500,s:60,skip:[0,2,4,8,11],plate:'rgba(14,9,6,.8)'});
+{const w0=ups.length;watermark(V(11)-.1);const w=ups[w0],e=S.lastElementChild;ups[w0]=t=>{w(t);if(t<3.4)e.style.display='none'}}
+vignette();grain(.07);flashes([V(2)-.08,V(6)-.08,V(8)-.08],.3);
+sx(0,'whoosh',.9);sx(.12,'boom',.8);sx(said(0,/bladzijde/)-.1,'hit',.7);sx(T.niet+.95,'thud',1);sx(T.niet+.97,'boom',.7);sx(T.niet+1.4,'whoosh',.7);
+[0,.22,.44].forEach(a=>sx(V(1)+a,'tick',.9));sx(V(1)+.62,'hit',.9);for(let i=0;i<14;i++)sx(V(1)+.75+i*.075,'paper',.55);
+sx(V(2)-.08,'boom',.9);sx(said(2,/Bijbel/)-.1,'hit',.6);
+{const a=V(3)+.05,z=T.m-.12;for(let i=0;i<20;i++)sx(a+(z-a)*Math.pow(i/20,1.25),'tick',.8);sx(T.m-.05,'boom',.9);sx(T.m+.05,'correct',.6)}
+sx(V(4)-.05,'hit',.8);sx(said(4,/Markus/)-.05,'hit',.8);[0,1,2,3].forEach(i=>sx(V(5)+.2+i*.13,'thud',.7));[0,1,2,3].forEach(i=>sx(T.vier+i*.1,'pop',.5));sx(T.vier+.45,'whoosh',.6);
+sx(V(6)-.08,'paper',1);{const da=T.lees+.1,dz=T.uit-.25;for(let i=0;i<16;i++)sx(da+(dz-da)*Math.pow(i/15,.8),'tick',.9)}sx(T.uit-.1,'correct',.8);sx(T.uit-.1,'hit',.7);
+sx(V(7)+.25,'paper',1);sx(T.begin+.45,'whoosh',.4);sx(V(8)-.35,'suck',.6);sx(V(8)-.05,'hit',.9);sx(said(8,/daarna/)-.08,'hit',.8);
+sx(T.gen-.15,'whoosh',.7);sx(T.gen-.05,'boom',.7);sx(V(10),'whoosh',.5);sx(T.psalm-.2,'pop',.9);sx(V(11)-.08,'boom',1);sx(V(11)+2,'pop',.7);
+film();
 </script>
