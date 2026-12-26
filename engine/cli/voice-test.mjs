@@ -75,7 +75,7 @@ export async function voiceTakes(name) {
   if (!voiceKey || !lines.length) throw new Error(`no window.VOICE lines in ${name}.html`);
   const script = lines.slice(0, -1).join('\n\n') + '\n\n<break time="0.9s" />\n\n' + lines.at(-1), voice = resolveVoice(voiceKey), stamp = Date.now();
   const steady = v2, open = { ...v2, stability: 0.4 }, loose = { ...v2, stability: 0.32, style: 0.3 };
-  const takes = [[steady, 101], [steady, 202], [steady, 303], [open, 11], [open, 404], [open, 505], [loose, 11], [loose, 606]];
+  const takes = [[steady, 202], [open, 404], [open, 11], [open, 707], [open, 808], [open, 909], [loose, 606]];   // 0.4 rose best on Thomas (day 1)
   const budget = await elevenlabsBudget(); console.log(`TAKES ${takes.length} x ${script.length} characters, left this month: ${budget?.left ?? 'unknown'}`);
   if (budget && budget.left < takes.length * script.length * 3) throw new Error('too little voice budget left for a test');
   for (const [i, [voice_settings, seed]] of takes.entries()) {
