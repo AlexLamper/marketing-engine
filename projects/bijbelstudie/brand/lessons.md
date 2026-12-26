@@ -42,6 +42,8 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 - Het woord in een reactie-oproep is altijd "BIJBEL" ("Reageer BIJBEL"), in elke video; geen ander woord zoals 2027 of APP. (Alex, 26 dec: "maak het woord dan wel iets zoals 'Bijbel' want dat past gwn bij de app en de videos")
 - Reels gaan op Instagram als trial reel (`instagramTrial` in project.json): eerst naar niet-volgers, daarna deelt Instagram ze vanzelf als ze goed lopen. Vergelijk trials alleen met andere trials. (Alex, 26 dec: "kunnen we 'trial reels' proberen? Dat wil ik namelijk wel doen")
 
+- De serie "De Bijbel vanaf nul": script en montage van dag 1 zijn goedgekeurd en zijn het voorbeeld voor de volgende dagen. De voorwerpen (Bijbel, kast, boeken) zijn echt en ruimtelijk: hout, leer en papier in natuurlijke kleuren met warm licht (three.js), geen platte groene CSS-vormen. Groen blijft alleen voor accentwoorden, logo en gloed. De stem is niet Daniel; Alex kiest hem uit de stemmentest. (Alex, 26 dec: "Andere stem en andere visualisaties voor de boeken, de kast etc... qua script en editing style is het goed"; 2026-w53-upload-nul-dag1)
+
 ## Verhaal en script
 
 - Eén verteller per video, met een van de twee standaardstemmen (`male` of `female`). Pas als er meerdere mensen spreken, mogen ook stemmen uit de testset meedoen. (Alex, 24 okt: "only use those if there is 1 person speaking")

@@ -8,7 +8,7 @@ import { writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { project } from '../project.mjs';
-import { resolveVoice } from '../tts/index.mjs';
+import { resolveVoice, voiceLibrary, synthesize } from '../tts/index.mjs';
 import { upload } from '../storage/index.mjs';
 
 const Q = 'Als God alles al weet, waarom zou je dan nog bidden?';
@@ -34,6 +34,19 @@ const ROUND1 = [
   ['v3-natural', 'eleven_v3', { stability: 0.5, similarity_boost: 0.8, use_speaker_boost: true }, 'den-genen'],
   ['v3-robust', 'eleven_v3', { stability: 1.0, similarity_boost: 0.8, use_speaker_boost: true }, 'den-genen'],
 ];
+
+/** Filter "voice-test-all": the same lines by every voice the project can use, so Alex can pick one (26 Dec). */
+const CAST = 'Dit is geen boek. Het is een kast, met zesenzestig boeken. Dag één. De Bijbel leren kennen, vanaf nul. Dus waar begin je dan wel??';
+export async function castTest() {
+  const stamp = Date.now();
+  const all = [{ key: 'male', name: 'standaard man' }, { key: 'female', name: 'standaard vrouw' }, ...voiceLibrary()];
+  for (const v of all) {
+    try {
+      const file = join(tmpdir(), `cast-${v.key}.mp3`); writeFileSync(file, (await synthesize(CAST, v.key, { style: 'rustig', seed: 11 })).audio);
+      console.log(`CAST ${v.key} | ${v.name || ''} | ${v.gender || ''} | ${await upload(file, `${project().id}/samples/voice-test/${stamp}-cast-${v.key}.mp3`)}`);
+    } catch (e) { console.log(`CAST ${v.key} | failed: ${e.message.slice(0, 160)}`); }
+  }
+}
 
 export async function voiceTest(voiceKey = 'male', round = '3') {   // round: the latest unless asked
   const VARIANTS = { 1: ROUND1, 2: ROUND2, 3: ROUND3 }[round] || ROUND3;
