@@ -4,11 +4,12 @@
 // Run through the Samples workflow with filter "voice-test" (render-samples.mjs hands over to this file).
 // Costs about 200 ElevenLabs characters per variant.
 import '../env.mjs';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { project } from '../project.mjs';
-import { resolveVoice, voiceLibrary, synthesize } from '../tts/index.mjs';
+import { resolveVoice, voiceLibrary, synthesize, elevenlabsBudget } from '../tts/index.mjs';
+import { speakable, pronunciations } from '../render/render.mjs';
 import { upload } from '../storage/index.mjs';
 
 const Q = 'Als God alles al weet, waarom zou je dan nog bidden?';
@@ -62,5 +63,27 @@ export async function voiceTest(voiceKey = 'male', round = '3') {   // round: th
     const audio = Buffer.from(await r.arrayBuffer()); const file = join(tmpdir(), `vt-${name}.mp3`); writeFileSync(file, audio);
     console.log(`${name}: ${await upload(file, `${project().id}/samples/voice-test/${stamp}-${name}.mp3`)}`);
     // (speech-to-text: the studio key lacks that permission; transcribe the uploaded takes elsewhere)
+  }
+}
+
+/** Filter "voice-takes-<promo name>": the whole script of an own video voiced several times by its own voice, each
+ *  take uploaded with its timings, so the one whose questions rise well can be kept (window.VOICE.take, promo/voice/).
+ *  26 Dec, Alex: "de vraagzinnen klinken niet goed omdat de stem niet correct omhoog gaat". */
+export async function voiceTakes(name) {
+  const html = readFileSync(join(project().dir, 'promo', `${name}.html`), 'utf8');
+  const voiceKey = html.match(/window\.VOICE=\{voice:'([^']+)'/)?.[1], lines = [...(html.match(/window\.VOICE=[\s\S]*?\]\}/)?.[0] || '').matchAll(/text:'([^']+)'/g)].map(m => speakable(m[1], pronunciations()));
+  if (!voiceKey || !lines.length) throw new Error(`no window.VOICE lines in ${name}.html`);
+  const script = lines.slice(0, -1).join('\n\n') + '\n\n<break time="0.9s" />\n\n' + lines.at(-1), voice = resolveVoice(voiceKey), stamp = Date.now();
+  const steady = v2, open = { ...v2, stability: 0.4 }, loose = { ...v2, stability: 0.32, style: 0.3 };
+  const takes = [[steady, 101], [steady, 202], [steady, 303], [open, 11], [open, 404], [open, 505], [loose, 11], [loose, 606]];
+  const budget = await elevenlabsBudget(); console.log(`TAKES ${takes.length} x ${script.length} characters, left this month: ${budget?.left ?? 'unknown'}`);
+  if (budget && budget.left < takes.length * script.length * 3) throw new Error('too little voice budget left for a test');
+  for (const [i, [voice_settings, seed]] of takes.entries()) {
+    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice.id}/with-timestamps?output_format=mp3_44100_128`, { method: 'POST', headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ text: script, model_id: 'eleven_multilingual_v2', voice_settings, seed }) });
+    if (!r.ok) { console.log(`TAKE ${i} | ElevenLabs ${r.status} ${(await r.text()).slice(0, 200)}`); continue; }
+    const j = await r.json(), mp3 = join(tmpdir(), `take-${i}.mp3`), json = join(tmpdir(), `take-${i}.json`);
+    writeFileSync(mp3, Buffer.from(j.audio_base64, 'base64')); writeFileSync(json, JSON.stringify({ voice: voiceKey, settings: voice_settings, seed, script, alignment: j.alignment }));
+    const at = `${project().id}/samples/voice-test/${stamp}-${name}-take${i}`;
+    console.log(`TAKE ${i} | ${voice_settings.stability}/${voice_settings.style} seed ${seed} | ${await upload(mp3, `${at}.mp3`)} | ${await upload(json, `${at}.json`)}`);
   }
 }

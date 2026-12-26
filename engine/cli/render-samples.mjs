@@ -16,6 +16,7 @@ if (filter === 'voice-test') {   // compare voice models/settings on a few lines
   if (d) await (await import('../db.mjs')).close();
   process.exit(0);
 }
+if (filter.startsWith('voice-takes-')) { await (await import('./voice-test.mjs')).voiceTakes(filter.slice(12)); if (d) await (await import('../db.mjs')).close(); process.exit(0); }
 if (filter === 'voice-test-all') { await (await import('./voice-test.mjs')).castTest(); if (d) await (await import('../db.mjs')).close(); process.exit(0); }
 const dir = project().paths.samples;
 const files = existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.json') && (!filter || f.includes(filter))) : [];
