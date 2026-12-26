@@ -378,7 +378,10 @@ async function uploadedVideo(spec, dir, shared, say) {
   if (existsSync(html)) {
     const browser = shared || await launch();
     // window.VOICE of the source: lines at fixed seconds, one voice take (the same machinery as every reel)
-    const voice = (v, work) => voiceClips({ id: spec.id, kind: spec.kind, voice: v.voice || 'male', voiceStyle: v.style || 'rustig' }, v.lines.map(l => ({ text: l.text })), work, say || synthesize);
+    // VOICE.take: an approved take kept beside the source (promo/voice/<take>.mp3 + .json with its timings) instead of
+    // a new one from ElevenLabs (26 Dec: the take whose questions rise well, picked with "voice-takes-<name>")
+    const kept = v => { const f = join(dirname(html), 'voice', String(v.take).replace(/[^a-z0-9-]/g, '')); return async () => ({ audio: readFileSync(`${f}.mp3`), alignment: JSON.parse(readFileSync(`${f}.json`, 'utf8')).alignment, cached: true }); };
+    const voice = (v, work) => voiceClips({ id: spec.id, kind: spec.kind, voice: v.voice || 'male', voiceStyle: v.style || 'rustig' }, v.lines.map(l => ({ text: l.text })), work, v.take ? kept(v) : say || synthesize);
     try { notes.push(...(await renderPromo(browser, html, media, { voice })).notes); } finally { if (!shared) await browser.close(); }
   } else {
     const src = join(project().paths.content, 'uploads', spec.video);
