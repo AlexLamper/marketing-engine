@@ -49,7 +49,7 @@ const done=big(140,'UIT IN 16 DAGEN',112);done.style.zIndex=30;
 const vs=into(pg,`left:80px;top:500px;width:920px;height:720px;border-radius:8px 16px 10px 14px;${old(1)};color:#3a2415;padding:80px 76px`,`<div style="font:700 60px/1 Lora;color:#6a231d">Markus 1:1</div><div class="vt" style="font:italic 500 82px/1.36 LoraI;margin-top:60px"></div>`);
 const VT='Het begin des Evangelies van JEZUS CHRISTUS, den Zone Gods.'.split(' ');vs.querySelector('.vt').innerHTML=VT.map((w,i)=>`<span style="${i<2?'background:linear-gradient(#9fdcc5,#9fdcc5) no-repeat 0 60%/0% 62%;':''}">${w}</span>`).join(' ');const sp=[...vs.querySelectorAll('.vt span')];
 const v1=big(180,'DE EERSTE ZIN',128);
-const n1=big(560,'EN WAT LEES',150),n2=big(740,'JE DAARNA?',182,LIME);
+const n1=big(560,'EN WAT LEES',150),n2=big(740,'JE DAARNA?',150,LIME);
 const r1=big(170,'DAN GENESIS',146),r2=big(170,'+ ELKE DAG EEN PSALM',88);
 const e1=big(560,'DAG 3',330),e2=into(top_,'left:60px;width:960px;top:910px;text-align:center;font:700 62px/1.25 Inter;color:#DCEEE5','Het hele Oude Testament<br>in 60 seconden');
 const mk=mark(1150,120),wn=wm(1292,'#fff',62);[mk,wn].forEach(e=>e.style.zIndex=23);
