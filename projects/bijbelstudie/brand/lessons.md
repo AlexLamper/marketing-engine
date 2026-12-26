@@ -37,6 +37,8 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Video's over de commentaren citeren ook Calvijn zelf (Alex, 22 dec 2026: "Calvijn-citaat toevoegen"): letterlijk uit `calvijn_nl` (privérepo bijbelapi-data, alleen het korte citaat overnemen), nooit uit het hoofd.
 
+- Test 28 dec 2026 - 10 jan 2027 (Alex, 26 dec, gekozen in de chat): eigen video's in zes formats (De Bijbel vanaf nul, nieuw kaartverhaal, speel de app, reageer 2027, twee telefoons, quiz). In deze test: geen gesproken slotzin "lees het met uitleg, in de BijbelStudie app" en geen volle eindkaart, alleen klein icoon + naam; het nieuwe kaartverhaal mag sneller dan de rustige versie (die blijft bestaan); reels met stem (Daniel) mogen weer. Geen logo of appnaam in de eerste drie seconden, elke 2-3 seconden iets nieuws in beeld. Bron van de serie: `promo/nul-dag1.html`.
+
 ## Verhaal en script
 
 - Eén verteller per video, met een van de twee standaardstemmen (`male` of `female`). Pas als er meerdere mensen spreken, mogen ook stemmen uit de testset meedoen. (Alex, 24 okt: "only use those if there is 1 person speaking")

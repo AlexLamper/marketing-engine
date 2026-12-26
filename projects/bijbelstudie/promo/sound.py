@@ -109,7 +109,8 @@ STY={ # bpm, chords (midi), layers
  'stijl-dossier':(92,[[50,53,57],[46,50,53],[43,46,50],[45,49,52]]),
  'stijl-serif':(82,[[57,60,64,67],[53,57,60,64],[48,55,60,64],[55,59,62,67]]),
  'stijl-radar':(100,[[52,55,59],[48,52,55],[55,59,62],[50,54,57]]),
- 'stijl-collage':(112,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]])}
+ 'stijl-collage':(112,[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]),
+ 'nul-dag1':(96,[[50,57,62],[46,53,58],[53,57,60],[48,55,60]])}
 def music(name,D):
     base=ALIAS.get(name,name); bpm,ch=STY[name]; b=60/bpm; x=np.zeros(int(D*SR)+SR*2); bar=4*b
     for n in range(int(D/bar)+1):
@@ -184,6 +185,10 @@ def music(name,D):
                 if i%2==0: mixat(x,kick(),t0+i*b/2,.3)
                 else: mixat(x,hat(),t0+i*b/2,.08)
             mixat(x,clap(),t0+b,.08); mixat(x,clap(),t0+3*b,.08)
+        if base=='nul-dag1':   # curious: soft pulse, plucked question-and-answer figure
+            for i in range(4): mixat(x,kick(),t0+i*b,.2); mixat(x,pluck(c[0]-12,.45,8,.15),t0+i*b,.16)
+            for i,k in enumerate([0,2,1,2,0,1,2,1]): mixat(x,pluck(c[k]+12,.45,9,.25),t0+i*b/2,.09)
+            mixat(x,marimba(c[(n+1)%3]+24),t0+b*2.5,.07); mixat(x,hat(),t0+b*1.5,.04); mixat(x,hat(),t0+b*3.5,.04)
         if base=='vers-bewaren':
             for i,k in enumerate([0,2,1,2,1,2]): mixat(x,guitar(c[k%len(c)]+(-12 if i==0 else 0),1.6),t0+i*b*.66,.15)
             mixat(x,bell(hz(c[1]+24),2.0,2.0,((1,1),(2,.15))),t0+b*2.6,.05)

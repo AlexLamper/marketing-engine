@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><div id="s"></div>
+<script src="lib.js"></script><script src="edit.js"></script>
+<script>
+// Series "De Bijbel vanaf nul", day 1: a Bible opens like a cupboard and holds 66 books. No closing CTA line
+// (Alex, 26 Dec 2026: left out in the test), only a small logo at the end.
+window.MUSIC='nul-dag1';window.D=33.6;window.SPLIT=true;
+window.VOICE={voice:'daniel',style:'rustig',lines:[
+ {t:0.15,text:'Dit is geen boek.'},
+ {t:1.4,text:'Het is een kast, met zesenzestig boeken.'},
+ {t:4.2,text:'Dag één. De Bijbel leren kennen, vanaf nul.'},
+ {t:7.5,text:'Negenendertig in het Oude Testament. Zevenentwintig in het Nieuwe.'},
+ {t:12.2,text:'Er zit geschiedenis in. Liederen. Brieven. En profetie.'},
+ {t:16.9,text:'En een brief lees je anders dan een lied.'},
+ {t:19.8,text:'Lees je gewoon van voor naar achter?'},
+ {t:22,text:'Dan kom je pas bij boek veertig bij het leven van Jezus.'},
+ {t:25.3,text:'En Leviticus, vol met wetten, is al boek drie.'},
+ {t:28.5,text:'Dus waar begin je dan wel?'},
+ {t:30.4,text:'Dat zie je in dag twee.'}]};
+bg('#0A1210');
+const N=['Genesis','Exodus','Leviticus','Numeri','Deuteronomium','Jozua','Richteren','Ruth','1 Samuël','2 Samuël','1 Koningen','2 Koningen','1 Kronieken','2 Kronieken','Ezra','Nehemia','Esther','Job','Psalmen','Spreuken','Prediker','Hooglied','Jesaja','Jeremia','Klaagliederen','Ezechiël','Daniël','Hosea','Joël','Amos','Obadja','Jona','Micha','Nahum','Habakuk','Zefanja','Haggaï','Zacharia','Maleachi',
+ 'Mattheüs','Markus','Lukas','Johannes','Handelingen','Romeinen','1 Korinthe','2 Korinthe','Galaten','Efeze','Filippenzen','Kolossenzen','1 Thessalonicenzen','2 Thessalonicenzen','1 Timotheüs','2 Timotheüs','Titus','Filemon','Hebreeën','Jakobus','1 Petrus','2 Petrus','1 Johannes','2 Johannes','3 Johannes','Judas','Openbaring'];
+const ROW=[[0,13],[13,26],[26,39],[39,52],[52,66]],FLOOR=[545,752,959,1214,1421];
+const TONE=['#17614F','#0F4A3D','#E9E3D3','#24806A','#CFE3D9','#123A31','#F4F1E8','#1B7560'];
+const back0=box(0,0,1080,1920,'background:radial-gradient(90% 55% at 50% 46%,#1D4A3D,#0A1210 75%)');
+const wrap=box(0,0,1080,1920,'perspective:2600px');
+const bib=into(wrap,'left:0;top:0;width:1080px;height:1920px;transform-origin:540px 890px;transform-style:preserve-3d');
+// the block of pages and the cupboard inside
+into(bib,'left:26px;top:318px;width:1042px;height:1140px;border-radius:14px 26px 26px 14px;background:repeating-linear-gradient(90deg,#efe9da 0 3px,#d8d0bd 3px 5px);box-shadow:0 60px 120px rgba(0,0,0,.6)');
+const kast=into(bib,'left:12px;top:318px;width:1040px;height:1124px;border-radius:14px 20px 20px 14px;background:linear-gradient(#0E2A23,#0B201B);box-shadow:inset 0 0 90px rgba(0,0,0,.75),inset 0 0 0 10px #143B31;overflow:hidden');
+FLOOR.forEach(y=>into(bib,`left:22px;top:${y}px;width:1020px;height:17px;background:linear-gradient(#2A6A58,#123A30);box-shadow:0 12px 20px rgba(0,0,0,.5)`));
+const B=N.map((n,i)=>{const r=ROW.findIndex(([a,b])=>i>=a&&i<b),[a,b]=ROW[r],w=1000/(b-a),h=138+rnd(i+3)*42,c=TONE[Math.floor(rnd(i*3+1)*TONE.length)],light=/^#(E|F|C)/.test(c),fs=Math.min(29,(h-34)/(n.length*.56));
+ const x=32+(i-a)*w,y=FLOOR[r]-h,e=into(bib,`left:${x+1.5}px;top:${y}px;width:${w-3}px;height:${h}px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.16) 22%,rgba(255,255,255,0) 60%,rgba(0,0,0,.25)),${c};box-shadow:0 3px 8px rgba(0,0,0,.5);transform-origin:50% 100%`,
+  `<i style="position:absolute;left:0;right:0;top:12px;height:4px;background:${light?'#0D7A66':'rgba(255,255,255,.45)'}"></i><b style="position:absolute;left:50%;top:calc(50% + 6px);transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font:700 ${fs}px/1 Inter;color:${light?'#0F3A30':'#F3F7F5'}">${n}</b>`);
+ return{e,x:x+w/2,y,r,i,h}});
+// front cover, hinged on the left
+const cover=into(bib,'left:12px;top:312px;width:1052px;height:1150px;transform-origin:0 50%;transform-style:preserve-3d',
+ `<div style="position:absolute;inset:0;backface-visibility:hidden;border-radius:16px 28px 28px 16px;background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.14),transparent 55%),linear-gradient(90deg,#062A22 0 58px,#0A3A30 58px 64px,#0D5A4A 66px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.07),inset 0 0 80px rgba(0,0,0,.35)">
+  <div style="position:absolute;inset:44px 44px 44px 104px;border:4px solid rgba(233,227,211,.42);border-radius:14px"></div>
+  <svg style="position:absolute;left:430px;top:215px" width="260" height="360" fill="#E9E3D3"><rect x="112" y="0" width="36" height="360" rx="6"/><rect x="20" y="96" width="220" height="36" rx="6"/></svg>
+  <div style="position:absolute;left:60px;right:0;top:700px;text-align:center;font:800 132px/1 Inter;letter-spacing:.06em;color:#E9E3D3">BIJBEL</div></div>
+ <div style="position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;border-radius:28px 16px 16px 28px;background:linear-gradient(90deg,#E9E3D3,#d9d1bd)"></div>`);
+const leak=into(bib,'left:1010px;top:330px;width:120px;height:1110px;background:radial-gradient(50% 50% at 30% 50%,rgba(233,255,244,.95),rgba(45,190,152,.45) 45%,transparent);filter:blur(14px)');
+// words over the picture
+const top_=box(0,0,1080,1920,'z-index:20;pointer-events:none');
+const h1=slam(top_,170,'DIT IS',150,'#fff'),h2=slam(top_,312,'GEEN BOEK',168,LIME),g1=slam(top_,560,'DAG 1',330,'#fff'),g2=slam(top_,900,'DE BIJBEL VANAF NUL',80,LIME);
+const num=into(top_,'left:0;width:1080px;top:130px;text-align:center;font:900 176px/1 Inter;letter-spacing:-.05em;color:#fff');
+const lab=into(top_,'left:0;width:1080px;top:176px;text-align:center;font:800 62px/1.1 Inter;letter-spacing:-.02em;color:#fff');
+const wd=['Geschiedenis','Liederen','Brieven','Profetie'].map(w=>slam(top_,176,w,116,'#fff'));
+const T1={open:window.VOICE.lines[1].t-.12,s66:said(1,/zesenzestig/),ot:said(3,/Oude/)-.9,nt:said(3,/Zevenentwintig/)};
+const GEN=[[/geschiedenis/,i=>i>=5&&i<=16||i==43],[/Liederen/,i=>[18,21,24].includes(i)],[/Brieven/,i=>i>=44&&i<=64],[/profetie/,i=>i>=22&&i<=38&&i!=24||i==65]];
+// letter against song
+const duo=box(0,0,1080,1920,'z-index:22;background:#0A1210');
+const paper=(x,rot,tp,ref,body,kind)=>into(duo,`left:${x}px;top:470px;width:490px;height:800px;border-radius:16px;background:${kind?'#0D5A4A':'#F4F1E8'};color:${kind?'#fff':'#14312A'};box-shadow:0 40px 80px rgba(0,0,0,.55);padding:54px 44px`,`<div style="font:900 82px/1 Inter;letter-spacing:-.04em;color:${kind?'#fff':'#0D7A66'}">${tp}</div><div style="font:600 34px/1.3 Inter;opacity:.75;margin-top:16px">${ref}</div>${body}`);
+const pa=paper(40,-3,'Brief','Paulus aan Rome','<div class="l" style="font-size:44px;line-height:1.42;margin-top:56px">Paulus, een dienstknecht van Jezus Christus ...</div><div style="font:700 34px/1.35 Inter;margin-top:56px;color:#0D7A66">Wie schrijft?<br>Aan wie?</div>',0);
+const pb=paper(550,3,'Lied','Psalm 23','<div class="l" style="font-size:44px;line-height:1.42;margin-top:56px">De HEERE is mijn Herder, mij zal niets ontbreken.</div><div style="font:700 34px/1.35 Inter;margin-top:56px;color:#CFE3D9">Welk beeld?<br>Welk gevoel?</div>',1);
+// a book taken off the shelf, big
+const bigBook=(n,nr,sub,c,ink)=>into(top_,`left:${540-190}px;top:420px;width:380px;height:930px;border-radius:26px 26px 12px 12px;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(255,255,255,.2) 20%,rgba(255,255,255,0) 60%,rgba(0,0,0,.3)),${c};box-shadow:0 60px 140px rgba(0,0,0,.75);color:${ink}`,
+ `<div style="position:absolute;left:0;right:0;top:44px;text-align:center;font:900 150px/1 Inter;letter-spacing:-.05em">${nr}</div><i style="position:absolute;left:0;right:0;top:218px;height:8px;background:currentColor;opacity:.45"></i><div style="position:absolute;left:50%;top:560px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font:900 116px/1 Inter;letter-spacing:-.03em">${n}</div>`);
+const b40=bigBook('Mattheüs',40,'','#E9E3D3','#0F3A30'),b3=bigBook('Leviticus',3,'','#17614F','#F3F7F5');
+const law=[0,1,2,3,4,5,6].map(i=>into(top_,`left:${i%2?770:60}px;top:${430+i*125}px;width:250px;height:110px;border-radius:14px;background:#F4F1E8;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:22px;opacity:0`,[88,64,76].map(w=>`<i style="display:block;height:10px;margin-bottom:16px;border-radius:5px;background:#9DB5AB;width:${w-(i*7)%30}%"></i>`).join('')));
+const q1=slam(top_,560,'WAAR',270,'#fff'),q2=slam(top_,830,'BEGIN JE',204,'#fff'),q3=slam(top_,1035,'DAN WEL?',204,LIME);
+const d2=slam(top_,600,'DAG 2',330,'#fff'),d2b=into(top_,'left:0;width:1080px;top:950px;text-align:center;font:700 58px/1.3 Inter;color:#DCEEE5','Hier begin je met lezen');
+const mk=mark(1120,120),wn=wm(1262,'#fff',62);[mk,wn].forEach(e=>e.style.zIndex=23);
+up(t=>{
+ const t40=said(7,/veertig/),t3=said(8,/Leviticus/),tq=window.VOICE.lines[9].t-.1,t2=said(10,/dag/)-.1;
+ // book: drops in, rattles, opens as a cupboard, camera goes in
+ const land=p(t,0,.32),sh=t<T1.open?(Math.max(0,1-Math.abs(t-.36)/.2)*16+(t>.5?6+9*clamp((t-.5)/.7):0)):0,op=ez((t-T1.open)/.95),inn=ez((t-T1.open-.15)/1.15);
+ const push=1+.012*Math.sin(t*.9)*(t>5?1:0);
+ bib.style.transform=`translate(${Math.sin(t*61)*sh}px,${mix(-120,110,land)*(1-inn)+Math.cos(t*47)*sh*.6}px) scale(${mix(mix(1.02,.76,land),1,inn)*push}) rotateZ(${mix(mix(-9,-2.5,land),0,inn)+Math.sin(t*39)*sh*.09}deg)`;
+ cover.style.transform=`translateZ(2px) rotateY(${-118*op-(t<T1.open?30*Math.max(0,1-Math.abs(t-.85)/.17):0)}deg)`;cover.style.opacity=1-clamp((t-T1.open-.75)/.35);cover.style.display=t>T1.open+1.2?'none':'';
+ leak.style.opacity=t<T1.open?clamp((t-.45)/.4)*(.8+.2*Math.sin(t*31)):Math.max(0,1-(t-T1.open)/.5);
+ h1.at(t,-.3);h2.at(t,said(0,/geen/)-.12);[h1,h2].forEach(e=>{if(t>T1.open+.05){e.style.opacity=1-clamp((t-T1.open-.05)/.2)}});
+ const s0=window.VOICE.lines[2].t-.08,s1=T1.ot-.12,ser=t>=s0&&t<s1;[g1,g2].forEach(e=>e.style.display=ser?'':'none');g1.at(t,s0);g2.at(t,said(2,/Bijbel/)-.1);
+ // 66 books pop in with the counter
+ const c0=T1.open+.3,cnt=clamp((t-c0)/(T1.s66+.35-c0))*66;
+ const phase=t<T1.ot-.05?0:t<window.VOICE.lines[4].t?1:t<window.VOICE.lines[5].t?2:t<tq?3:4;
+ num.style.display=(t>c0&&t<s0||t>window.VOICE.lines[6].t&&t<t40)?'':'none';
+ let run=-1;if(t>window.VOICE.lines[6].t){const k=clamp((t-window.VOICE.lines[6].t-.15)/(t40-window.VOICE.lines[6].t-.15));run=Math.min(39,Math.floor((1-Math.pow(1-k,1.6))*39.99))}
+ num.textContent=t<T1.ot?Math.ceil(Math.max(1,cnt)):'Boek '+(run+1);num.style.transform=`scale(${1+.18*Math.max(0,1-Math.abs(t-T1.s66-.36)/.16)})`;num.style.fontSize=t<T1.ot?'176px':'140px';
+ let g=null;if(phase===2)GEN.forEach(([re,f],k)=>{const a=said(4,re)-.08;wd[k].at(t,a);if(t>=a){g=f;for(let j=0;j<k;j++)wd[j].style.opacity=0}});else wd.forEach(e=>e.style.opacity=0);
+ const nt=t>=T1.nt-.1;lab.style.display=phase===1?'':'none';if(phase===1){lab.innerHTML=nt?`<span style="font-size:104px;color:${LIME}">27</span> Nieuwe Testament`:`<span style="font-size:104px;color:${LIME}">39</span> Oude Testament`;const a=nt?T1.nt-.1:T1.ot-.05;lab.style.transform=`scale(${mix(1.35,1,ez((t-a)/.3))})`}
+ B.forEach(o=>{const a=c0+(T1.s66+.35-c0)*o.i/66,k=t<a?0:back(t,a,.32);let y=0,s=1,br=1,z='';
+  if(phase===1){const mine=nt?o.i>38:o.i<39,q=t-(nt?T1.nt-.1:T1.ot)-(o.i%14)*.018;br=mine?1.12:.28;if(mine)y=-26*Math.max(0,Math.sin(Math.PI*clamp(q/.34)))}
+  if(phase===2&&g){const m=g(o.i);br=m?1.2:.22;if(m){y=-12-5*Math.sin(t*5+o.i);z='0 0 34px rgba(45,190,152,.85)'}}
+  if(run>=0&&phase===3){br=o.i<run?.5:o.i===run?1.35:.3;if(o.i===run){y=-20;s=1.16;z='0 0 50px rgba(45,190,152,1)'}if(o.i<run)y=-14*Math.max(0,1-(run-o.i)/4)}
+  if(phase===4){br=.2+.9*Math.max(0,Math.sin(t*9+rnd(o.i)*40)-.72)*3}
+  o.e.style.transform=`translateY(${y+(1-Math.min(1,k))*-120}px) scale(${s})`;o.e.style.opacity=clamp(k*3);o.e.style.filter=`brightness(${br})`;o.e.style.boxShadow=z||'0 3px 8px rgba(0,0,0,.5)';o.e.style.zIndex=z?3:1});
+ // letter / song
+ const la=window.VOICE.lines[5].t-.05,lb=window.VOICE.lines[6].t-.05;duo.style.display=t>=la&&t<lb?'':'none';
+ {const k=p(t,la,.4),q=p(t,said(5,/lied/)-.15,.4),k2=p(t,la+.35,.4);pa.style.transform=`translateX(${mix(-620,0,k)}px) rotate(-3deg) scale(${mix(1.05,.96,q)})`;pb.style.transform=`translateX(${mix(620,0,k2)}px) rotate(3deg) scale(${mix(.94,1.07,q)})`;pa.style.filter=`brightness(${mix(1,.62,q)})`}
+ // the two big books
+ const o40=t>=t40&&t<t3-.05,o3=t>=t3-.05&&t<tq;b40.style.display=o40?'':'none';b3.style.display=o3?'':'none';
+ {const f=B[39],k=back(t,t40,.5);b40.style.transform=`translate(${mix(f.x-540,0,Math.min(1,k))}px,${mix(f.y-800,0,Math.min(1,k))}px) scale(${mix(.18,1,k)*(1+.012*(t-t40))}) rotate(${mix(-8,-2,Math.min(1,k))}deg)`}
+ {const f=B[2],k=back(t,t3-.05,.5);b3.style.transform=`translate(${mix(f.x-540,0,Math.min(1,k))}px,${mix(f.y-800,0,Math.min(1,k))}px) scale(${mix(.18,1,k)*(1+.012*(t-t3))}) rotate(${mix(8,2,Math.min(1,k))}deg)`}
+ law.forEach((e,i)=>{const a=said(8,/wetten/)-.35+i*.09;e.style.opacity=o3?clamp((t-a)/.08):0;e.style.transform=`translateY(${(1-ez((t-a)/.35))*-160}px) rotate(${(i%2?1:-1)*(4+i)}deg)`});
+ wrap.style.filter=(ser||o40||o3||t>=tq)?`blur(${t>=tq?9:6}px) brightness(.6)`:'';
+ // question, day 2
+ const qq=t>=tq&&t<t2;[q1,q2,q3].forEach(e=>e.style.display=qq?'':'none');q1.at(t,said(9,/waar/i));q2.at(t,said(9,/begin/)-.02);q3.at(t,said(9,/dan/)-.02);
+ const e2=t>=t2;[d2,d2b,mk,wn].forEach(e=>e.style.display=e2?'':'none');d2.at(t,t2);d2b.style.opacity=p(t,t2+.45,.3);pop(mk,t,t2+.9);rise(wn,t,t2+1);
+});
+captions({y:1500,s:60,skip:[0,2,9,10],plate:'rgba(6,10,9,.78)'});
+{const w0=ups.length;watermark(30.2);const w=ups[w0],e=S.lastElementChild;ups[w0]=t=>{w(t);if(t<3.4)e.style.display='none'}}
+vignette();grain(.07);flashes([16.85,19.75],.3);
+const V=i=>window.VOICE.lines[i].t;
+sx(.0,'whoosh',.6);sx(.2,'boom',1);sx(.24,'hit',.9);[.62,.72,.95,1.05,1.14].forEach((a,i)=>sx(a,'thud',.25+i*.07));sx(.8,'flip',.6);
+sx(T1.open,'whoosh',1);sx(T1.open+.05,'riser',.5);for(let i=0;i<20;i++)sx(T1.open+.4+i*(T1.s66-T1.open)/20,'tick',.75);sx(T1.s66+.35,'hit',.9);sx(T1.s66+.4,'correct',.5);
+sx(V(2)-.08,'boom',.9);sx(said(2,/Bijbel/)-.1,'hit',.6);sx(T1.ot,'pop',.9);sx(T1.nt-.1,'pop',.9);GEN.forEach(([re])=>sx(said(4,re)-.08,'hit',.7));
+sx(V(5)-.05,'paper',1);sx(V(5)+.3,'paper',1);sx(V(6)-.05,'whoosh',.6);{const a=V(6)+.15,z=said(7,/veertig/);for(let i=0;i<18;i++)sx(a+(z-a)*Math.pow(i/18,1.25),'tick',.8);sx(z,'boom',.8);sx(z+.05,'correct',.6)}
+sx(said(8,/Leviticus/),'hit',.9);for(let i=0;i<7;i++)sx(said(8,/wetten/)-.35+i*.09,'paper',.8);
+sx(V(9)-.4,'suck',.6);sx(V(9),'hit',.9);sx(said(9,/dan/),'hit',.8);sx(said(10,/dag/)-.1,'boom',1);sx(said(10,/dag/)+.8,'pop',.7);
+film();
+</script>
