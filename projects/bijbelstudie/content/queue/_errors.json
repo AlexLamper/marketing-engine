@@ -1,6 +1,1 @@
-[
-  {
-    "file": "2026-w53-upload-nul-dag2.json",
-    "error": "[\n  {\n    \"received\": \"markus\",\n    \"code\": \"invalid_enum_value\",\n    \"options\": [\n      \"boek\",\n      \"persoon\",\n      \"context\",\n      \"woord\",\n      \"thema\",\n      \"vers\",\n      \"app\",\n      \"praktisch\"\n    ],\n    \"path\": [\n      \"experiment\",\n      \"topic\"\n    ],\n    \"message\": \"Invalid enum value. Expected 'boek' | 'persoon' | 'context' | 'woord' | 'thema' | 'vers' | 'app' | 'praktisch', received 'markus'\"\n  }\n]"
-  }
-]
+[]
