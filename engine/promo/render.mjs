@@ -22,6 +22,7 @@ async function open(browser, html) {
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await page.goto(pathToFileURL(html).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
+  await page.evaluate(async () => { await window.READY; });   // a promo that loads modules (three.js) says when it can draw
   const info = await page.evaluate(() => ({ seconds: window.D, music: window.MUSIC, sfx: window.SFX, voice: window.VOICE || null, split: !!window.SPLIT }));
   if (errs.length || !(info.seconds > 0)) throw new Error(`promo ${html.split('/').pop()}: ${errs.join(' | ') || 'window.D is not set'}`);
   return { page, info, errs };

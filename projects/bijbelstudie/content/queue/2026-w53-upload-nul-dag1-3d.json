@@ -1,0 +1,30 @@
+{
+  "id": "2026-w53-upload-nul-dag1-3d",
+  "week": "2026-W53",
+  "slot": "2026-12-28T19:30:00+01:00",
+  "platforms": [
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube"
+  ],
+  "caption": "Dag 1: de Bijbel vanaf nul. Welk boek las jij als eerste?\n\nDe Bijbel is een kast met 66 boeken: 39 in het Oude Testament en 27 in het Nieuwe (in de protestantse Bijbel; de katholieke telt er meer). In dag 2: waar begin je met lezen?",
+  "hashtags": [
+    "#bijbel",
+    "#bijbelstudie",
+    "#bijbellezen",
+    "#geloof",
+    "#christelijk",
+    "#leren"
+  ],
+  "experiment": {
+    "topic": "boek",
+    "note": "test 28 dec - 10 jan, serie De Bijbel vanaf nul, dag 1; zonder CTA-slotzin; tweede versie: 3D-kast, andere stem (vervangt de groene versie)"
+  },
+  "basedOn": "Indeling van de 66 bijbelboeken; Romeinen 1:1, Psalm 23:1 (SV)",
+  "subject": "de Bijbel is een kast met 66 boeken",
+  "kind": "reel-upload",
+  "video": "nul-dag1.mp4",
+  "coverAt": 1,
+  "variantOf": "2026-w53-upload-nul-dag1"
+}
