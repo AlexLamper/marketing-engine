@@ -39,6 +39,9 @@ Vorm: `- Regel. (Alex, <datum>: "<zijn woorden>"; <item>)`
 
 - Test 28 dec 2026 - 10 jan 2027 (Alex, 26 dec, gekozen in de chat): eigen video's in zes formats (De Bijbel vanaf nul, nieuw kaartverhaal, speel de app, reageer 2027, twee telefoons, quiz). In deze test: geen gesproken slotzin "lees het met uitleg, in de BijbelStudie app" en geen volle eindkaart, alleen klein icoon + naam; het nieuwe kaartverhaal mag sneller dan de rustige versie (die blijft bestaan); reels met stem (Daniel) mogen weer. Geen logo of appnaam in de eerste drie seconden, elke 2-3 seconden iets nieuws in beeld. Bron van de serie: `promo/nul-dag1.html`.
 
+- Het woord in een reactie-oproep is altijd "BIJBEL" ("Reageer BIJBEL"), in elke video; geen ander woord zoals 2027 of APP. (Alex, 26 dec: "maak het woord dan wel iets zoals 'Bijbel' want dat past gwn bij de app en de videos")
+- Reels gaan op Instagram als trial reel (`instagramTrial` in project.json): eerst naar niet-volgers, daarna deelt Instagram ze vanzelf als ze goed lopen. Vergelijk trials alleen met andere trials. (Alex, 26 dec: "kunnen we 'trial reels' proberen? Dat wil ik namelijk wel doen")
+
 ## Verhaal en script
 
 - Eén verteller per video, met een van de twee standaardstemmen (`male` of `female`). Pas als er meerdere mensen spreken, mogen ook stemmen uit de testset meedoen. (Alex, 24 okt: "only use those if there is 1 person speaking")

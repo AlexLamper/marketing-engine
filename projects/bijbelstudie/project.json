@@ -5,6 +5,8 @@
   "enabled": true,
   "db": "bijbelstudie_marketing",
   "envPrefix": "",
+  "instagramTrial": "SS_PERFORMANCE",
+  "_instagramTrialNote": "Alex 26 Dec 2026: try trial reels. Every reel goes to Instagram as a trial (non-followers first). SS_PERFORMANCE | MANUAL; remove the line for normal reels.",
   "web": "bijbelstudie.io",
   "links": {
     "appStore": "https://apps.apple.com/nl/app/bijbelstudie-lees-leer/id6800668187",

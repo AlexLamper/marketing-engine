@@ -75,6 +75,7 @@ for (const it of due) {
   }
   // remember a platform's in-flight state (e.g. the Instagram container) before the irreversible step
   it.checkpoint = async (pl, data) => { it.results[pl] = { ...(it.results[pl] || {}), ...data }; await items.updateOne({ _id: it._id }, { $set: { [`results.${pl}`]: it.results[pl] } }); };
+  it.instagramTrial = project().instagramTrial;
   for (const pl of ready) {
     const before = it.results[pl];
     try {
@@ -93,7 +94,7 @@ for (const it of due) {
   const status = !allDone ? (anyOk ? STATUS.PARTIAL : STATUS.APPROVED)
     : anyOk ? (states.every(r => r?.id || r?.skipped) ? STATUS.PUBLISHED : STATUS.PARTIAL) : STATUS.FAILED;
   if (it.media) delete it.media.file;
-  delete it.checkpoint;
+  delete it.checkpoint; delete it.instagramTrial;
   const update = { $set: { results: it.results, status, ...(anyOk && !it.publishedAt ? { publishedAt: new Date() } : {}) } };
   if (status !== it.status || ready.length) update.$push = { history: { at: new Date(), event: `publish:${status}` } };
   await items.updateOne({ _id: it._id }, update);

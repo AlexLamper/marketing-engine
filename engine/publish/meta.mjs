@@ -45,6 +45,7 @@ async function waitReady(container, tries) {
  *  checks whether that container already went live and returns that post instead. */
 export async function publishInstagram(item) {
   const s = item.spec; const ig = env.IG_USER_ID; const caption = fullCaption(s);
+  const trial = s.kind.startsWith('reel-') && ['SS_PERFORMANCE', 'MANUAL'].includes(item.instagramTrial) ? item.instagramTrial : null;
   const prev = item.results?.instagram?.container;
   if (prev) { const done = await publishedFrom(prev, caption); if (done) return done; }
   let container;
@@ -55,8 +56,10 @@ export async function publishInstagram(item) {
     await waitReady(container, 24);
   } else {
     const video = s.kind.startsWith('reel-');
+    // trial reel (project.json instagramTrial): shown to non-followers first; SS_PERFORMANCE = Instagram shares it
+    // with followers when it does well, MANUAL = Alex does that in the app. A refusal is an error, never a normal reel.
     const params = video
-      ? { media_type: 'REELS', video_url: item.media.url, cover_url: item.media.coverUrl, caption, share_to_feed: 'true' }
+      ? { media_type: 'REELS', video_url: item.media.url, cover_url: item.media.coverUrl, caption, ...(trial ? { trial_params: JSON.stringify({ graduation_strategy: trial }) } : { share_to_feed: 'true' }) }
       : { image_url: item.media.url, caption };
     if (item.aiLabel) params.is_ai_generated = 'true';     // AI voice / visuals get the platform label
     ({ id: container } = await call('POST', `${ig}/media`, params));
@@ -66,7 +69,7 @@ export async function publishInstagram(item) {
   let id;
   try { ({ id } = await call('POST', `${ig}/media_publish`, { creation_id: container })); }
   catch (e) { const done = await publishedFrom(container, caption).catch(() => null); if (done) return done; throw e; }   // went live despite the error
-  return { id, url: await permalinkOf(id) };
+  return { id, url: await permalinkOf(id), ...(trial ? { trial } : {}) };
 }
 
 /** Facebook Page: photo post, or a Reel uploaded from the public file URL. */
